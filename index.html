@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#172b4d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<title>مفكرة الجلسات والمذكرات القانونية</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d2433;--mu:#6b7385;--ac:#1f3a5f;--acx:#fff;--bd:#e3dfd5;--rd:#c0392b;--or:#d97706;--gr:#2e7d4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1c222c;--tx:#e8eaf0;--mu:#98a0b3;--ac:#7aa7e0;--acx:#0f1620;--bd:#2c3442;--rd:#ef6b5c;--or:#f0a53a;--gr:#5cbf86}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#8F6A0A!important;overflow-x:hidden}
+body{margin:0;background:transparent!important;color:#2b1f00!important;font-family:'Cairo',"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(125deg,#4A3405 0%,#7A5A08 14%,#B8860B 28%,#8F6A0A 42%,#D4A017 52%,#7A5A08 66%,#5C4207 80%,#9C7410 92%,#4A3405 100%)}
+.w{max-width:660px;margin:0 auto;padding:16px}
+.lg{text-align:center;margin:10px 0 0;perspective:800px}
+.lg svg{width:105px;height:105px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)) drop-shadow(0 0 12px rgba(255,215,0,.45));cursor:pointer}
+.lg svg.sp{animation:lgs 2.2s ease-in-out 1}
+@keyframes lgs{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+h1.lo{text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:40px;font-weight:900;letter-spacing:2px;line-height:1.15;margin:4px 0 10px;direction:ltr}
+h1.lo span{display:inline-block;background:linear-gradient(180deg,#9CC4FF 0%,#4C86F0 22%,#1C47B8 44%,#0A2272 50%,#0B2C8F 56%,#14398F 78%,#050F3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.2px #A9C8FF;filter:drop-shadow(2px 2px 0 #081A57) drop-shadow(5px 7px 8px rgba(0,0,0,.65))}
+.w #st{color:#fff2c4!important;font-size:12px;margin-bottom:8px;text-align:center}
+.sum{display:flex;gap:8px;margin-bottom:14px}
+.sum div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:28px;font-weight:900;color:#eab308}.sum span{font-size:12px;color:var(--mu)}
+.f{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:16px}
+.f input,.f textarea,.f select,.mb input,.mb textarea,.mb select{width:100%;margin:0 0 8px;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:15px}
+.r{display:flex;gap:8px}.r input,.r select,.r button{flex:1;min-width:0}
+button{font:inherit;cursor:pointer}
+.add{width:100%;padding:12px;border:0;border-radius:10px;background:#0d2342;color:#fff!important;font-weight:800;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.s{width:100%;padding:11px;margin-bottom:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;font-size:15px}
+h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.c{background:hsl(var(--h,40) 95% 66%)!important;border:3px solid hsl(var(--h,40) 70% 38%)!important;border-inline-start:8px solid var(--ac);border-radius:14px;padding:12px;margin-bottom:28px!important;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.c::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:calc(100vw + 24px);bottom:-31px;height:28px;background:#000}
+.c.pc0{--h:210}.c.pc1{--h:6}.c.pc2{--h:52}.c.pc3{--h:140}.c.pc4{--h:268}.c.pc5{--h:28}.c.pc6{--h:180}.c.pc7{--h:330}.c.pc8{--h:85}
+.c.t{border-inline-start-color:var(--rd)}.c.m{border-inline-start-color:var(--or)}.c.p,.c.d{opacity:.85}
+.c h3{margin:0 0 4px;font-size:17px;color:#111}.c p{margin:2px 0;font-size:15px;font-weight:600;color:#1d2433}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:hsl(var(--h,40) 90% 18%)!important;color:#fff!important;font-size:15px;font-weight:900}
+.bx{border:2px solid hsl(var(--h,40) 50% 42%/.5);border-radius:10px;padding:8px 10px;margin:8px 0}
+.c>.bx.hd{padding:0;overflow:hidden;border:0;border-radius:14px}
+.hd .hr{display:flex;align-items:center;gap:10px;padding:12px 14px;background:radial-gradient(ellipse at 50% 30%,hsl(var(--h,40) 100% 76%) 0%,hsl(var(--h,40) 100% 62%) 55%,hsl(calc(var(--h,40) + 20) 100% 55%) 100%)}
+.hd .hn{flex:1;min-width:0}.hd .hn small{display:block;font-size:12px;font-weight:800;color:rgba(10,15,44,.8)}
+.hd .hn b{display:block;font-size:22px;font-weight:900;line-height:1.4;color:#0a1233!important;word-break:break-word;text-shadow:-1px -1px 0 rgba(255,255,255,.9),2px 2px 0 #1d3079,4px 5px 7px rgba(0,0,0,.35)}
+.hd .hg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+.hd .hc{background:rgba(255,255,255,.28);border:1px solid hsl(var(--h,40) 60% 36%/.45);border-radius:10px;padding:6px 10px}
+.hd .hc.w{grid-column:1/-1}.hd .hc small{display:block;font-size:11px;font-weight:700;color:#2b3445}.hd .hc b{display:block;font-size:16px;font-weight:800;color:#111}
+.hd .hc.df{background:rgba(255,225,225,.35)}
+.c .fsb{font-weight:900;font-size:16px;color:#00331a;background:#00e676;padding:8px 12px;border-radius:10px;margin:6px 0;text-align:center}
+.c .hsb{font-weight:900;font-size:16px;color:#00264d;background:#a5d8ff;padding:8px 12px;border-radius:10px;margin:6px 0;text-align:center}
+.c .hsb.cur{background:linear-gradient(100deg,#f2c230,#fff0a0,#f6c93a)!important;color:#2b1d00!important;border:2px solid #f5d76e!important}
+.c p.tm,.c p.al.y,.bi.b1{background:linear-gradient(115deg,#000 0%,#050400 26%,rgba(255,215,0,.5) 45%,#050400 66%,#000 100%) 0 0/220% 100%!important;color:#FFD700!important;border:2px solid #FFD700!important;padding:8px 12px;border-radius:10px;font-weight:900;font-size:16px;animation:gsh 4s linear infinite}
+@keyframes gsh{0%{background-position:0 0}100%{background-position:-220% 0}}
+.c p.al:not(.y){color:#b91c1c;font-weight:900;font-size:15px;margin:0 0 6px}
+.c p.nx{color:#ffd400;background:#1e293b;padding:8px 12px;border-radius:8px;font-weight:800;font-size:16px;line-height:1.7;white-space:pre-line}
+.nl{display:block;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.22)}.nl:last-child{border-bottom:0}
+.a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.a button{flex:1 1 40%;padding:9px;border-radius:8px;background:#000!important;color:#fff!important;border:1px solid #000!important;font-size:14px;font-weight:800}
+.a button.xm{display:none!important}.a.mo button.xm{display:block!important}
+.a button[onclick*="classList.toggle"]{flex:0 0 auto!important;min-width:90px;height:48px!important;border-radius:14px!important;border:2px solid #d4a017!important;background:radial-gradient(circle at 50% 25%,#2e2e2e 0%,#0d0d0d 55%,#000 100%)!important;color:#ffd700!important;font-size:16px!important}
+.a button[onclick*="classList.toggle"]::after{content:" ▾"}.a.mo button[onclick*="classList.toggle"]::after{content:" ▴"}
+.md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:14px;z-index:50}
+.mb{background:var(--card);color:var(--tx);border-radius:14px;padding:16px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+.mb textarea{min-height:110px}
+.mb .r button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx);font-size:15px;font-weight:700}
+.mb .r button.ok{background:var(--ac);color:var(--acx);border:0}
+.bh{font-weight:900;font-size:19px;margin:4px 0 8px;color:#fff;text-shadow:0 1px 3px #000}
+.bi{border-radius:14px;padding:12px 14px;margin-bottom:10px;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.bi .bt{font-size:18px;font-weight:900}.bi .bn2{font-size:17px;font-weight:800;margin-top:3px}.bi .bc{font-size:14px;margin-top:3px}
+.b0{background:linear-gradient(135deg,#dc2626,#ef4444)}.b2{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.th{position:relative}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.th button{position:absolute;top:4px;inset-inline-start:4px;border:0;border-radius:50%;width:26px;height:26px;background:rgba(0,0,0,.7);color:#fff}
+.th button.dlb{inset-inline-start:auto;inset-inline-end:4px;background:rgba(15,118,110,.9)}
+.e{text-align:center;color:var(--mu);padding:20px}
+.bk{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--bg);display:flex;align-items:center;gap:8px}
+.cite{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="w">
+<div class="lg">
+<svg viewBox="0 0 120 120" onclick="this.classList.remove('sp');void this.offsetWidth;this.classList.add('sp')" aria-label="شعار مكتب المحاماة">
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5B8"/><stop offset="45%" stop-color="#FFD700"/><stop offset="100%" stop-color="#9A6F04"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="54" fill="#0B1F52" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M60 22v68M38 90h44M30 40h60" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 40l-12 28h24zM90 40l-12 28h24z" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M18 68c0 9 24 9 24 0zM78 68c0 9 24 9 24 0z" fill="url(#gold)"/>
+  <circle cx="60" cy="22" r="5" fill="url(#gold)"/>
+</svg>
+</div>
+<h1 class="lo"><span>Law Office</span></h1>
+<div id="st">v5 · جاري التهيئة…</div>
+
+<div class="r" style="margin-bottom:10px">
+  <button class="add" style="background:#1e3a8a" onclick="gmOpen()">⚙️ إعدادات جيميناي</button>
+  <button class="add" style="background:#6d28d9" onclick="libOpen()">📚 مكتبة الكتب (<span id="nlib">0</span>)</button>
+</div>
+<div class="r" style="margin-bottom:10px">
+  <button class="add" style="background:#4338ca" onclick="nbOpen(null)">📓 نوت جيميناي</button>
+  <button class="add" style="background:#1d4ed8" onclick="openRf()">⚖️ مبادئ النقض</button>
+</div>
+
+<button class="add" style="margin-bottom:10px" onclick="$('sc').click()">📸 صوّر صحيفة دعوى / إعلان</button>
+<input id="sc" type="file" accept="image/*" multiple style="display:none" onchange="scan2(this)">
+<div class="r" style="margin-bottom:10px">
+  <button class="add" style="background:#0f766e" onclick="$('qf').click()">📄 إضافة PDF لقضية</button>
+  <button class="add" style="background:#b45309" onclick="scOpen(null)">📷 مسح بالكاميرا</button>
+</div>
+<input id="qf" type="file" accept="application/pdf" multiple style="display:none" onchange="qpick(this)">
+
+<input id="sq" oninput="fq()" placeholder="🔍 بحث سريع: اسم الموكل / رقم الدعوى / المحكمة" style="width:100%;margin-bottom:10px;padding:12px;border-radius:10px;border:1px solid var(--bd);font-size:15px">
+
+<div class="r" style="margin:8px 0 12px"><button class="add" style="background:#7c3aed" onclick="startLawVoice()">🎙️ إنشاء/تحديث ملف موكل بالصوت</button><button class="add" style="background:#0f766e" onclick="manualClientProfile()">👤 ملف موكل</button></div><div id="voiceStatus" style="font-size:13px;color:#fff2c4;text-align:center;margin-bottom:8px"></div><div id="bn"></div><div id="cnb"></div>
+
+<div class="r" style="margin-bottom:10px">
+  <button class="add" style="background:#0f766e" onclick="openAd()">🗂️ الإدارية</button>
+  <button class="add" style="background:#0891b2" onclick="openCn()">📞 استشارات (<span id="ncn">0</span>)</button>
+</div>
+<div class="r" style="margin-bottom:10px">
+  <button class="add" style="background:#dc2626" onclick="openTo()">✅ المطلوب (<span id="nto">0</span>)</button>
+  <button class="add" style="background:#6b7280" onclick="openAr()">📦 الأرشيف (<span id="nar">0</span>)</button>
+</div>
+<button class="add" style="margin-bottom:12px;background:#7c3aed" onclick="openTd()">📋 جدول الجلسات حسب المحكمة</button>
+
+<div id="fee"></div>
+<div class="sum"><div><b id="n0">0</b><span>النهارده</span></div><div><b id="n1">0</b><span>بكرة</span></div><div><b id="n2">0</b><span>الأسبوع ده</span></div></div>
+
+<button class="add" id="addtg" style="margin-bottom:12px;background:#2563eb" onclick="tgAdd()">➕ إضافة / تأجيل جلسة ▼</button>
+<div class="f" id="addf" style="display:none">
+  <input id="ti" placeholder="اسم الموكل / المدعي">
+  <input id="bi" placeholder="اسم الخصم / المدعى عليه (اختياري)">
+  <input id="no" placeholder="رقم القضية والسنة (اختياري)">
+  <input id="co" placeholder="المحكمة / الدائرة">
+  <input id="pl" placeholder="📍 مكان انعقاد الدائرة (الدور / القاعة)">
+  <div class="r">
+    <input id="ph" inputmode="tel" onchange="this.value=cleanPh(this.value)" placeholder="📞 تليفون الموكل">
+    <button type="button" onclick="pickContact('ph')" style="flex:0 0 auto;margin:0 0 8px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)">📇</button>
+    <button type="button" onclick="pastePh('ph')" style="flex:0 0 auto;margin:0 0 8px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)">📋</button>
+  </div>
+  <div class="r"><input id="fe" inputmode="numeric" placeholder="💰 الأتعاب المتفق عليها"><input id="pd" inputmode="numeric" placeholder="المدفوع"></div>
+  <div class="r"><input id="sn" inputmode="numeric" placeholder="رقم الجلسة (مثال: 1)"><input id="st_in" list="stl" placeholder="نوع الدعوى (مثال: مدني كلي)"></div>
+  <datalist id="stl"><option value="مدني كلي"><option value="مدني جزئي"><option value="صحة توقيع"><option value="صحة ونفاذ عقد"><option value="إيجارات"><option value="أحوال شخصية"><option value="أسرة"><option value="استئناف"><option value="عمالي"><option value="تجاري"><option value="إداري"><option value="جنح"><option value="جنايات"></datalist>
+  <div class="r"><input id="da" type="date"><input id="tm" type="time"></div>
+  <input id="rsn" placeholder="📌 سبب التأجيل (مثال: إعادة إعلان / للاطلاع / حجز للحكم)">
+  <textarea id="nt" rows="2" placeholder="المطلوب في الجلسة / موضوع الدعوى / ملاحظات"></textarea>
+  <label style="display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px"><input id="fs" type="checkbox" style="width:20px;height:20px;margin:0"> 🆕 دي أول جلسة</label>
+  <button class="add" style="margin-bottom:8px" onclick="add()">➕ إضافة جلسة</button>
+  <button class="add" style="background:#00e676;color:#00331a!important" onclick="postp()">🔄 تسجيل تأجيل لقضية قائمة</button>
+</div>
+
+<div class="r" style="margin-bottom:12px">
+  <button class="s" style="margin:0" onclick="exp()">⬇️ تصدير نسخة احتياطية</button>
+  <button class="s" style="margin:0" onclick="$('fi').click()">⬆️ استيراد</button>
+  <input id="fi" type="file" accept=".json" style="display:none" onchange="imp(this)">
+</div>
+<input class="s" id="q" placeholder="🔍 ابحث باسم موكل أو رقم قضية" oninput="draw()">
+<div id="l"></div>
+</div>
+
+<!-- ⚙️ إعدادات جيميناي -->
+<div class="md" id="gmm" style="z-index:52;align-items:flex-start;overflow:auto">
+  <div class="mb" style="max-width:600px;margin:0 auto 24px">
+    <div class="r" style="align-items:center;margin-bottom:10px">
+      <div style="font-weight:800;font-size:18px;flex:1">⚙️ إعدادات ذكاء جيميناي (Gemini API)</div>
+      <button onclick="$('gmm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
+    </div>
+    <div style="font-size:13px;color:var(--mu);margin-bottom:10px;line-height:1.7">
+      لتشغيل <b>مكتبة الكتب</b> و<b>الرأي القانوني</b> و<b>المذكرات</b>:<br>
+      1. افتح <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--ac);font-weight:800">Google AI Studio</a> وأنشئ API Key.<br>
+      2. الصق المفتاح هنا (يُحفظ بأمان على جهازك فقط).
+    </div>
+    <label style="font-size:13px;font-weight:800">🔑 مفتاح Gemini API Key:</label>
+    <input id="gm_key" type="password" placeholder="AIzaSy..." dir="ltr">
+    <label style="font-size:13px;font-weight:800">🤖 الموديل المستخدم:</label>
+    <div class="r">
+      <select id="gm_mod" dir="ltr">
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview (موصى به لمكتبة الكتب)</option>
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen (الأحدث والأقوى)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (سريع واقتصادي)</option>
+      </select>
+      <button type="button" onclick="gmFetchModels()" style="flex:0 0 auto;margin-bottom:8px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)">🔄 تحديث الموديلات</button>
+    </div>
+    <input id="gm_cust" placeholder="أو اكتب اسم موديل مخصص (اختياري)" dir="ltr">
+    <div class="r" style="margin-top:6px">
+      <button class="ok" onclick="gmSave()">💾 حفظ واختبار الاتصال</button>
+      <button onclick="gmClear()">🗑️ مسح المفتاح</button>
+    </div>
+    <div id="gm_st" style="font-size:13px;margin-top:10px;font-weight:700"></div>
+  </div>
+</div>
+
+<!-- 📚 مكتبة الكتب القانونية -->
+<div class="md" id="libm" style="z-index:51;align-items:flex-start;overflow:auto">
+  <div class="mb" style="max-width:650px;margin:0 auto 24px">
+    <div class="r" style="align-items:center;margin-bottom:10px">
+      <div style="font-weight:800;font-size:18px;flex:1">📚 مكتبة الكتب القانونية (RAG)</div>
+      <button onclick="$('libm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
+    </div>
+    <div style="background:#f3e8ff;border:1px solid #c084fc;color:#4c1d95;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px;line-height:1.6">
+      <b>ارفع كتبك القانونية (PDF / TXT) هنا مرة واحدة:</b><br>
+      يقوم جيميناي بفهرستها سحابياً على حسابك، وعندما تطلب <b>رأي قانوني</b> أو <b>مذكرة دفاع</b> تبحث الأداة تلقائياً في هذه الكتب وتستشهد بها!
+    </div>
+    <div class="r" style="margin-bottom:8px">
+      <button class="ok" style="background:#6d28d9" onclick="$('lib_up').click()">📤 رفع كتاب (PDF / TXT)</button>
+      <button type="button" onclick="libSync()">🔄 تحديث القائمة</button>
+    </div>
+    <input id="lib_up" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain" multiple style="display:none" onchange="libUpload(this)">
+    <div id="lib_st" style="font-size:13px;font-weight:700;margin:6px 0;color:var(--ac)"></div>
+    <div style="font-weight:800;font-size:14px;margin:10px 0 4px">📖 الكتب المفهرسة حالياً:</div>
+    <div id="lib_list"></div>
+    <div style="border-top:1px solid var(--bd);margin-top:12px;padding-top:10px">
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px">🔎 اسأل مكتبة كتبك مباشرة:</div>
+      <div class="r">
+        <input id="lib_q" placeholder="مثال: شروط قبول دعوى صحة التوقيع وأحكام النقض فيها">
+        <button class="ok" style="flex:0 0 auto;margin-bottom:8px" onclick="libAsk()">اسأل</button>
+      </div>
+      <textarea id="lib_ans" style="min-height:150px;display:none" readonly></textarea>
+      <div id="lib_cites"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 📓 نوت جيميناي -->
+<div class="md" id="nbm" style="z-index:51;align-items:flex-start;overflow:auto">
+  <div class="mb" style="max-width:680px;margin:0 auto 24px">
+    <div class="r" style="align-items:center;margin-bottom:10px">
+      <div style="font-weight:800;font-size:18px;flex:1">📓 ربط مباشر مع NotebookLM</div>
+      <button onclick="$('nbm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
+    </div>
+    <div style="background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px;line-height:1.7">
+      اربط حساب Google الشخصي، ثم اختر الدفتر الموجود لديك. يمكنك إرسال ملخص القضية أو رفع صور وملفات PDF مباشرة إلى مصادر الدفتر.
+      <b>ملاحظة:</b> واجهة Google الرسمية الحالية تدعم إدارة الدفاتر وإضافة المصادر، لكنها لا توفر إرسال سؤال واسترجاع إجابة NotebookLM آليًا حتى الآن.
+    </div>
+    <label style="font-size:13px;font-weight:800">Google OAuth Client ID:</label>
+    <input id="nb_cid" placeholder="xxxxx.apps.googleusercontent.com" autocomplete="off" style="direction:ltr;text-align:left;margin:5px 0 10px;width:100%">
+    <label style="font-size:13px;font-weight:800">Google Cloud Project ID:</label>
+    <input id="nb_project" placeholder="your-google-cloud-project-id" autocomplete="off" style="direction:ltr;text-align:left;margin:5px 0 10px;width:100%">
+    <div class="r" style="margin-bottom:10px">
+      <button class="ok" onclick="nbConnect()">🔐 ربط حساب Google</button>
+      <button class="add" style="background:#0f766e" onclick="nbLoadNotebooks()">🔄 تحميل دفاتري</button>
+    </div>
+    <div id="nb_st" style="font-size:13px;padding:8px;background:#f8fafc;border-radius:8px;margin-bottom:10px;line-height:1.6">لم يتم الربط بعد.</div>
+    <label style="font-size:13px;font-weight:800">اختر الدفتر الموجود في حسابك:</label>
+    <select id="nb_book" style="width:100%;margin:5px 0 10px"><option value="">اربط الحساب ثم حمّل الدفاتر</option></select>
+    <div style="border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:10px">
+      <label style="font-size:13px;font-weight:800">إرسال ملف قضية كنص:</label>
+      <select id="nb_sel" onchange="nbBuild()" style="width:100%;margin:5px 0"></select>
+      <textarea id="nb_txt" style="min-height:140px;font-size:13px;width:100%" readonly></textarea>
+      <button class="ok" onclick="nbSendCaseText()" style="width:100%;margin-top:7px">📨 إرسال ملخص القضية إلى الدفتر المحدد</button>
+    </div>
+    <div style="border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:10px">
+      <label style="font-size:13px;font-weight:800">رفع صور أو PDF مباشرة إلى الدفتر:</label>
+      <input id="nb_files" type="file" accept="application/pdf,image/*,.docx,.txt,.md" multiple style="width:100%;margin:8px 0">
+      <button class="add" onclick="nbUploadFiles()" style="width:100%;background:#4338ca">📎 رفع المرفقات إلى NotebookLM</button>
+    </div>
+    <button class="add" style="background:#475569;width:100%" onclick="window.open('https://notebooklm.google.com','_blank')">🌐 فتح NotebookLM لمراجعة المصادر وطرح سؤالك</button>
+  </div>
+</div>
+
+<!-- 🧠 نافذة الرأي القانوني -->
+<div class="md" id="opm" style="z-index:49;align-items:flex-start;overflow:auto">
+  <div class="mb" style="max-width:660px;margin:0 auto 24px">
+    <div class="r" style="align-items:center;margin-bottom:8px">
+      <div id="opt" style="font-weight:800;font-size:18px;flex:1">🧠 الرأي القانوني</div>
+      <button onclick="$('opm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
+    </div>
+    <div id="opk_info" style="font-size:13px;color:var(--mu);margin-bottom:8px"></div>
+    <div class="r">
+      <select id="op_role">
+        <option value="">صفة الموكل (تلقائي)</option>
+        <option value="المدعي">المدعي</option><option value="المدعى عليه">المدعى عليه</option>
+        <option value="المستأنف">المستأنف</option><option value="المستأنف ضده">المستأنف ضده</option>
+        <option value="المتهم">المتهم (جنائي)</option><option value="المجني عليه / المدعي بالحق المدني">المدعي بالحق المدني</option>
+        <option value="الطاعن">الطاعن بالنقض</option><option value="المطعون ضده">المطعون ضده</option>
+      </select>
+      <select id="op_depth">
+        <option value="full">تحليل قانوني شامل ومفصل</option>
+        <option value="quick">ملخص سريع للجلسة القادمة</option>
+        <option value="defenses">تركيز على الدفوع والثغرات</option>
+      </select>
+    </div>
+    <input id="op_focus" placeholder="🎯 سؤال محدد أو زاوية تركيز للمحامي (اختياري)">
+    <div class="r" style="margin:8px 0">
+      <button type="button" class="ok" onclick="$('op_img_files').click()">🖼️ إضافة صور</button>
+      <button type="button" class="ok" style="background:#b91c1c" onclick="$('op_pdf_files').click()">📄 إضافة PDF</button>
+    </div>
+    <input id="op_img_files" type="file" accept="image/*" multiple style="display:none" onchange="opPick(this)">
+    <input id="op_pdf_files" type="file" accept="application/pdf,.pdf" multiple style="display:none" onchange="opPick(this)">
+    <div id="op_files_status" style="font-size:13px;margin:4px 0 8px"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700">
+      <input id="op_read_docs" type="checkbox" checked style="width:20px;height:20px;margin:0"> 📄 قراءة وتفريغ مستندات القضية تلقائياً
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:700;color:#6d28d9">
+      <input id="op_use_lib" type="checkbox" checked style="width:20px;height:20px;margin:0"> 📚 الاستناد إلى مكتبة الكتب القانونية المرفوعة
+    </label>
+    <button class="add" onclick="opRun()" style="margin-bottom:8px">🧠 إعداد / تحديث الرأي القانوني</button>
+    <div id="ops" style="font-size:13px;color:var(--mu);margin:4px 0;font-weight:700"></div>
+    <textarea id="opo" style="min-height:42vh" placeholder="سيظهر الرأي القانوني هنا…"></textarea>
+    <div id="op_cites"></div>
+    <div class="r" style="margin-top:8px">
+      <button class="ok" onclick="opSave()">💾 حفظ</button>
+      <button class="ok" style="background:#0f766e" onclick="opToTasks()">📌 تحويل التوصيات لمهام</button>
+    </div>
+    <div class="r" style="margin-top:8px">
+      <button onclick="copyTxt($('opo').value,'تم نسخ الرأي القانوني ✅')">📋 نسخ</button>
+      <button onclick="exportWord('رأي-قانوني','الرأي القانوني',$('opo').value)">📝 تصدير Word</button>
+      <button onclick="opToMemo()">✍️ افتح في المذكرات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✍️ استوديو المذكرات -->
+<div class="md" id="rpm" style="z-index:49;align-items:flex-start;overflow:auto">
+  <div class="mb" style="max-width:660px;margin:0 auto 24px">
+    <div class="r" style="align-items:center;margin-bottom:8px">
+      <div id="rpt" style="font-weight:800;font-size:18px;flex:1">✍️ استوديو المذكرات القضائية</div>
+      <button onclick="repClose()" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
+    </div>
+    <div id="rpk" style="font-size:13px;color:var(--mu);margin-bottom:8px"></div>
+    <div class="r">
+      <select id="rp_type">
+        <option value="مذكرة دفاع">مذكرة دفاع (مدني/تجاري/أسرة/إداري)</option>
+        <option value="مذكرة تعقيب ورد على مذكرة الخصم">مذكرة تعقيب ورد على الخصم</option>
+        <option value="مذكرة دفاع جنائية">مذكرة دفاع جنائية (جنح / جنايات)</option>
+        <option value="صحيفة دعوى مبتدئة">صحيفة دعوى مبتدئة</option>
+        <option value="صحيفة استئناف">صحيفة استئناف</option>
+        <option value="تظلم / عريضة / طلب مستعجل">تظلم / عريضة / طلب مستعجل</option>
+      </select>
+      <select id="rp_role">
+        <option value="">صفة الموكل (تلقائي)</option>
+        <option value="المدعي">المدعي</option><option value="المدعى عليه">المدعى عليه</option>
+        <option value="المستأنف">المستأنف</option><option value="المستأنف ضده">المستأنف ضده</option>
+        <option value="المتهم">المتهم</option><option value="المدعي بالحق المدني">المدعي بالحق المدني</option>
+      </select>
+    </div>
+    <input id="rp_req" placeholder="🎯 الطلبات الختامية المطلوبة (مثال: رفض الدعوى / البراءة / إلزامه بالمبلغ)">
+    <textarea id="rpi" style="min-height:90px" placeholder="الصق هنا نص مذكرة الخصم أو قرار المحكمة أو النقاط المطلوب التركيز عليها…"></textarea>
+    <div class="r" style="margin:6px 0">
+      <button type="button" class="ok" onclick="$('rpf1').click()">🖼️ إضافة صور</button>
+      <button type="button" class="ok" style="background:#d32f2f" onclick="$('rpf2').click()">📄 إضافة PDF</button>
+    </div>
+    <input id="rpf1" type="file" accept="image/*" multiple style="display:none" onchange="repPick(this)">
+    <input id="rpf2" type="file" accept="application/pdf" multiple style="display:none" onchange="repPick(this)">
+    <div id="rpfl" style="font-size:13px;word-break:break-all;margin-bottom:6px"></div>
+    <label style="display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;font-weight:700;color:#6d28d9">
+      <input id="rp_use_lib" type="checkbox" checked style="width:20px;height:20px;margin:0"> 📚 الاستشهاد من مكتبة الكتب القانونية المرفوعة
+    </label>
+    <button class="add" onclick="memoRun()">✍️ صياغة المذكرة من المستندات والكتب</button>
+    <div id="rps" style="font-size:13px;color:var(--mu);margin:6px 0;font-weight:700"></div>
+    <div id="rpow" style="display:none">
+      <div style="font-weight:800;margin:6px 0 4px">📄 مسودة المذكرة:</div>
+      <textarea id="rpo" style="min-height:44vh"></textarea>
+      <div id="rp_cites"></div>
+      <div class="r" style="margin-top:6px">
+        <input id="rp_edit" placeholder="✨ تعديل ذكي (مثال: أضف دفعاً بالتقادم / اختصر الوقائع)">
+        <button type="button" class="ok" style="flex:0 0 auto;background:#7c3aed" onclick="memoRefine()">🔄 عدّل</button>
+      </div>
+      <div class="r" style="margin-top:8px">
+        <button class="ok" style="background:var(--gr)" onclick="repSave()">💾 حفظ بالقضية</button>
+        <button class="ok" style="background:#1d4ed8" onclick="exportWord('مذكرة',$('rp_type').value,$('rpo').value)">📝 تصدير Word</button>
+      </div>
+      <div class="r" style="margin-top:8px">
+        <button onclick="copyTxt($('rpo').value,'تم نسخ المذكرة ✅')">📋 نسخ النص</button>
+        <button onclick="printMemo()">🖨️ طباعة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- النوافذ المساعدة -->
+<div class="md" id="adm" style="z-index:45;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">🗂️ الأعمال الإدارية اليومية</div><button onclick="closeAd()" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><input id="ads_q" oninput="drawAd()" placeholder="🔍 بحث" style="margin-bottom:10px"><div class="f" style="margin-bottom:12px"><input id="adt" placeholder="العمل الإداري"><input id="adk" list="cl" placeholder="القضية (اختياري)"><datalist id="cl"></datalist><input id="add_" type="date"><input id="adf" type="file" accept="image/*" multiple onchange="adPick(this)"><div id="ads" style="font-size:13px;margin:6px 0"></div><div id="adp" class="dg"></div><button class="add" onclick="addAd()">➕ إضافة</button></div><div id="adl"></div></div></div>
+<div class="md" id="tom" style="z-index:47;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">✅ الأعمال المطلوبة</div><button onclick="$('tom').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><input id="tos" oninput="drawTd2()" placeholder="🔍 بحث" style="margin-bottom:10px"><div class="f" style="margin-bottom:12px"><input id="tot" placeholder="العمل المطلوب"><input id="tok" list="cl" placeholder="القضية (اختياري)"><input id="tod" type="date"><button class="add" onclick="addTo()">➕ إضافة</button></div><div id="tol"></div></div></div>
+<div class="md" id="cnm" style="z-index:47;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">📞 مواعيد الاستشارات</div><button onclick="$('cnm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><div class="f" style="margin-bottom:12px"><input id="cnt" placeholder="اسم الموكل"><input id="cnp" inputmode="tel" onchange="this.value=cleanPh(this.value)" placeholder="📞 التليفون"><div class="r"><input id="cnd" type="date"><input id="cnh" type="time"></div><textarea id="cnx" rows="2" placeholder="الموضوع"></textarea><button class="add" onclick="addCn()">➕ إضافة ميعاد</button></div><div id="cnl"></div></div></div>
+<div class="md" id="arm" style="z-index:38;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">📦 الأرشيف</div><button onclick="closeAr()" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><div id="arl"></div></div></div>
+<div class="md" id="tdm" style="z-index:44;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">📋 جدول الجلسات</div><button onclick="$('tdm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><div class="f" style="padding:8px"><input id="tdd" type="date" onchange="drawTd()" style="margin:0"></div><div id="tdl"></div></div></div>
+<div class="md" id="qm" style="z-index:46;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">📄 ضيف الملف لأي قضية؟</div><button onclick="QF=[];$('qm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">إلغاء</button></div><div id="qn" style="font-size:13px;color:var(--mu);margin-bottom:8px"></div><div class="f" style="padding:8px"><input id="qs" placeholder="🔍 ابحث باسم الموكل" oninput="qdraw()" style="margin:0"></div><div id="ql"></div></div></div>
+<div class="md" id="dcm" style="z-index:47"><div class="mb"><div style="font-weight:800;font-size:18px;margin-bottom:12px">📎 إضافة مستند</div><div class="r"><button class="ok" onclick="dcg('fi2')">🖼️ صور</button><button class="ok" style="background:#d32f2f" onclick="dcg('fi3')">📄 PDF</button><button class="ok" style="background:#b45309" onclick="$('dcm').style.display='none';scOpen(DM)">📷 مسح</button></div><button onclick="$('dcm').style.display='none'" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">إلغاء</button></div></div>
+<div class="md" id="pvm" style="z-index:48;align-items:stretch;padding:0"><div style="background:var(--card);color:var(--tx);width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;height:100%"><div class="r" style="align-items:center;padding:10px;gap:8px"><div id="pvt" style="flex:1;font-weight:800"></div><button onclick="pdl()" style="flex:0 0 auto;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">📥 حفظ</button><button onclick="backCard()" style="flex:0 0 auto;padding:8px 12px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">⬅️ رجوع</button></div><div id="pvb" style="flex:1;overflow:auto;padding:0 8px 16px"></div></div></div>
+<div class="md" id="scm" style="z-index:49;align-items:stretch;padding:0"><div style="background:var(--card);color:var(--tx);width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;height:100%;padding:10px;gap:8px"><div class="r" style="align-items:center"><div style="flex:1;font-weight:800;font-size:18px">📷 مسح مستند — <span id="scn">0</span> صفحة</div><button onclick="scX()" style="flex:0 0 auto;padding:8px 14px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">إغلاق</button></div><div id="scp" style="flex:1;overflow:auto"><div id="scl" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><div class="r"><button class="ok" onclick="$('scc').click()">📷 صفحة جديدة</button><button class="ok" style="background:#475569" onclick="$('scg').click()">🖼️ من المعرض</button></div><div id="scs" class="r" style="margin-top:10px"><button class="ok" onclick="scSave('img')">🖼️ حفظ كصور</button><button class="ok" style="background:#d32f2f" onclick="scSave('pdf')">📄 حفظ كـ PDF</button></div></div><div id="sce" style="display:none;flex:1;min-height:0;flex-direction:column;gap:8px"><div id="scv" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden"><canvas id="scd" style="touch-action:none"></canvas></div><label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="scz" checked style="width:22px;height:22px;margin:0">🧹 تنظيف الصفحة</label><div class="r"><button class="ok" onclick="scAdd()">✅ إضافة</button><button onclick="scRot()" style="padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">↻ تدوير</button><button onclick="scBack()" style="padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">إلغاء</button></div></div><input id="scc" type="file" accept="image/*" capture="environment" style="display:none" onchange="scLoad(this)"><input id="scg" type="file" accept="image/*" style="display:none" onchange="scLoad(this)"></div></div>
+<div class="md" id="rfm" style="z-index:47;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div class="r" style="align-items:center;margin-bottom:10px"><div style="font-weight:800;font-size:18px;flex:1">⚖️ مبادئ النقض</div><button onclick="$('rfm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">رجوع</button></div><input id="rfq" oninput="RFN=40;drawRf()" placeholder="🔎 ابحث في المبادئ…"><select id="rfk" onchange="RFN=40;drawRf()"><option value="">كل الأقسام</option><option value="مدني">مدني ومرافعات</option><option value="أحوال شخصية">أحوال شخصية</option><option value="جنائي">جنائي</option><option value="تجاري">تجاري وعمالي</option></select><div class="r" style="margin-bottom:8px"><button onclick="$('rfi').click()">⬆️ استيراد ملف مراجع (.json)</button><input id="rfi" type="file" accept=".json" style="display:none" onchange="rfImp(this)"></div><div id="rfc" style="font-size:13px;opacity:.75;margin-bottom:6px"></div><div id="rfl"></div></div></div>
+<div class="md" id="edm" style="z-index:46;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:640px;margin:0 auto 24px"><div style="font-weight:800;font-size:18px;margin-bottom:10px">✏️ تعديل بيانات القضية</div><div class="f"><input id="e_t" placeholder="اسم المدعي"><input id="e_b" placeholder="اسم المدعى عليه"><input id="e_n" placeholder="رقم القضية"><input id="e_c" placeholder="المحكمة"><input id="e_pl" placeholder="المكان"><div class="r"><input id="e_ph" inputmode="tel" onchange="this.value=cleanPh(this.value)" placeholder="التليفون"><button type="button" onclick="pickContact('e_ph')" style="flex:0 0 auto;margin:0 0 8px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)">📇</button><button type="button" onclick="pastePh('e_ph')" style="flex:0 0 auto;margin:0 0 8px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)">📋</button></div><div class="r"><input id="e_fe" inputmode="numeric" placeholder="الأتعاب"><input id="e_pd" inputmode="numeric" placeholder="المدفوع"></div><div class="r"><input id="e_sn" inputmode="numeric" placeholder="رقم الجلسة"><input id="e_st" list="stl" placeholder="نوع الدعوى"></div><input id="e_pr" placeholder="سبب التأجيل"><input id="e_d" type="date"><input id="e_h" type="time"><textarea id="e_s" rows="2" placeholder="ملخص موضوع الدعوى"></textarea><button class="add" onclick="edSave()">💾 حفظ</button><button onclick="edClose()" style="margin-top:8px;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx)">إلغاء</button></div></div></div>
+<div class="md" id="dm" style="z-index:40"><div class="mb" style="max-height:90vh;overflow:auto"><div id="dt" style="font-weight:700"></div><div id="dg" class="dg"></div><div id="ds" style="font-size:13px;color:var(--mu);margin:6px 0"></div><div class="r"><button class="ok" onclick="$('dcm').style.display='flex'">📎 إضافة مستند</button><button onclick="$('dm').style.display='none'">إغلاق</button></div><input id="fi3" type="file" accept="application/pdf" multiple style="display:none" onchange="upl(this)"><input id="fi2" type="file" accept="image/*" multiple style="display:none" onchange="upl(this)"></div></div>
+<div class="md" id="bw" style="z-index:60;background:rgba(0,0,0,.92)" onclick="this.style.display='none'"><button onclick="event.stopPropagation();dlBig()" style="position:fixed;top:12px;inset-inline-end:12px;z-index:61;padding:10px 16px;border:0;border-radius:12px;background:#fff;color:#000;font-weight:900">📥 تحميل</button><button onclick="event.stopPropagation();backCard()" style="position:fixed;top:12px;inset-inline-start:12px;z-index:61;padding:10px 16px;border:0;border-radius:12px;background:#ffe600;color:#000;font-weight:900">⬅️ رجوع</button><div id="bgc" style="position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:61;color:#fff;font-weight:800"></div><img id="bg" style="max-width:100%;max-height:100%"></div>
+<div class="md" id="md" style="z-index:65"><div class="mb"><div id="mt" style="font-weight:700"></div><textarea id="mx"></textarea><input id="mdt" type="date" style="display:none"><div class="r"><button class="ok" onclick="mok()">حفظ / موافق</button><button onclick="mno()">إلغاء</button></div></div></div>
+
+<script>
+function $(i){return document.getElementById(i)}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dgt(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632})}
+function nm(s){return parseFloat(dgt(s).replace(/[^0-9.]/g,''))||0}
+function nrm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
+function cleanPh(s){var d=dgt(s).replace(/[\s\-().]/g,'');if(/^(\+?20|0020)1\d{9}$/.test(d))return '0'+d.replace(/^(\+?20|0020)/,'');return d}
+function dayName(d){try{return new Date(d+"T00:00").toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})}catch(e){return d}}
+function fmd(d){return String(d||"").split("-").reverse().join("/")}
+function dwk(d){try{var r=new Date(d+"T00:00").toLocaleDateString("ar-EG",{weekday:"long"});return r&&r.indexOf("Invalid")<0?r+" ":""}catch(e){return""}}
+function dl(d){return Math.round((new Date(d+'T00:00')-new Date(ymd(new Date())+'T00:00'))/864e5)}
+function copyTxt(t,msg){if(!t){alert('مفيش نص للنسخ');return}navigator.clipboard.writeText(t).then(function(){alert(msg||'تم النسخ ✅')}).catch(function(){alert('انسخ النص يدوياً من المربع')})}
+
+(function(){
+var K='lk_cred',P='lk_pin',ov=null,md=null;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch(e){return false}}
+function delk(k){try{localStorage.removeItem(k)}catch(e){}}
+function tb(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function fb(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function rnd(n){return crypto.getRandomValues(new Uint8Array(n))}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lk:'+s));return tb(b)}
+function verify(){return navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:fb(get(K)),transports:['internal']}],userVerification:'required',timeout:60000}})}
+function lockScreen(){
+ var cid=get(K),pin=get(P);ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;z-index:99999;background:linear-gradient(125deg,#4A3405,#8F6A0A,#D4A017,#4A3405);color:#fff2c4;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px';
+ ov.innerHTML='<div style="width:100%;max-width:320px"><div style="font-size:22px;font-weight:900;margin-bottom:12px">🔒 مفكرة الجلسات</div>'+(cid?'<button id="lkb" class="add" style="margin-bottom:8px">👆 افتح بالبصمة</button>':'')+(pin?'<input id="lki" type="password" inputmode="numeric" placeholder="الرمز السري" style="width:100%;padding:12px;border-radius:10px;text-align:center;font-size:18px;margin-bottom:8px"><button id="lkp" class="add">🔢 افتح بالرمز</button>':'')+'<div id="lkm" style="font-size:13px;margin-top:8px"></div></div>';
+ document.body.appendChild(ov);
+ async function fp(){try{await verify();ov.remove();ov=null}catch(e){$('lkm').textContent='اضغط افتح بالبصمة'}}
+ async function pn(){try{if(await sha($('lki').value)===get(P)){ov.remove();ov=null}else $('lkm').textContent='الرمز غلط'}catch(e){}}
+ if(cid){$('lkb').onclick=fp;setTimeout(fp,300)}if(pin){$('lkp').onclick=pn;$('lki').onkeydown=function(e){if(e.key==='Enter')pn()}}
+}
+function panel(){
+ if(md){md.remove();md=null;return}
+ md=document.createElement('div');md.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px';
+ document.body.appendChild(md);md.onclick=function(e){if(e.target===md){md.remove();md=null}};
+ function rdr(msg){
+  var cid=get(K),pin=get(P);
+  md.innerHTML='<div class="mb" style="text-align:center"><b style="font-size:18px">🔒 قفل المفكرة</b><div style="margin:10px 0">البصمة: '+(cid?'✅':'❌')+' · الرمز: '+(pin?'✅':'❌')+'</div>'+(cid?'':'<button id="lkf" class="add" style="margin-bottom:8px">👆 تفعيل البصمة</button>')+(pin?'':'<input id="lkn" type="password" inputmode="numeric" placeholder="رمز جديد (4 أرقام+)"><button id="lks" class="add" style="margin-bottom:8px">🔢 حفظ الرمز</button>')+((cid||pin)?'<input id="lkn2" type="password" inputmode="numeric" placeholder="الرمز الحالي للإلغاء"><button id="lkr" class="add" style="background:#c0392b;margin-bottom:8px">🔓 إلغاء القفل</button>':'')+'<button id="lkc" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx)">إغلاق</button><div id="lkq" style="font-size:13px;margin-top:8px">'+(msg||'')+'</div></div>';
+  $('lkc').onclick=function(){md.remove();md=null};
+  if($('lkf'))$('lkf').onclick=async function(){try{var c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'مفكرة الجلسات'},user:{id:rnd(16),name:'lawyer',displayName:'المحامي'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});if(set(K,tb(c.rawId)))rdr('✅ اتفعلت البصمة')}catch(e){$('lkq').textContent='البصمة مش متاحة هنا'}};
+  if($('lks'))$('lks').onclick=async function(){var v=$('lkn').value;if(!/^\d{4,12}$/.test(v)){$('lkq').textContent='4 أرقام على الأقل';return}if(set(P,await sha(v)))rdr('✅ اتفعل الرمز')};
+  if($('lkr'))$('lkr').onclick=async function(){try{if(get(P)&&await sha($('lkn2').value)!==get(P))throw 0;delk(K);delk(P);rdr('تم إلغاء القفل')}catch(e){$('lkq').textContent='الرمز غلط'}};
+ }
+ rdr();
+}
+var tg=document.createElement('button');tg.textContent='🔒 القفل';
+tg.style.cssText='position:fixed;top:6px;inset-inline-start:6px;z-index:40;padding:4px 10px;border:0;border-radius:8px;background:#0d2342;color:#fff;font-size:12px;font-weight:700';
+tg.onclick=panel;document.body.appendChild(tg);if(get(K)||get(P))lockScreen();
+})();
+
+var K="galsat_v1",AK="admin_v1",TK="todo_v1",CK="consults_v1";
+var L=[],AL=[],TD=[],CN=[],db=null,col=null,adc=null,tdc=null,cnc=null,UM={},NUM={};
+try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+try{AL=JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){}
+try{TD=JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){}
+try{CN=JSON.parse(localStorage.getItem(CK)||"[]")}catch(e){}
+function save(){if(!col)try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
+function saveAd(){if(!adc)try{localStorage.setItem(AK,JSON.stringify(AL))}catch(e){}}
+function saveTd(){if(!tdc)try{localStorage.setItem(TK,JSON.stringify(TD))}catch(e){}}
+function saveCn(){if(!cnc)try{localStorage.setItem(CK,JSON.stringify(CN))}catch(e){}}
+
+var IDB=null;
+function openIDB(){return new Promise(function(res,rej){if(IDB){res(IDB);return}var rq=indexedDB.open('LawOfficeBlobs',1);rq.onupgradeneeded=function(){if(!rq.result.objectStoreNames.contains('blobs'))rq.result.createObjectStore('blobs')};rq.onsuccess=function(){IDB=rq.result;res(IDB)};rq.onerror=function(){rej(rq.error)}})}
+async function blobPut(blob,pref){
+ try{if(window.claude&&claude.use){var A=await claude.use('assets');if(A){var r=await A.upload(blob);return r.id}}}catch(e){}
+ var d=await openIDB(),id=(pref||'b')+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+ await new Promise(function(res,rej){var tx=d.transaction('blobs','readwrite');tx.objectStore('blobs').put(blob,id);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}});
+ UM[id]=URL.createObjectURL(blob);return id;
+}
+async function blobGet(id){
+ try{var d=await openIDB();var b=await new Promise(function(res){var tx=d.transaction('blobs','readonly'),rq=tx.objectStore('blobs').get(id);rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){res(null)}});if(b)return b}catch(e){}
+ try{var r=await fetch('/_blob/'+id);if(r.ok)return await r.blob()}catch(e){}
+ return null;
+}
+function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){UM[id]=URL.createObjectURL(b);document.querySelectorAll('img[data-bid="'+id+'"]').forEach(function(im){im.src=UM[id]})}});return '/_blob/'+id}
+
+(async function(){
+ try{
+  if(!window.claude||!claude.use){
+   $("st").textContent="v5 · 💾 حفظ محلي · "+(gmKey()?"🤖 جيميناي ("+gmModel()+") متصل":"⚙️ أضف مفتاح جيميناي");
+   if(gmKey())libSync(true);
+   return;
+  }
+  db=await claude.use("db");if(!db)return;
+  $("st").textContent="v5 · ✅ متصل بالحساب السحابي";
+  col=db.collection("cases");adc=db.collection("admin");tdc=db.collection("todo");cnc=db.collection("consults");
+  cnc.onSnapshot(function(s){CN=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawCn()},function(){});
+  tdc.onSnapshot(function(s){TD=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawTd2()},function(){});
+  adc.onSnapshot(function(s){AL=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawAd()},function(){});
+  col.onSnapshot(function(s){L=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});draw();if(DM)paint()},function(){});
+ }catch(e){}
+})();
+
+/* محرك جيميناي + مكتبة الكتب */
+function gmKey(){return (localStorage.getItem('gm_key')||'').trim()}
+function gmModel(){return (localStorage.getItem('gm_mod')||'gemini-3-flash-preview').trim()}
+function gmOpen(){
+ $('gm_key').value=gmKey();
+ var m=gmModel(),sel=$('gm_mod'),found=false;
+ for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===m){sel.selectedIndex=i;found=true;break}
+ $('gm_cust').value=found?'':m;$('gm_st').textContent=gmKey()?'✅ يوجد مفتاح محفوظ':'⚠️ لم يتم إدخال مفتاح بعد';$('gmm').style.display='flex';
+}
+function gmClear(){localStorage.removeItem('gm_key');$('gm_key').value='';$('gm_st').textContent='تم مسح المفتاح'}
+async function gmSave(){
+ var k=$('gm_key').value.trim(),m=($('gm_cust').value.trim()||$('gm_mod').value||'gemini-3-flash-preview');
+ if(!k){alert('اكتب مفتاح Gemini API Key');return}
+ localStorage.setItem('gm_key',k);localStorage.setItem('gm_mod',m);
+ $('gm_st').textContent='جاري اختبار الاتصال…';
+ try{
+  var r=await aiText('أجب بكلمة واحدة: جاهز',[],{json:false});
+  $('gm_st').textContent='✅ متصل بنجاح! ('+r.text.slice(0,30)+')';
+  $("st").textContent="v5 · 🤖 جيميناي ("+m+") متصل";
+  libSync(true);
+ }catch(e){$('gm_st').textContent='❌ فشل الاتصال: '+e.message}
+}
+async function gmFetchModels(){
+ var k=($('gm_key').value||gmKey()).trim();if(!k){alert('اكتب المفتاح أولاً');return}
+ $('gm_st').textContent='جاري جلب الموديلات…';
+ try{
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));
+  var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+  var sel=$('gm_mod');sel.innerHTML='';
+  (j.models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf('generateContent')>-1}).forEach(function(m){
+   var id=m.name.replace(/^models\//,''),op=document.createElement('option');op.value=id;op.textContent=id;sel.appendChild(op);
+  });
+  $('gm_st').textContent='✅ تم تحميل '+sel.options.length+' موديل';
+ }catch(e){$('gm_st').textContent='❌ خطأ: '+e.message}
+}
+function blobToB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=rej;r.readAsDataURL(blob)})}
+
+var LIB_DOCS=[];
+function libStoreId(){return (localStorage.getItem('gm_store')||'').trim()}
+async function libEnsureStore(){
+ var k=gmKey();if(!k){gmOpen();throw new Error('أدخل مفتاح Gemini API أولاً')}
+ var sid=libStoreId();
+ if(sid){
+  var chk=await fetch('https://generativelanguage.googleapis.com/v1beta/'+sid+'?key='+encodeURIComponent(k));
+  if(chk.ok)return sid;
+ }
+ var ls=await fetch('https://generativelanguage.googleapis.com/v1beta/fileSearchStores?key='+encodeURIComponent(k));
+ var lj=await ls.json();
+ var hit=(lj.fileSearchStores||[]).filter(function(s){return s.displayName==='LawOffice_LegalBooks'})[0];
+ if(hit){localStorage.setItem('gm_store',hit.name);return hit.name}
+ var cr=await fetch('https://generativelanguage.googleapis.com/v1beta/fileSearchStores?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({displayName:'LawOffice_LegalBooks'})});
+ var cj=await cr.json();if(!cr.ok)throw new Error((cj.error&&cj.error.message)||cr.status);
+ localStorage.setItem('gm_store',cj.name);return cj.name;
+}
+function libOpen(){$('libm').style.display='flex';libSync(false)}
+async function libSync(silent){
+ var k=gmKey(),st=$('lib_st'),el=$('lib_list');
+ if(!k){if(!silent&&st)st.textContent='⚠️ أضف مفتاح جيميناي من الإعدادات لتشغيل المكتبة';return}
+ try{
+  if(!silent&&st)st.textContent='جاري مزامنة المكتبة…';
+  var sid=await libEnsureStore();
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/'+sid+'/documents?pageSize=20&key='+encodeURIComponent(k));
+  var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+  LIB_DOCS=j.documents||[];
+  var nb=$('nlib');if(nb)nb.textContent=LIB_DOCS.length;
+  if(!silent&&st)st.textContent='✅ متزامن ('+LIB_DOCS.length+' كتاب)';
+  if(el){
+   el.innerHTML=LIB_DOCS.length?LIB_DOCS.map(function(d){
+    var sz=d.sizeBytes?(Math.round(d.sizeBytes/1024)+' KB'):'';
+    var state=d.state==='STATE_ACTIVE'?'✅ جاهز':(d.state==='STATE_PENDING'?'⏳ جاري الفهرسة':'⚠️ '+d.state);
+    return '<div class="bk"><div style="flex:1"><b>📖 '+esc(d.displayName||d.name)+'</b><div style="font-size:12px;color:var(--mu)">'+state+(sz?' · '+sz:'')+'</div></div><button onclick="libDel(\''+esc(d.name)+'\')" style="padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:#fee2e2;color:#991b1b;font-weight:800">🗑️</button></div>';
+   }).join(''):'<div class="e">لم ترفع كتباً بعد. اضغط «رفع كتاب» أعلاه.</div>';
+  }
+ }catch(e){if(!silent&&st)st.textContent='❌ خطأ: '+e.message}
+}
+async function libUpload(el){
+ var fs=[].slice.call(el.files);el.value='';if(!fs.length)return;
+ var st=$('lib_st'),k=gmKey();
+ try{
+  var sid=await libEnsureStore();
+  for(var i=0;i<fs.length;i++){
+   var f=fs[i],mime=f.type||(/\.pdf$/i.test(f.name)?'application/pdf':'text/plain');
+   st.textContent='⏳ جاري رفع وفهرسة ('+(i+1)+'/'+fs.length+'): '+f.name+'…';
+   var bnd='LawLib'+Date.now(),meta=JSON.stringify({displayName:f.name,mimeType:mime,chunkingConfig:{whiteSpaceConfig:{maxTokensPerChunk:400,maxOverlapTokens:60}}});
+   var p1='--'+bnd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+meta+'\r\n--'+bnd+'\r\nContent-Type: '+mime+'\r\n\r\n';
+   var body=new Blob([p1,f,'\r\n--'+bnd+'--'],{type:'multipart/related; boundary='+bnd});
+   var ur=await fetch('https://generativelanguage.googleapis.com/upload/v1beta/'+sid+':uploadToFileSearchStore?uploadType=multipart&key='+encodeURIComponent(k),{method:'POST',headers:{'X-Goog-Upload-Protocol':'multipart'},body:body});
+   var op=await ur.json();if(!ur.ok)throw new Error((op.error&&op.error.message)||ur.status);
+   while(op&&op.name&&!op.done){
+    await new Promise(function(r){setTimeout(r,2500)});
+    var pr=await fetch('https://generativelanguage.googleapis.com/v1beta/'+op.name+'?key='+encodeURIComponent(k));
+    op=await pr.json();
+    if(op.error)throw new Error(op.error.message||'فشلت الفهرسة');
+   }
+  }
+  st.textContent='✅ تمت إضافة وفهرسة الكتب بنجاح!';
+  await libSync(false);
+ }catch(e){st.textContent='❌ خطأ في الرفع: '+e.message}
+}
+async function libDel(docName){
+ var k=gmKey();if(!k)return;
+ modal('تحذف هذا الكتاب من مكتبة جيميناي؟','',false,async function(){
+  $('lib_st').textContent='جاري الحذف…';
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/'+docName+'?force=true&key='+encodeURIComponent(k),{method:'DELETE'});
+  if(r.ok)await libSync(false);else $('lib_st').textContent='❌ تعذر الحذف';
+ });
+}
+async function libAsk(){
+ var q=$('lib_q').value.trim();if(!q){alert('اكتب سؤالك أولاً');return}
+ var st=$('lib_st'),ans=$('lib_ans'),ct=$('lib_cites');
+ ans.style.display='block';ans.value='جاري البحث في كتبك وصياغة الإجابة…';ct.innerHTML='';
+ try{
+  var r=await aiText('أنت باحث قانوني مصري. أجب على السؤال التالي بالاعتماد الدقيق على مكتبة الكتب المرفوعة مع ذكر المبدأ واسم المرجع إن ظهر في النصوص:\n\n'+q,[],{useBooks:true});
+  ans.value=r.text;ct.innerHTML=renderCites(r.cites);st.textContent='✅ تم استخراج الإجابة من المكتبة';
+ }catch(e){ans.value='';st.textContent='❌ خطأ: '+e.message}
+}
+function renderCites(cites){
+ if(!cites||!cites.length)return '';
+ var seen={},uniq=[];
+ cites.forEach(function(c){var key=(c.title||'')+'|'+(c.text||'').slice(0,40);if(!seen[key]){seen[key]=1;uniq.push(c)}});
+ return '<div class="cite"><b>📚 المراجع المستشهد بها من مكتبة كتبك:</b>'+uniq.slice(0,6).map(function(c){return '<div style="margin-top:4px;border-top:1px dashed var(--bd);padding-top:4px">📖 <b>'+esc(c.title||'كتاب من المكتبة')+'</b>'+(c.text?'<div style="opacity:.8;font-size:12px">'+esc(c.text.slice(0,220))+'…</div>':'')+'</div>'}).join('')+'</div>';
+}
+
+async function aiText(prompt,blobs,opts){
+ opts=opts||{};var k=gmKey();
+ if(k){
+  var parts=[{text:prompt}];
+  if(blobs&&blobs.length){for(var i=0;i<blobs.length;i++){parts.push({inline_data:{mime_type:blobs[i].type||'image/jpeg',data:await blobToB64(blobs[i])}})}}
+  var body={contents:[{role:'user',parts:parts}],generationConfig:{temperature:opts.json?0.1:0.25}};
+  if(opts.json)body.generationConfig.responseMimeType='application/json';
+  var sid=libStoreId();
+  if(opts.useBooks&&sid&&LIB_DOCS.length){body.tools=[{fileSearch:{fileSearchStoreNames:[sid]}}]}
+  var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(gmModel())+':generateContent?key='+encodeURIComponent(k);
+  var resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  var data=await resp.json();
+  if(!resp.ok)throw new Error((data.error&&data.error.message)||('HTTP '+resp.status));
+  var cand=(data.candidates||[])[0]||{};
+  var txt=((cand.content||{}).parts||[]).map(function(p){return p.text||''}).join('\n');
+  if(!txt)throw new Error('لم يصل نص من جيميناي');
+  var cites=((cand.groundingMetadata||{}).groundingChunks||[]).map(function(g){return g.retrievedContext||{}}).filter(function(c){return c.title||c.text});
+  if(opts.onText)opts.onText({text:txt});
+  return {text:txt,cites:cites};
+ }
+ if(window.claude&&claude.use){
+  var S=await claude.use('sample');
+  if(S){
+   if(opts.json)return {text:JSON.stringify(await S.json(prompt,{images:blobs||[],modelTier:'default'})),cites:[]};
+   var o={modelTier:opts.complex?'complex':'default',cache:false,onText:opts.onText};
+   if(blobs&&blobs.length)o.images=blobs;
+   var res=await S(prompt,o);return {text:res.text,cites:[]};
+  }
+ }
+ gmOpen();throw new Error('أدخل مفتاح Gemini API في الإعدادات');
+}
+async function aiJson(prompt,blobs){var r=await aiText(prompt,blobs,{json:true});var m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text)}
+
+/* إدارة القضايا */
+var ORD=["أول","تاني","تالت","رابع","خامس","سادس","سابع","تامن","تاسع","عاشر"];
+function ordN(n){return n<=10?ORD[n-1]+" جلسة":"الجلسة "+n}
+function hsPost(x,nd,nh,rs){var hs=(x.hs&&x.hs.length)?x.hs.map(function(o){return Object.assign({},o)}):[{n:parseInt(x.sn)||1,d:x.d,h:x.h||""}];var l=hs[hs.length-1];l.r="اتأجلت إلى "+fmd(nd)+(rs?" — "+rs:"");hs.push({n:l.n+1,d:nd,h:nh||""});return hs}
+function hsBoxes(x){var s;if(x.hs&&x.hs.length)s=x.hs.slice().sort(function(a,b){return a.n-b.n});else if(x.fs)s=[{n:1,d:x.d,h:x.h}];else if(parseInt(x.sn)>0&&x.d)s=[{n:parseInt(x.sn),d:x.d,h:x.h}];else return'';var last=s.length-1;return s.map(function(o,i){var c=(o.n==1?'fsb':'hsb')+(i==last&&s.length>1?' cur':'');return '<div class="'+c+'">'+(o.n==1?'🆕 ':(i==last?'👉 ':''))+ordN(o.n)+': '+dwk(o.d)+fmd(o.d)+(o.h?' — '+esc(o.h):'')+(o.r?'<br><small>↳ '+esc(o.r)+'</small>':'')+'</div>'}).join('')}
+var NPAL=["#ffd400","#4fd1ff","#ff7ab8","#5be37d","#ff9f43","#c4a1ff"];
+function nxHtml(t){var i=0;return String(t).split("\n").filter(function(l){return l.trim()}).map(function(l){var c=NPAL[i%NPAL.length];i++;return '<span class="nl" style="color:'+c+'">'+esc(l)+'</span>'}).join("")}
+function pend(x){return (x.tk||[]).filter(function(t){return !t.ok}).length}
+function wa(p){var d=dgt(p).replace(/[^0-9]/g,'');if(d.indexOf('0')==0)d='20'+d.slice(1);return d}
+function caseUpdate(id,u){if(col)return col.doc(id).update(u);var x=L.filter(function(y){return y.id==id})[0];if(x){Object.assign(x,u);save();draw()}return Promise.resolve()}
+function tgAdd(o){var f=$('addf'),b=$('addtg');if(!f||!b)return;var s=(o===true)?true:(o===false)?false:(f.style.display==='none');f.style.display=s?'':'none';b.textContent=s?'➖ إخفاء النموذج ▲':'➕ إضافة / تأجيل جلسة ▼'}
+function add(){var t=$("ti").value.trim(),d=$("da").value;if(!t||!d){alert("اكتب اسم الموكل والتاريخ على الأقل");return}var o={t:t,b:$("bi").value.trim(),n:$("no").value.trim(),c:$("co").value.trim(),pl:$("pl").value.trim(),ph:cleanPh($("ph").value.trim()),fe:$("fe").value.trim(),pd:$("pd").value.trim(),d:d,h:$("tm").value,x:$("nt").value.trim(),ok:false,fs:$("fs").checked,sn:$("sn").value.trim(),st:$("st_in").value.trim()},id="c"+Date.now();$("fs").checked=false;["ti","bi","no","co","pl","ph","fe","pd","da","tm","nt","sn","st_in"].forEach(function(i){$(i).value=""});tgAdd(false);if(col)col.doc(id).set(o);else{o.id=id;L.push(o);save();draw()}}
+function postp(){var t=$("ti").value.trim().toLowerCase(),nd=$("da").value,rs=($("rsn").value||"").trim();if(!t||!nd){alert("اكتب اسم الموكل والتاريخ الجديد");return}var m=L.filter(function(y){return !y.ok&&(y.t+" "+y.n).toLowerCase().indexOf(t)>-1});if(!m.length){alert("مفيش جلسة بالاسم ده");return}if(m.length>1){alert("في أكتر من جلسة بالاسم ده");return}var x=m[0],nh=$("tm").value||x.h,nx=(x.x?x.x+"\n":"")+"اتأجلت من "+fmd(x.d)+" إلى "+fmd(nd)+(rs?" — "+rs:"");var hz=hsPost(x,nd,nh,rs),u={pr:rs,d:nd,h:nh||"",x:nx,ok:false,fs:false,hs:hz,sn:String(hz[hz.length-1].n)};tgAdd(false);caseUpdate(x.id,u);["ti","bi","no","co","da","tm","nt","rsn"].forEach(function(i){$(i).value=""})}
+function del(id){modal("تمسح الجلسة دي؟","",false,function(){if(col)col.doc(id).delete();else{L=L.filter(function(x){return x.id!=id});save();draw()}})}
+function tog(id){var x=L.filter(function(y){return y.id==id})[0];if(x)caseUpdate(id,{ok:!x.ok})}
+function note(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;modal("الملاحظات",x.x||"",true,function(v){caseUpdate(id,{x:v.trim()})})}
+function arc(id,v){caseUpdate(id,{ar:!!v})}
+var EDID=null;
+function edc(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;EDID=id;$("e_t").value=x.t||"";$("e_b").value=x.b||"";$("e_n").value=x.n||"";$("e_c").value=x.c||"";$("e_pl").value=x.pl||"";$("e_ph").value=x.ph||"";$("e_fe").value=x.fe||"";$("e_pd").value=x.pd||"";$("e_d").value=x.d||"";$("e_h").value=x.h||"";$("e_sn").value=x.sn||"";$("e_st").value=x.st||"";$("e_pr").value=x.pr||"";$("e_s").value=x.s||"";$("edm").style.display="flex"}
+function edClose(){$("edm").style.display="none";EDID=null}
+function edSave(){var x=L.filter(function(y){return y.id==EDID})[0];if(!x)return;var d=$("e_d").value;if(!d){alert("اكتب تاريخ الجلسة");return}var u={t:$("e_t").value.trim(),b:$("e_b").value.trim(),n:$("e_n").value.trim(),c:$("e_c").value.trim(),pl:$("e_pl").value.trim(),ph:cleanPh($("e_ph").value.trim()),fe:$("e_fe").value.trim(),pd:$("e_pd").value.trim(),d:d,h:$("e_h").value||"",sn:$("e_sn").value.trim(),st:$("e_st").value.trim(),pr:$("e_pr").value.trim(),s:$("e_s").value.trim()};if(d!=x.d)u.x=(x.x?x.x+"\n":"")+"✏️ اتعدل ميعاد الجلسة من "+fmd(x.d)+" إلى "+fmd(d);var id=EDID;edClose();caseUpdate(id,u)}
+
+function wm(x){var hs=(x.hs||[]).slice().sort(function(a,b){return a.n-b.n}),when=dayName(x.d)+(x.h?' الساعة '+x.h:''),req=[];(x.tk||[]).forEach(function(t){if(!t.ok)req.push(t.t)});var ds='الدعوى رقم '+(x.n||'')+(x.t?' المرفوعة من '+x.t:'')+(x.b?' ضد '+x.b:'')+(x.st?' ('+x.st+')':''),m='السيد الفاضل / '+(x.t||'')+'\nتحية طيبة وبعد،\n';if(hs.length>1){var pv=hs[hs.length-2],rs=x.pr||pv.r||'';m+='نحيطكم علماً بأن '+ds+' قد تأجلت من جلسة '+fmd(pv.d)+' إلى جلسة '+when+'.\n'+(rs?'قرار الجلسة السابقة: '+rs+'\n':'')}else if(x.fs)m+='نحيطكم علماً بأول جلسة في '+ds+' يوم '+when+'.\n';else m+='نذكّركم بميعاد جلسة '+ds+': '+when+'.\n';if(x.c)m+='المحكمة: '+x.c+'\n';if(x.pl)m+='المكان: '+x.pl+'\n';if(req.length)m+='\nالمطلوب:\n'+req.map(function(r){return '- '+r}).join('\n')+'\n';return m+'\nمع خالص التحية،\nمكتب المحاماة'}
+function tkSet(id,a){caseUpdate(id,{tk:a})}
+function tkT(id,i){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;var a=(x.tk||[]).map(function(t){return{t:t.t,ok:t.ok}});if(a[i]){a[i].ok=!a[i].ok;tkSet(id,a)}}
+function tkX(id,i){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;var a=(x.tk||[]).map(function(t){return{t:t.t,ok:t.ok}});a.splice(i,1);tkSet(id,a)}
+function tkA(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;modal('المطلوب قبل الجلسة (سطر لكل مهمة)','',true,function(v){var n=String(v||'').split('\n').map(function(s){return s.trim()}).filter(Boolean).map(function(t){return{t:t,ok:false}});if(n.length)tkSet(id,(x.tk||[]).map(function(t){return{t:t.t,ok:t.ok}}).concat(n))})}
+var LC='display:inline-block;padding:3px 10px;border-radius:10px;border:2px solid #d32f2f;background:#fff;color:#d32f2f;text-decoration:none;font-size:14px;font-weight:800';
+var LW='display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:10px;background:#25D366;color:#fff;text-decoration:none;font-size:14px;font-weight:800;direction:ltr';
+var WI='<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+function cx(x,m){var h='';if(m==1&&x.ph){var tx=encodeURIComponent(wm(x));h+='<p style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">📞 <a href="tel:'+esc(dgt(x.ph))+'" style="color:inherit;text-decoration:none">'+esc(x.ph)+'</a> <a style="'+LC+'" href="tel:'+esc(dgt(x.ph))+'">اتصال</a><a style="'+LW+'" target="_blank" rel="noopener" href="https://wa.me/'+wa(x.ph)+'?text='+tx+'">'+WI+' WhatsApp</a></p>'}if(m!=1&&nm(x.fe)){var r=nm(x.fe)-nm(x.pd);h+='<p>💰 الأتعاب '+nm(x.fe)+' — مدفوع '+nm(x.pd)+' — '+(r>0?'متبقي '+r:'خالصة ✅')+'</p>'}if(m!=1&&x.tk&&x.tk.length)h+='<div style="margin:4px 0">'+x.tk.map(function(t,i){return '<p data-id="'+x.id+'" onclick="tkT(this.dataset.id,'+i+')" style="cursor:pointer;margin:3px 0;'+(t.ok?'opacity:.6;text-decoration:line-through':'')+'">'+(t.ok?'✅ ':'⬜ ')+esc(t.t)+'<span data-id="'+x.id+'" onclick="event.stopPropagation();tkX(this.dataset.id,'+i+')" style="float:left;padding:0 8px">✕</span></p>'}).join('')+'</div>';return h}
+
+var CI=0;
+function wHn(x){var n=0;if(x.hs&&x.hs.length){x.hs.forEach(function(o){if((parseInt(o.n)||0)>n)n=parseInt(o.n)||0})}else n=parseInt(x.sn)||(x.fs?1:0);return n}
+function card(x,cls){
+ var z=dl(x.d),al=(!x.ok&&z>=0&&z<=2)?'<p class="al'+(z==1?' y':'')+'">⏰ '+(z==0?'الجلسة النهارده':z==1?'الجلسة بكرة':'باقي يومين على الجلسة')+(x.pr?' — 📌 '+esc(x.pr):(pend(x)?' — فاضل '+pend(x)+' مطلوب 📝':''))+'</p>':'';
+ var nn=NUM[x.id]||0,docN=(x.f||[]).length+(x.pf||[]).length;
+ return '<div class="c pc'+(CI++%9)+' '+cls+'" style="--h:'+[210,6,52,140,268,28,180,330,85][nn%9]+'">'+al
+ +'<div class="bx hd"><div class="hr"><span class="nb">'+nn+'</span><div class="hn"><small>المدعي / الموكل</small><b>'+esc(x.t)+'</b>'+(wHn(x)==1?'<span style="display:inline-block;margin-inline-start:8px;padding:1px 10px;border-radius:10px;background:#00a844;color:#fff;font-size:12px;font-weight:800">🆕 أول جلسة</span>':'')+'</div></div>'
+ +((x.n||x.st||x.sn||x.b||hsBoxes(x))?'<div class="hg">'+(x.n?'<div class="hc w"><small>رقم الدعوى</small><b>'+esc(x.n)+'</b></div>':'')+(x.st?'<div class="hc"><small>نوع الدعوى</small><b>'+esc(x.st)+'</b></div>':'')+(x.sn?'<div class="hc"><small>الجلسة</small><b>'+esc(ordN(parseInt(x.sn)||1).replace(' جلسة',''))+'</b></div>':'')+(hsBoxes(x)?'<div class="hc w" style="background:none;border:0;padding:0">'+hsBoxes(x)+'</div>':'')+(x.b?'<div class="hc w df"><small>ضد (المدعى عليه)</small><b>'+esc(x.b)+'</b></div>':'')+'</div>':'')+'</div>'
+ +((x.c||x.pl)?'<div class="bx hd"><div class="hg">'+(x.c?'<div class="hc w"><small>🏛️ المحكمة</small><b>'+esc(x.c)+'</b></div>':'')+(x.pl?'<div class="hc w"><small>📍 المكان</small><b>'+esc(x.pl)+'</b></div>':'')+'</div></div>':'')
+ +(x.ph?'<div class="bx hd"><div class="hg"><div class="hc w"><small>📞 التليفون والواتساب</small>'+cx(x,1)+'</div></div></div>':'')
+ +cx(x)+'<p class="tm">📅 '+dayName(x.d)+(x.h?' — 🕘 '+x.h:'')+'</p>'
+ +(x.s?'<p style="background:rgba(255,255,255,.55);padding:6px 10px;border-radius:8px;font-size:14px">⚖️ '+esc(x.s)+'</p>':'')
+ +(x.x?'<p class="nx">'+nxHtml(x.x)+'</p>':'')
+ +'<div class="a"><button onclick="openClientProfile(\''+encodeURIComponent(x.t)+'\')">👤 ملف الموكل</button><button onclick="tog(\''+x.id+'\')">'+(x.ok?'↩️ رجّعها':'✅ تمت')+'</button><button onclick="opin(\''+x.id+'\')">🧠 رأي قانوني'+(x.op?(x.opk===opk(x)?' ✓':' 🔄'):'')+'</button><button onclick="rep(\''+x.id+'\')">✍️ المذكرات'+(x.rd?' ✓':'')+'</button><button onclick="note(\''+x.id+'\')">📝 ملاحظة</button><button onclick="dpick(\''+x.id+'\')" class="xm">📎 مستند'+(docN?' ('+docN+')':'')+'</button>'+(docN?'<button onclick="showDocs(\''+x.id+'\')" class="xm">🖼️ عرض ('+docN+')</button>':'')+'<button onclick="nbOpen(\''+x.id+'\')" class="xm">📓 نوت جيميناي</button><button onclick="tkA(\''+x.id+'\')" class="xm">✅ مطلوب</button><button onclick="edc(\''+x.id+'\')" class="xm">✏️ تعديل</button><button onclick="arc(\''+x.id+'\',1)" class="xm">📦 أرشيف</button><button onclick="del(\''+x.id+'\')" class="xm">🗑️ مسح</button><button onclick="this.parentNode.classList.toggle(&quot;mo&quot;)">المزيد</button></div></div>';
+}
+function drawFee(){var e=$('fee');if(!e)return;var a=L.filter(function(x){return nm(x.fe)-nm(x.pd)>0}),t=0;a.forEach(function(x){t+=nm(x.fe)-nm(x.pd)});e.innerHTML=a.length?'<details style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:12px"><summary style="font-weight:800">💰 متبقي من الأتعاب: '+t+' جنيه ('+a.length+' موكل)</summary>'+a.map(function(x){return '<p style="margin:6px 0">'+esc(x.t)+(x.n?' — '+esc(x.n):'')+': '+(nm(x.fe)-nm(x.pd))+' جنيه</p>'}).join('')+'</details>':''}
+function drawBn(){drawFee();var e=$("bn");if(!e)return;var lab=["🔴 النهارده","🟡 بكرة","🟣 بعد يومين"],h="";for(var k=0;k<3;k++){var d=ymd(new Date(Date.now()+k*864e5));L.filter(function(x){return !x.ar&&!x.ok&&x.d==d}).sort(function(p,r){return (p.h||"").localeCompare(r.h||"")}).forEach(function(x){h+='<div class="bi b'+k+'"><div class="bt">'+lab[k]+(x.h?' — 🕘 '+esc(x.h):'')+'</div><div class="bn2">المدعي/'+esc(x.t)+(x.n?' — '+esc(x.n):'')+'</div>'+(x.c?'<div class="bc">🏛️ '+esc(x.c)+'</div>':'')+(x.pr?'<div class="bc">📌 '+esc(x.pr)+'</div>':'')+'</div>'})}e.innerHTML=h?'<div class="bh">⚠️ جلسات قريبة</div>'+h:''}
+function drawAr(){drawBn();var a=L.filter(function(x){return x.ar});var n=$("nar");if(n)n.textContent=a.length;var e=$("arl");if(!e)return;e.innerHTML=a.length?a.map(function(x){return '<div class="c"><h3>'+esc(x.t)+'</h3><p>📅 '+esc(x.d)+'</p><div class="a"><button onclick="arc(\''+x.id+'\',0)">↩️ استرجاع</button><button onclick="del(\''+x.id+'\')">🗑️ مسح</button></div></div>'}).join(""):'<div class="e">الأرشيف فاضي</div>'}
+function openAr(){$("arm").style.display="flex";drawAr()}
+function closeAr(){$("arm").style.display="none"}
+function fq(){var s=$("sq");if(!s)return;var q=nrm(s.value).trim();document.querySelectorAll("#l > div.c").forEach(function(e){e.style.display=(!q||nrm(e.textContent).indexOf(q)>-1)?"":"none"})}
+function draw(){
+ var now=new Date(),td=ymd(now),tmr=ymd(new Date(now.getTime()+864e5)),wk=ymd(new Date(now.getTime()+7*864e5));
+ NUM={};L.slice().sort(function(p,r){return (parseInt(String(p.id).replace(/\D/g,''))||0)-(parseInt(String(r.id).replace(/\D/g,''))||0)}).forEach(function(x,i){NUM[x.id]=i+1});
+ drawAr();var q=nrm($("q").value).trim(),a=L.filter(function(x){return !x.ar&&(!q||nrm(x.t+" "+x.b+" "+x.n+" "+x.c).indexOf(q)>-1)}).sort(function(p,r){return (p.d+(p.h||"23:59")).localeCompare(r.d+(r.h||"23:59"))});
+ $("n0").textContent=L.filter(function(x){return !x.ar&&x.d==td&&!x.ok}).length;
+ $("n1").textContent=L.filter(function(x){return !x.ar&&x.d==tmr&&!x.ok}).length;
+ $("n2").textContent=L.filter(function(x){return !x.ar&&x.d>=td&&x.d<=wk&&!x.ok}).length;
+ var g=[["🔴 النهارده",function(x){return x.d==td&&!x.ok},"t"],["🟡 بكرة",function(x){return x.d==tmr&&!x.ok},"m"],["🔵 الجاية",function(x){return x.d>tmr&&!x.ok},""],["⚪ فاتت ومتعلّمتش تمت",function(x){return x.d<td&&!x.ok},"p"],["✅ تمت",function(x){return x.ok},"d"]],h="";
+ CI=0;g.forEach(function(s){var z=a.filter(s[1]);if(z.length)h+="<h2>"+s[0]+" ("+z.length+")</h2>"+z.map(function(x){return card(x,s[2])}).join("")});
+ $("l").innerHTML=h||'<div class="e">مفيش جلسات لسه. ضيف أول جلسة أو صوّر صحيفة الدعوى.</div>';fq();drawCn();drawTd2();drawAd();
+}
+
+function sMatch(x,q){q=nrm(q).trim();if(!q)return true;var h=nrm((x.t||'')+' '+(x.c||'')+' '+(x.d||''));return q.split(/\s+/).every(function(w){return h.indexOf(w)>-1})}
+function openAd(){$("adm").style.display="flex";if(!$("add_").value)$("add_").value=ymd(new Date());drawAd()}
+function closeAd(){$("adm").style.display="none"}
+var ADP=[],ADV=false;
+function toggAdv(){ADV=!ADV;drawAd()}
+function findCase(lb){lb=(lb||"").trim();if(!lb)return null;return L.filter(function(x){return lb==x.t||lb==x.t+" — "+x.n||lb.indexOf(x.t)==0})[0]||null}
+async function adPick(el){var fs=[].slice.call(el.files);el.value="";if(!fs.length)return;$("ads").textContent="جاري الحفظ…";for(var k=0;k<fs.length;k++){ADP.push(await blobPut(await shrink(fs[k]),'ad'))}$("ads").textContent="تم إضافة "+ADP.length+" صورة ✅";$("adp").innerHTML=ADP.map(function(i){return '<div class="th"><img data-bid="'+i+'" src="'+blobUrl(i)+'" onclick="big(this.src)"></div>'}).join("")}
+async function addAd(){var t=$("adt").value.trim();if(!t){alert("اكتب العمل الإداري");return}var o={t:t,c:$("adk").value.trim(),d:$("add_").value||ymd(new Date())},id="a"+Date.now(),ids=ADP.slice();if(ids.length)o.f=ids;$("adt").value="";$("adk").value="";ADP=[];$("adp").innerHTML="";$("ads").textContent="";if(adc)await adc.doc(id).set(o);else{o.id=id;AL.push(o);saveAd();drawAd()}var cs=findCase(o.c);if(cs){var up={},ln=fmd(o.d)+": "+o.t;if(ids.length)up.f=(cs.f||[]).concat(ids);up.x=(cs.x?cs.x+"\n":"")+"📌 "+ln;caseUpdate(cs.id,up)}}
+function arAd(id,v){if(adc)adc.doc(id).update({ar:v});else{AL.forEach(function(x){if(x.id==id)x.ar=v});saveAd();drawAd()}}
+function delAd(id){modal("تمسح العمل ده؟","",false,function(){if(adc)adc.doc(id).delete();else{AL=AL.filter(function(x){return x.id!=id});saveAd();drawAd()}})}
+function drawAd(){var dl2=$("cl");if(dl2)dl2.innerHTML=L.map(function(x){return '<option value="'+esc(x.t)+(x.n?' — '+esc(x.n):'')+'">'}).join("");var e=$("adl");if(!e)return;var na=AL.filter(function(x){return x.ar}).length,tg='<button class="add" style="margin-bottom:12px;background:'+(ADV?'#ffe600;color:#000!important':'#64748b')+'" onclick="toggAdv()">'+(ADV?'⬅️ رجوع للأعمال الحالية':'🗄️ الأرشيف ('+na+')')+'</button>',sqv=($("ads_q")||{}).value||'',a=AL.filter(function(x){return !!x.ar==ADV&&sMatch(x,sqv)}).sort(function(p,r){return (r.d+r.id).localeCompare(p.d+p.id)});if(!a.length){e.innerHTML=tg+'<div class="e">مفيش أعمال</div>';return}var h="",last="";a.forEach(function(x){if(x.d!=last){last=x.d;h+='<h2>📅 '+dayName(x.d)+'</h2>'}h+='<div class="c"><h3>'+esc(x.t)+'</h3>'+(x.c?'<p>⚖️ '+esc(x.c)+'</p>':'')+'<div class="a"><button onclick="arAd(\''+x.id+'\','+(ADV?'false':'true')+')">'+(ADV?'↩️ استرجاع':'🗄️ أرشفة')+'</button><button onclick="delAd(\''+x.id+'\')">🗑️ مسح</button></div></div>'});e.innerHTML=tg+h}
+function openTo(){$('tom').style.display='flex';drawTd2()}
+function addTo(){var t=$('tot').value.trim();if(!t){alert('اكتب العمل المطلوب');return}var o={t:t,done:false},k=$('tok').value.trim(),d=$('tod').value;if(k)o.c=k;if(d)o.d=d;var id='t'+Date.now();$('tot').value='';$('tok').value='';$('tod').value='';if(tdc)tdc.doc(id).set(o);else{o.id=id;TD.push(o);saveTd();drawTd2()}}
+function togTo(id){var x=TD.filter(function(y){return y.id==id})[0];if(!x)return;if(tdc)tdc.doc(id).update({done:!x.done});else{x.done=!x.done;saveTd();drawTd2()}}
+function delTo(id){modal('تمسح العمل ده؟','',false,function(){if(tdc)tdc.doc(id).delete();else{TD=TD.filter(function(x){return x.id!=id});saveTd();drawTd2()}})}
+function drawTd2(){var a0=TD.slice(),op=a0.filter(function(x){return !x.done}).length,tq=($('tos')||{}).value||'',a=a0.filter(function(x){return sMatch(x,tq)}),nb=$('nto');if(nb)nb.textContent=op;var e=$('tol');if(!e)return;if(!a.length){e.innerHTML='<div class="e">مفيش أعمال مطلوبة 👌</div>';return}var today=ymd(new Date());a.sort(function(p,r){return (!!p.done-!!r.done)||(r.d||'').localeCompare(p.d||'')});e.innerHTML=a.map(function(x){var late=!x.done&&x.d&&x.d<today;return '<div class="c" style="'+(x.done?'opacity:.6':'')+'"><h3 style="'+(x.done?'text-decoration:line-through':'')+'">'+esc(x.t)+'</h3>'+(x.c?'<p>⚖️ '+esc(x.c)+'</p>':'')+(x.d?'<p>📅 '+fmd(x.d)+(late?' ⏰ متأخر':'')+'</p>':'')+'<div class="a"><button onclick="togTo(\''+x.id+'\')">'+(x.done?'↩️ رجّعه':'✔️ تم')+'</button><button onclick="delTo(\''+x.id+'\')">🗑️ مسح</button></div></div>'}).join('')}
+function cnSort(a){return a.sort(function(p,r){if(!!p.done!=!!r.done)return p.done?1:-1;return (p.d||'9999').localeCompare(r.d||'9999')})}
+function cnBan(){var e=$('cnb');if(!e)return;var a=CN.filter(function(x){return !x.done&&x.d&&dl(x.d)>=0&&dl(x.d)<=1});if(!a.length){e.innerHTML='';return}e.innerHTML='<div onclick="openCn()" style="margin-bottom:12px;padding:12px 14px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-weight:800">'+cnSort(a).map(function(x){return '<div>⏰ '+(dl(x.d)==0?'النهارده':'بكرة')+' استشارة: '+esc(x.t)+'</div>'}).join('')+'</div>'}
+function openCn(){$('cnm').style.display='flex';drawCn()}
+function addCn(){var t=$('cnt').value.trim(),d=$('cnd').value;if(!t||!d){alert('اكتب اسم الموكل والتاريخ');return}var o={t:t,ph:cleanPh($('cnp').value.trim()),d:d,h:$('cnh').value,x:$('cnx').value.trim(),done:false},id='n'+Date.now();['cnt','cnp','cnd','cnh','cnx'].forEach(function(i){$(i).value=''});if(cnc)cnc.doc(id).set(o);else{o.id=id;CN.push(o);saveCn();drawCn()}}
+function togCn(id){var x=CN.filter(function(y){return y.id==id})[0];if(!x)return;if(cnc)cnc.doc(id).update({done:!x.done});else{x.done=!x.done;saveCn();drawCn()}}
+function delCn(id){modal('تمسح الميعاد ده؟','',false,function(){if(cnc)cnc.doc(id).delete();else{CN=CN.filter(function(x){return x.id!=id});saveCn();drawCn()}})}
+function drawCn(){var nb=$('ncn');if(nb)nb.textContent=CN.filter(function(x){return !x.done}).length;cnBan();var e=$('cnl');if(!e)return;e.innerHTML=CN.length?cnSort(CN.slice()).map(function(x){return '<div class="c" style="'+(x.done?'opacity:.6':'')+'"><h3>'+esc(x.t)+'</h3>'+(x.d?'<p>📅 '+dayName(x.d)+(x.h?' — '+esc(x.h):'')+'</p>':'')+(x.ph?'<p>📞 <a href="tel:'+esc(x.ph)+'">'+esc(x.ph)+'</a></p>':'')+(x.x?'<p>📝 '+esc(x.x)+'</p>':'')+'<div class="a"><button onclick="togCn(\''+x.id+'\')">'+(x.done?'↩️ رجّعه':'✔️ تمت')+'</button><button onclick="delCn(\''+x.id+'\')">🗑️ مسح</button></div></div>'}).join(''):'<div class="e">مفيش مواعيد استشارات 👌</div>'}
+function openTd(){if(!$('tdd').value)$('tdd').value=ymd(new Date());$('tdm').style.display='flex';drawTd()}
+function drawTd(){var d=$('tdd').value,e=$('tdl'),a=L.filter(function(x){return !x.ar&&x.d==d}).sort(function(p,r){return (p.h||'99').localeCompare(r.h||'99')});if(!a.length){e.innerHTML='<div class="e">مفيش جلسات في اليوم ده</div>';return}var g={},o=[];a.forEach(function(x){var k=(x.c||'بدون محكمة')+'|'+(x.pl||'');if(!g[k]){g[k]=[];o.push(k)}g[k].push(x)});e.innerHTML='<h2>📅 '+dayName(d)+' — '+a.length+' جلسة</h2>'+o.map(function(k){var p=k.split('|');return '<div class="c"><h3>🏛️ '+esc(p[0])+'</h3>'+(p[1]?'<p>📍 '+esc(p[1])+'</p>':'')+g[k].map(function(x){return '<p>'+(x.h?'🕘 '+esc(x.h)+' — ':'')+esc(x.t)+(x.n?' — '+esc(x.n):'')+'</p>'}).join('')+'</div>'}).join('')}
+
+async function pickContact(id){var el=$(id);if(!(navigator.contacts&&navigator.contacts.select)){alert('جهات الاتصال متاحة في كروم أندرويد فقط');return}try{var r=await navigator.contacts.select(['name','tel'],{multiple:false});if(r&&r[0]){if(r[0].tel&&r[0].tel[0])el.value=cleanPh(r[0].tel[0]);if(id=='ph'&&!$('ti').value&&r[0].name&&r[0].name[0])$('ti').value=r[0].name[0]}}catch(e){}}
+async function pastePh(id){var el=$(id);try{var t=await navigator.clipboard.readText();if(t){el.value=cleanPh(t);return}}catch(e){}el.focus();alert('الصق الرقم يدوياً')}
+var mcb=null;
+function modal(t,v,w,cb){$("mdt").style.display="none";$("mt").textContent=t;var e=$("mx");e.style.display=w?"block":"none";e.value=v||"";$("md").style.display="flex";mcb=cb;if(w)e.focus()}
+function mok(){var v=$("mx").value;$("md").style.display="none";var f=mcb;mcb=null;if(f)f(v)}
+function mno(){$("md").style.display="none";mcb=null}
+window.alert=function(m){modal(String(m),"",false,null)};
+
+var DM=null,PJ=null,BG={l:[],i:0},QF=[],SCQ=null;
+function cur(){return L.filter(function(y){return y.id==DM})[0]}
+function dpick(id){DM=id;$('ds').textContent='';$('dcm').style.display='flex'}
+function dcg(i){$('dcm').style.display='none';$(i).click()}
+function showDocs(id){DM=id;$("ds").textContent="";$("dm").style.display="flex";paint()}
+function paint(){var x=cur();if(!x)return;$("dt").textContent="مستندات: "+x.t;var f=x.f||[],pf=x.pf||[];$("dg").innerHTML=f.length?f.map(function(i,n){return '<div class="th"><img data-bid="'+i+'" src="'+blobUrl(i)+'" onclick="big(this.src)"><button onclick="rmf(\''+i+'\')">✖</button><button class="dlb" onclick="dlImg(\''+i+'\','+(n+1)+')">📥</button></div>'}).join(""):'<div class="e" style="grid-column:1/-1">مفيش صور لسه</div>';if(pf.length)$("dg").innerHTML+=pf.map(function(p,k){return '<div style="grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--bd);border-radius:10px"><div data-k="'+k+'" onclick="pvi(this.dataset.k)" style="flex:1;color:var(--ac);font-weight:700;cursor:pointer">📄 '+esc(p.n||"PDF")+'</div><button data-i="'+p.i+'" data-n="'+esc(p.n||"PDF")+'" onclick="dlPdf(this)">📥</button><button data-i="'+p.i+'" onclick="rmp(this.dataset.i)">✖</button></div>'}).join("");$("ds").textContent="عدد المستندات: "+(f.length+pf.length)}
+function rmp(i){modal("تمسح الـ PDF؟","",false,function(){var x=cur();if(x)caseUpdate(DM,{pf:(x.pf||[]).filter(function(z){return z.i!=i})}).then(paint)})}
+function rmf(i){modal("تمسح الصورة؟","",false,function(){var x=cur();if(x)caseUpdate(DM,{f:(x.f||[]).filter(function(z){return z!=i})}).then(paint)})}
+function shrink(f){return new Promise(function(res){if(!/^image\//.test(f.type)){res(f);return}var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);res(b||f)},"image/jpeg",.85)};im.onerror=function(){res(f)};im.src=u})}
+async function upl(el){var x=cur(),fs=[].slice.call(el.files);el.value="";if(!x||!fs.length)return;$("dm").style.display="flex";$("ds").textContent="جاري الحفظ…";var ids=(x.f||[]).slice(),pf=(x.pf||[]).slice();for(var k=0;k<fs.length;k++){var isP=fs[k].type=="application/pdf"||/\.pdf$/i.test(fs[k].name);var b=isP?new Blob([fs[k]],{type:"application/pdf"}):await shrink(fs[k]);var id=await blobPut(b,isP?'pdf':'img');if(isP)pf.push({i:id,n:fs[k].name});else ids.push(id)}await caseUpdate(DM,{f:ids,pf:pf});paint();$("ds").textContent="تم الحفظ ✅"}
+async function dlBlob(idOrUrl,name,defExt){var b=idOrUrl.indexOf('blob:')===0||idOrUrl.indexOf('/')===0?await (await fetch(idOrUrl)).blob():await blobGet(idOrUrl);if(!b){alert('الملف غير موجود');return}var fn=String(name||'file').replace(/[^\w\u0600-\u06FF.\- ]/g,'-');if(!/\.[a-z0-9]{2,4}$/i.test(fn))fn+='.'+(defExt||'jpg');try{if(window.claude&&claude.use){var D=await claude.use('downloads');if(D){await D.save({filename:fn,data:b});return}}}catch(e){}var a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
+function dlImg(id,n){var x=cur();dlBlob(id,'صورة-'+n+(x?'-'+x.t:''),'jpg')}
+function dlPdf(b){dlBlob(b.dataset.i,b.dataset.n||'document.pdf','pdf')}
+function dlBig(){var u=BG.l[BG.i];if(u)dlBlob(u,'مستند-'+(BG.i+1),'jpg')}
+function backCard(){$('bw').style.display='none';$('pvm').style.display='none';$('pvb').innerHTML='';$('dm').style.display='none'}
+function big(u){var all=[].slice.call(document.querySelectorAll('.dg img,#dg img')).map(function(m){return m.src});BG.l=all.indexOf(u)>-1?all:[u];BG.i=Math.max(0,BG.l.indexOf(u));$('bg').src=BG.l[BG.i];$('bgc').textContent=BG.l.length>1?(BG.i+1)+' / '+BG.l.length:'';$("bw").style.display="flex"}
+function pjLoad(){return new Promise(function(res,rej){if(window.pdfjsLib){res(window.pdfjsLib);return}var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib)};s.onerror=function(){rej(new Error('تعذر تحميل قارئ PDF'))};document.head.appendChild(s)})}
+function pvi(k){var x=cur();if(x&&x.pf&&x.pf[k])pv(x.pf[k].i,x.pf[k].n)}
+async function pv(id,name){PJ={i:id,n:name};$('pvt').textContent=name||'PDF';$('pvm').style.display='flex';var b=$('pvb');b.innerHTML='<div class="e">جاري التحميل…</div>';try{var lib=await pjLoad(),bl=await blobGet(id),d=await lib.getDocument({data:await bl.arrayBuffer()}).promise;b.innerHTML='';var w=(b.clientWidth||360)-8,dp=Math.min(window.devicePixelRatio||1,2);for(var p=1;p<=d.numPages;p++){var pg=await d.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:(w/v0.width)*dp}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.cssText='width:100%;display:block;margin:0 0 8px;background:#fff;border-radius:6px';b.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise}}catch(e){b.innerHTML='<div class="e">خطأ: '+esc(e.message)+'</div>'}}
+function pdl(){if(PJ)dlBlob(PJ.i,PJ.n||'file.pdf','pdf')}
+function qpick(el){SCQ=null;QF=[].slice.call(el.files);el.value='';if(!QF.length)return;$('qs').value='';$('qn').textContent='الملفات: '+QF.map(function(f){return f.name}).join(' • ');$('qm').style.display='flex';qdraw()}
+function qdraw(){var q=nrm($('qs').value).trim(),a=L.filter(function(x){return !x.ar&&(!q||nrm(x.t+' '+x.n+' '+x.c).indexOf(q)>-1)});$('ql').innerHTML=a.length?a.map(function(x){return '<button data-id="'+x.id+'" onclick="qgo(this.dataset.id)" style="display:block;width:100%;text-align:right;margin:0 0 8px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:16px"><b>'+esc(x.t)+'</b>'+(x.n?' — '+esc(x.n):'')+'<br><span style="font-size:13px;color:var(--mu)">📅 '+esc(x.d)+'</span></button>'}).join(''):'<div class="e">مفيش قضايا</div>'}
+async function qgo(id){if(SCQ){var mm=SCQ;SCQ=null;$('qm').style.display='none';return scgo(id,mm)}var fs=QF;QF=[];$('qm').style.display='none';DM=id;var x=cur();if(!x||!fs.length)return;$('dm').style.display='flex';paint();$('ds').textContent='جاري الحفظ…';var ids=(x.f||[]).slice(),pf=(x.pf||[]).slice();for(var k=0;k<fs.length;k++){var isP=fs[k].type=='application/pdf'||/\.pdf$/i.test(fs[k].name);var b=isP?new Blob([fs[k]],{type:'application/pdf'}):await shrink(fs[k]);var bid=await blobPut(b,isP?'pdf':'img');if(isP)pf.push({i:bid,n:fs[k].name});else ids.push(bid)}await caseUpdate(id,{f:ids,pf:pf});paint();$('ds').textContent='تم ✅'}
+
+var SC={pages:[],fix:null,src:null,R:null,h:-1,mv:null,s:1,ev:0},HM=[['l','t'],['t'],['r','t'],['r'],['r','b'],['b'],['l','b'],['l']];
+function scOpen(f){SC.fix=f;$('scm').style.display='flex';scBack();scList()}
+function scX(){$('scm').style.display='none'}
+function scList(){$('scn').textContent=SC.pages.length;$('scl').innerHTML=SC.pages.map(function(p,k){return '<div style="position:relative"><img src="'+p.u+'" style="width:96px;border:1px solid var(--bd);border-radius:6px"><button data-k="'+k+'" onclick="scDel(this.dataset.k)" style="position:absolute;top:2px;left:2px;padding:2px 7px">✖</button></div>'}).join('');$('scs').style.display=SC.pages.length?'flex':'none'}
+function scDel(k){var p=SC.pages.splice(k,1)[0];if(p)URL.revokeObjectURL(p.u);scList()}
+function scBack(){$('sce').style.display='none';$('scp').style.display='block'}
+function scLoad(el){var f=el.files[0];el.value='';if(!f)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);SC.src=c;scEdit()};im.src=u}
+function scEdit(){$('scp').style.display='none';$('sce').style.display='flex';var v=$('scv'),c=SC.src,s=Math.min((v.clientWidth-4)/c.width,(v.clientHeight-4)/c.height),d=$('scd');SC.s=s;d.width=Math.round(c.width*s);d.height=Math.round(c.height*s);var m=Math.round(Math.min(d.width,d.height)*.06);SC.R={x0:m,y0:m,x1:d.width-m,y1:d.height-m};if(!SC.ev){SC.ev=1;scEv()}scDraw()}
+function scPts(){var R=SC.R,mx=(R.x0+R.x1)/2,my=(R.y0+R.y1)/2;return [[R.x0,R.y0],[mx,R.y0],[R.x1,R.y0],[R.x1,my],[R.x1,R.y1],[mx,R.y1],[R.x0,R.y1],[R.x0,my]]}
+function scDraw(){var d=$('scd'),x=d.getContext('2d'),R=SC.R,w=d.width,h=d.height;x.drawImage(SC.src,0,0,w,h);x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,w,R.y0);x.fillRect(0,R.y1,w,h-R.y1);x.fillRect(0,R.y0,R.x0,R.y1-R.y0);x.fillRect(R.x1,R.y0,w-R.x1,R.y1-R.y0);x.strokeStyle='#2dd4bf';x.lineWidth=2;x.strokeRect(R.x0,R.y0,R.x1-R.x0,R.y1-R.y0);x.fillStyle='#2dd4bf';scPts().forEach(function(q){x.beginPath();x.arc(q[0],q[1],12,0,6.283);x.fill()})}
+function scEv(){var d=$('scd');function P(e){var r=d.getBoundingClientRect();return [(e.clientX-r.left)*d.width/r.width,(e.clientY-r.top)*d.height/r.height]}
+d.addEventListener('pointerdown',function(e){var p=P(e),b=-1,bd=44,R=SC.R;scPts().forEach(function(q,i){var t=Math.hypot(q[0]-p[0],q[1]-p[1]);if(t<bd){bd=t;b=i}});SC.h=b;SC.mv=(b<0&&p[0]>R.x0&&p[0]<R.x1&&p[1]>R.y0&&p[1]<R.y1)?p:null;try{d.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()});
+d.addEventListener('pointermove',function(e){var p=P(e),R=SC.R,w=d.width,h=d.height,g=30;if(SC.h>=0){HM[SC.h].forEach(function(k){if(k=='l')R.x0=Math.max(0,Math.min(p[0],R.x1-g));if(k=='r')R.x1=Math.min(w,Math.max(p[0],R.x0+g));if(k=='t')R.y0=Math.max(0,Math.min(p[1],R.y1-g));if(k=='b')R.y1=Math.min(h,Math.max(p[1],R.y0+g))})}else if(SC.mv){var dx=p[0]-SC.mv[0],dy=p[1]-SC.mv[1],ww=R.x1-R.x0,hh=R.y1-R.y0;R.x0=Math.max(0,Math.min(w-ww,R.x0+dx));R.y0=Math.max(0,Math.min(h-hh,R.y0+dy));R.x1=R.x0+ww;R.y1=R.y0+hh;SC.mv=p}else return;scDraw()});
+d.addEventListener('pointerup',function(){SC.h=-1;SC.mv=null})}
+function scRot(){var c=SC.src,n=document.createElement('canvas');n.width=c.height;n.height=c.width;var x=n.getContext('2d');x.translate(n.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);SC.src=n;scEdit()}
+function scClean(c){var w=c.width,h=c.height,x=c.getContext('2d'),d=x.getImageData(0,0,w,h),a=d.data,s=document.createElement('canvas');s.width=Math.max(8,w>>4);s.height=Math.max(8,h>>4);s.getContext('2d').drawImage(c,0,0,s.width,s.height);var b=document.createElement('canvas');b.width=w;b.height=h;b.getContext('2d').drawImage(s,0,0,w,h);var m=b.getContext('2d').getImageData(0,0,w,h).data;for(var i=0;i<a.length;i+=4){var g=(a[i]*299+a[i+1]*587+a[i+2]*114)/1000,l=(m[i]*299+m[i+1]*587+m[i+2]*114)/1000+1,r=g/l,v=r<=.72?0:r>=.93?255:(r-.72)/.21*255;a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0)}
+async function scAdd(){var c=SC.src,R=SC.R,k=1/SC.s,sx=R.x0*k,sy=R.y0*k,sw=(R.x1-R.x0)*k,sh=(R.y1-R.y0)*k,q=Math.min(1,1800/Math.max(sw,sh)),o=document.createElement('canvas');o.width=Math.max(1,Math.round(sw*q));o.height=Math.max(1,Math.round(sh*q));o.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,o.width,o.height);if($('scz').checked)scClean(o);var b=await new Promise(function(r){o.toBlob(r,'image/jpeg',.82)});SC.pages.push({b:b,w:o.width,h:o.height,u:URL.createObjectURL(b)});SC.src=null;scBack();scList()}
+function scSave(m){if(!SC.pages.length)return;if(SC.fix)return scgo(SC.fix,m);scX();SCQ=m;QF=[];$('qs').value='';$('qn').textContent='صفحات المسح: '+SC.pages.length;$('qm').style.display='flex';qdraw()}
+function mkPdf(js){var enc=new TextEncoder(),parts=[],len=0,offs=[],n=js.length,i;function add(x){var u=typeof x=='string'?enc.encode(x):x;parts.push(u);len+=u.length}function obj(k,s){offs[k]=len;add(k+' 0 obj\n'+s+'\nendobj\n')}add('%PDF-1.4\n');var kids=[];for(i=0;i<n;i++)kids.push((3+3*i)+' 0 R');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+kids.join(' ')+']/Count '+n+'>>');for(i=0;i<n;i++){var j=js[i],pw=595,ph=Math.round(595*j.h/j.w),cs='q '+pw+' 0 0 '+ph+' 0 0 cm /I'+i+' Do Q';obj(3+3*i,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+pw+' '+ph+']/Resources<</XObject<</I'+i+' '+(5+3*i)+' 0 R>>>>/Contents '+(4+3*i)+' 0 R>>');obj(4+3*i,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');offs[5+3*i]=len;add((5+3*i)+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+j.w+'/Height '+j.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.b.length+'>>\nstream\n');add(j.b);add('\nendstream\nendobj\n')}var xr=len,tot=3+3*n;add('xref\n0 '+tot+'\n0000000000 65535 f \n');for(i=1;i<tot;i++)add(('0000000000'+offs[i]).slice(-10)+' 00000 n \n');add('trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+async function scgo(id,mode){var P=SC.pages;if(!P.length)return;DM=id;var x=cur();if(!x)return;$('scm').style.display='none';$('dm').style.display='flex';paint();$('ds').textContent='جاري الحفظ…';var ids=(x.f||[]).slice(),pf=(x.pf||[]).slice();if(mode=='pdf'){var js=[];for(var i=0;i<P.length;i++)js.push({b:new Uint8Array(await P[i].b.arrayBuffer()),w:P[i].w,h:P[i].h});var rid=await blobPut(mkPdf(js),'pdf');pf.push({i:rid,n:'مسح '+ymd(new Date())+'.pdf'})}else for(var k=0;k<P.length;k++){ids.push(await blobPut(P[k].b,'img'))}await caseUpdate(id,{f:ids,pf:pf});paint();$('ds').textContent='تم ✅';P.forEach(function(p){URL.revokeObjectURL(p.u)});SC.pages=[];SC.fix=null;scList()}
+
+async function scan2(el){
+ var fs=[].slice.call(el.files);el.value='';if(!fs.length)return;
+ modal('جاري قراءة الورقة بالذكاء الاصطناعي…','',false,null);
+ try{
+  var bs=[];for(var k=0;k<fs.length;k++)bs.push(await shrink(fs[k]));
+  var j=await aiJson('هذه صورة لورقة قضائية مصرية (صحيفة دعوى أو إعادة إعلان). اقرأ المطبوع وخط اليد. أجب بـ JSON فقط: {"type":"صحيفة أو إعادة إعلان","t":"اسم المدعي (الموكل)","b":"أسماء المدعى عليهم","n":"رقم القضية والسنة","c":"اسم المحكمة","k":"رقم الدائرة","d":"تاريخ الجلسة YYYY-MM-DD","h":"الوقت HH:MM","st":"نوع الدعوى","s":"ملخص موضوع الدعوى والطلبات"}. اترك الحقل فارغاً إذا لم يظهر.',bs);
+  j=j||{};var cc=(j.c||'')+(j.k?' — دائرة '+j.k:''),okd=/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(j.d||''),hh=/^[0-9]{2}:[0-9]{2}$/.test(j.h||'')?j.h:'',rn=/إعادة|اعادة/.test(j.type||'');
+  var ids=[];for(var q2=0;q2<bs.length;q2++)ids.push(await blobPut(bs[q2],'scan'));
+  var dg=function(s){return dgt(s).replace(/[^0-9]/g,'')},m=L.filter(function(x){return !x.ar&&((j.n&&dg(x.n)&&dg(x.n)==dg(j.n))||(rn&&j.t&&x.t&&(x.t.indexOf(j.t)>-1||j.t.indexOf(x.t)>-1)))})[0],today=ymd(new Date());
+  if(m){var u={f:(m.f||[]).concat(ids)},ln='';if(okd&&m.d!=j.d){u.d=j.d;if(hh)u.h=hh;ln=' ✏️ الجلسة بقت '+fmd(j.d)}if(rn||ln)u.x=(m.x?m.x+'\n':'')+(rn?'📌 '+fmd(today)+': إعادة إعلان':'')+(ln?'\n'+ln:'');await caseUpdate(m.id,u);modal('✅ الورقة دي تبع قضية '+m.t+' وضفتها لمستنداتها.','',false,null);return}
+  if(!okd){tgAdd(true);$('ti').value=j.t||'';$('bi').value=j.b||'';$('no').value=j.n||'';$('co').value=cc;$('st_in').value=j.st||'';$('nt').value=j.s||'';alert('تم استخراج البيانات، اكتب تاريخ الجلسة واضغط إضافة جلسة');return}
+  var o={t:j.t||'',b:j.b||'',n:j.n||'',c:cc,st:j.st||'',d:j.d,h:hh,x:rn?'📌 إعادة إعلان لجلسة '+fmd(j.d):'',s:j.s||'',ok:false,fs:!rn,f:ids},cid='c'+Date.now();
+  if(col)await col.doc(cid).set(o);else{o.id=cid;L.push(o);save();draw()}
+  modal('✅ اتضافت قضية '+(o.t||'بدون اسم')+' — جلسة '+dayName(o.d),'',false,null);
+ }catch(e){alert('مشكلة في القراءة: '+e.message)}
+}
+
+async function pdfImgs(blob,max){var lib=await pjLoad(),buf=await blob.arrayBuffer(),d=await lib.getDocument({data:buf}).promise,o=[],n=Math.min(d.numPages,max);for(var p=1;p<=n;p++){var pg=await d.getPage(p),v0=pg.getViewport({scale:1}),sc=Math.min(2,1500/Math.max(v0.width,v0.height)),v=pg.getViewport({scale:sc}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;o.push(await new Promise(function(res){c.toBlob(function(b){res(b)},'image/jpeg',.82)}))}return o}
+var EXTRACT_PROMPT='أنت تفرّغ صفحة من مستند قضائي مصري بدقة حرفية. اكتب أولاً نوع المستند مع التاريخ والرقم إن وُجدت. ثم انقل النص الكامل كما هو حرفياً مع الحفاظ على الأرقام والمواد والمبالغ والتواريخ، وصف أي ختم أو توقيع أو خط يد. أي جزء غير واضح اكتب [غير واضح]. لا تخمّن. اكتب بنص عادي بدون رموز ماركداون.';
+async function extractCaseDocs(x,statusEl){
+ var sf=x.f||[],sp=x.pf||[],items=[],ex=Object.assign({},x.ex||{});
+ sf.forEach(function(id,i){items.push({key:'f:'+id,kind:'img',id:id,label:'صورة '+(i+1)})});
+ sp.forEach(function(p){items.push({key:'pf:'+p.i,kind:'pdf',id:p.i,label:p.n||'PDF'})});
+ var todo=items.filter(function(it){return !ex[it.key]});
+ for(var t=0;t<todo.length;t++){
+  var it=todo[t],no=items.indexOf(it)+1;if(statusEl)statusEl.textContent='جاري قراءة وتفريغ المستند '+no+' من '+items.length+'…';
+  var bl=await blobGet(it.id);if(!bl){ex[it.key]='[الملف غير متاح]';continue}
+  var blobs=it.kind=='pdf'?await pdfImgs(bl,20):[bl],txt=[];
+  for(var pi=0;pi<blobs.length;pi++){try{var r=await aiText(EXTRACT_PROMPT,[blobs[pi]],{});txt.push((blobs.length>1?'[صفحة '+(pi+1)+'] ':'')+r.text)}catch(e){txt.push('[تعذّرت قراءة الصفحة]')}}
+  ex[it.key]=txt.join('\n').slice(0,20000);await caseUpdate(x.id,{ex:ex});
+ }
+ return {items:items,ex:ex,docsTxt:items.map(function(it,i){return '--- مستند '+(i+1)+' ('+it.label+') ---\n'+(ex[it.key]||'[لم يُفرّغ]')}).join('\n\n')||'لا توجد مستندات مرفقة'};
+}
+function caseSummaryBlock(x){
+ var hs=(x.hs||[]).slice().sort(function(a,b){return a.n-b.n}).map(function(o){return ordN(o.n)+' — '+fmd(o.d)+(o.r?' ← '+o.r:'')}).join('\n');
+ var tk=(x.tk||[]).map(function(t){return (t.ok?'[تم] ':'[مطلوب] ')+t.t}).join('\n');
+ return 'الموكل/المدعي: '+(x.t||'-')+'\nالخصم/المدعى عليه: '+(x.b||'-')+'\nرقم القضية: '+(x.n||'-')+'\nالمحكمة: '+(x.c||'-')+(x.st?'\nنوع الدعوى: '+x.st:'')+'\nالجلسة القادمة: '+(x.d?fmd(x.d):'-')+'\nسبب التأجيل الأخير: '+(x.pr||'-')+'\nموضوع الدعوى: '+(x.s||'غير مذكور')+'\n\nسجل الجلسات:\n'+(hs||'-')+'\n\nالملاحظات:\n'+(x.x||'-')+'\n\nالمطلوبات:\n'+(tk||'-');
+}
+
+var OPID=null,OPF=[];
+function opPick(el){OPF=OPF.concat([].slice.call(el.files||[]));el.value='';$('op_files_status').textContent=OPF.length?'📎 مرفقات التحليل: '+OPF.map(function(f){return f.name}).join(' • '):''}
+function opk(x){return (x.x||'')+'|'+x.d+'|'+(x.pr||'')+'|'+(x.rd||'').length+'|'+(x.s||'')+'|'+((x.f||[]).length+(x.pf||[]).length)}
+function opin(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;OPID=id;OPF=[];$('op_files_status').textContent='';$('opt').textContent='🧠 الرأي القانوني — '+(x.t||'');$('opk_info').textContent='القضية: '+(x.n||'بدون رقم')+' · المستندات: '+((x.f||[]).length+(x.pf||[]).length)+' · الكتب المرفوعة: '+LIB_DOCS.length;$('opo').value=x.op||'';$('op_role').value=x.op_role||'';$('op_focus').value=x.op_focus||'';$('ops').textContent='';$('op_cites').innerHTML='';$('opm').style.display='flex'}
+async function opRun(){
+ var x=L.filter(function(y){return y.id==OPID})[0];if(!x)return;
+ var st=$('ops'),role=$('op_role').value,depth=$('op_depth').value,focus=$('op_focus').value.trim(),useLib=$('op_use_lib').checked;
+ try{
+  var docsRes={docsTxt:'لم يتم تفريغ المستندات'};
+  if($('op_read_docs').checked&&((x.f||[]).length+(x.pf||[]).length))docsRes=await extractCaseDocs(x,st);
+  var opBlobs=[];
+  for(var oi=0;oi<OPF.length;oi++){
+   var of=OPF[oi],isPdf=of.type==='application/pdf'||/\.pdf$/i.test(of.name||'');
+   if(isPdf){st.textContent='جاري تجهيز صفحات PDF: '+of.name;var pages=await pdfImgs(of,12);opBlobs=opBlobs.concat(pages)}
+   else opBlobs.push(await shrink(of));
+  }
+  st.textContent=useLib&&LIB_DOCS.length?'جاري البحث في مكتبة كتبك وتحليل المرفقات…':'جاري تحليل المستندات وإعداد الرأي…';
+  $('opo').value='جاري التحليل والكتابة…';$('op_cites').innerHTML='';
+  var depthInst=depth=='quick'?'اكتب ملخصاً تنفيذياً سريعاً للجلسة القادمة: المطلوب، وأهم دفع يجب إبداؤه.':(depth=='defenses'?'ركز على الدفوع الشكلية والموضوعية والثغرات في موقف الخصم.':'اكتب رأياً قانونياً متكاملاً ومفصلاً.');
+  var p='أنت مستشار قانوني ومحامٍ مصري متخصص. اليوم: '+new Date().toLocaleDateString('ar-EG')+'.\n'+(role?'صفة موكلنا: '+role+'.\n':'')+(focus?'التركيز المطلوب: '+focus+'.\n':'')+depthInst+'\n\nبيانات القضية:\n'+caseSummaryBlock(x)+'\n\nنصوص المستندات:\n'+docsRes.docsTxt+(x.op?'\n\nرأيك السابق (حدّثه وفق المستجدات):\n'+x.op.slice(0,2500):'')+'\n\nنظّم الإجابة بنص عادي بدون رموز ماركداون وفق الأقسام:\n1) التكييف القانوني والمحكمة المختصة.\n2) فحص المواعيد والشكل الإجرائي.\n3) نقاط القوة والضعف بناءً على المستندات (مستند 1، 2...).\n4) خريطة الدفوع الشكلية والموضوعية.\n5) المهام العملية المطلوبة قبل الجلسة (ابدأ كل مهمة بـ - ).\n6) الأسانيد من القانون ومبادئ النقض'+(useLib&&LIB_DOCS.length?' مع الاستشهاد بما ورد في مكتبة الكتب المرفوعة وذكر اسم الكتاب':'')+'. لا تذكر رقم مادة أو رقم طعن إلا إذا كنت متأكداً منه أو ورد في الكتب المرفقة، وإلا اكتب [يُراجع المصدر].';
+  var r=await aiText(p,opBlobs,{complex:true,useBooks:useLib});
+  OPF=[];$('op_files_status').textContent='';
+  $('opo').value=r.text;$('op_cites').innerHTML=renderCites(r.cites);
+  await caseUpdate(OPID,{op:r.text,opk:opk(x),op_role:role,op_focus:focus});
+  st.textContent='تم إعداد وحفظ الرأي القانوني ✅';
+ }catch(e){st.textContent='❌ مشكلة: '+e.message}
+}
+function opSave(){if(OPID)caseUpdate(OPID,{op:($('opo').value||'').trim(),op_role:$('op_role').value,op_focus:$('op_focus').value.trim()}).then(function(){$('ops').textContent='تم الحفظ ✅'})}
+function opToTasks(){var x=L.filter(function(y){return y.id==OPID})[0];if(!x)return;var txt=$('opo').value||'';if(!txt)return;var lines=txt.split('\n').filter(function(l){return /^\s*[-•*]\s+/.test(l)}).map(function(l){return l.replace(/^\s*[-•*]\s+/,'').trim()}).filter(function(l){return l.length>5&&l.length<160}).slice(0,8);if(!lines.length){alert('ملقيتش بنود تبدأ بـ (-)');return}var curTk=(x.tk||[]).slice();lines.forEach(function(t){if(!curTk.some(function(z){return z.t==t}))curTk.push({t:t,ok:false})});caseUpdate(OPID,{tk:curTk}).then(function(){alert('✅ تمت إضافة '+lines.length+' مهمة للقضية')})}
+function opToMemo(){$('opm').style.display='none';if(OPID)rep(OPID)}
+
+var RPID=null,RPF=[];
+function rep(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;RPID=id;RPF=[];$('rpt').textContent='✍️ استوديو المذكرات — '+(x.t||'');$('rpo').value=x.rd||'';$('rpow').style.display=x.rd?'block':'none';$('rpi').value=x.rdi||'';$('rp_type').value=x.rp_type||'مذكرة دفاع';$('rp_role').value=x.rp_role||'';$('rp_req').value=x.rp_req||'';$('rpfl').textContent='';$('rps').textContent='';$('rp_cites').innerHTML='';$('rpk').textContent='المستندات: '+((x.f||[]).length+(x.pf||[]).length)+' · الكتب المرفوعة بالمكتبة: '+LIB_DOCS.length;$('rpm').style.display='flex'}
+function repPick(el){RPF=RPF.concat([].slice.call(el.files));el.value='';$('rpfl').textContent=RPF.length?'📎 جديد: '+RPF.map(function(f){return f.name||'صورة'}).join(' • '):''}
+function repClose(){$('rpm').style.display='none'}
+function repSave(){var v=($('rpo').value||'').trim();if(RPID)caseUpdate(RPID,{rd:v,rp_type:$('rp_type').value,rp_role:$('rp_role').value,rp_req:$('rp_req').value.trim()}).then(function(){$('rps').textContent='تم حفظ المذكرة ✅'})}
+var MEMO_PROMPT='أنت محامٍ مصري قدير متخصص في صياغة المذكرات أمام محاكم القضاء العادي والاستئناف ومجلس الدولة.\nالقواعد الصارمة:\n1) لا تخترع وقائع أو تواريخ أو أرقام. غير الواضح يُكتب [غير واضح].\n2) أشر لمستندات القضية هكذا (مستند 1)، (مستند 2).\n3) لا تذكر رقم مادة أو طعن نقض إلا إذا كنت متأكداً منه 100% أو ورد في مكتبة الكتب المرفوعة، وإلا اكتب المبدأ متبوعاً بـ [يُراجع المصدر].\n4) اكتب بنص عادي بدون رموز ماركداون (* أو # أو جداول).\n5) التزم بالهيكل القضائي المصري: الترويسة، الوقائع، الدفوع الشكلية والموضوعية، الدفاع والرد على الخصم، الأسانيد القانونية وأحكام النقض، الطلبات الختامية، الخاتمة، ثم خط فاصل (----------) وملاحظات للمحامي.';
+async function memoRun(){
+ var x=L.filter(function(y){return y.id==RPID})[0];if(!x)return;
+ var st=$('rps'),inp=$('rpi').value.trim(),mType=$('rp_type').value,role=$('rp_role').value,reqs=$('rp_req').value.trim(),useLib=$('rp_use_lib').checked;
+ try{
+  if(RPF.length){st.textContent='جاري حفظ الملفات الجديدة…';var ids=(x.f||[]).slice(),pf=(x.pf||[]).slice();for(var k=0;k<RPF.length;k++){var g=RPF[k],gp=g.type=='application/pdf'||/\.pdf$/i.test(g.name||'');var b=gp?new Blob([g],{type:'application/pdf'}):await shrink(g);var uid=await blobPut(b,gp?'pdf':'img');if(gp)pf.push({i:uid,n:g.name});else ids.push(uid)}await caseUpdate(RPID,{f:ids,pf:pf});RPF=[];$('rpfl').textContent='';x=L.filter(function(y){return y.id==RPID})[0]||x}
+  var docsRes=await extractCaseDocs(x,st);
+  st.textContent=useLib&&LIB_DOCS.length?'جاري البحث في كتبك وصياغة '+mType+'…':'جاري صياغة '+mType+'…';
+  $('rpow').style.display='block';$('rpo').value='جاري الصياغة…';$('rp_cites').innerHTML='';
+  var p=MEMO_PROMPT+'\n\nنوع المحرر: '+mType+'\n'+(role?'صفة الموكل: '+role+'\n':'')+(reqs?'الطلبات الختامية: '+reqs+'\n':'')+'\nبيانات القضية:\n'+caseSummaryBlock(x)+(x.op?'\n\nالرأي القانوني المعد:\n'+x.op.slice(0,3000):'')+'\n\nنصوص المستندات:\n'+docsRes.docsTxt+(inp?'\n\nتعليمات المحامي / مذكرة الخصم:\n'+inp:'')+(useLib&&LIB_DOCS.length?'\n\nمهم: ابحث في مكتبة الكتب المرفوعة واستخرج منها المبادئ والأسانيد المناسبة مع الإشارة لاسم الكتاب.':'');
+  var r=await aiText(p,[],{complex:true,useBooks:useLib});
+  $('rpo').value=r.text;$('rp_cites').innerHTML=renderCites(r.cites);
+  await caseUpdate(RPID,{rd:r.text,rdi:inp,rp_type:mType,rp_role:role,rp_req:reqs});
+  st.textContent='تمت الصياغة والحفظ ✅';
+ }catch(e){st.textContent='❌ مشكلة: '+e.message}
+}
+async function memoRefine(){
+ var curTxt=$('rpo').value.trim(),ed=$('rp_edit').value.trim();if(!curTxt||!ed){alert('اكتب التعديل المطلوب');return}
+ var st=$('rps');st.textContent='جاري تطبيق التعديل…';
+ try{
+  var r=await aiText('أنت محامٍ مصري. نفذ التعديل التالي بدقة على المذكرة مع الحفاظ على البنية القانونية السليمة وبدون رموز ماركداون:\n\nالتعديل:\n'+ed+'\n\nالمذكرة:\n'+curTxt,[],{complex:true,useBooks:$('rp_use_lib').checked});
+  $('rpo').value=r.text;$('rp_edit').value='';if(r.cites.length)$('rp_cites').innerHTML=renderCites(r.cites);
+  if(RPID)await caseUpdate(RPID,{rd:r.text});st.textContent='تم التعديل ✅';
+ }catch(e){st.textContent='❌ خطأ: '+e.message}
+}
+function exportWord(prefix,title,txt){
+ if(!txt||!txt.trim()){alert('مفيش نص للتصدير');return}
+ var x=L.filter(function(y){return y.id==(OPID||RPID)})[0];
+ var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:"Traditional Arabic",Arial;font-size:16pt;line-height:1.8;direction:rtl;margin:2cm}h1{text-align:center;font-size:20pt}p{margin:0 0 10pt;text-align:justify}</style></head><body><h1>'+esc(title||'مستند قانوني')+'</h1>'+txt.split('\n').map(function(l){return l.trim()?'<p>'+esc(l)+'</p>':'<br>'}).join('')+'
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function (e) { console.warn('تعذر تفعيل وضع العمل دون إنترنت', e); }); });
+}
+</script>
+</body></html>';
+ var bl=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'}),fn=(prefix||'مذكرة')+'-'+(x&&x.t?x.t.replace(/\s+/g,'_'):'قضية')+'.doc';
+ var a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000);
+}
+function printMemo(){var t=$('rpo').value;if(!t)return;var w=window.open('','_blank');if(!w)return;w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:"Traditional Arabic",Arial;font-size:18px;line-height:1.8;padding:30px;white-space:pre-wrap}</style></head><body>'+esc(t)+'</body></html>');w.document.close();w.focus();w.print()}
+
+var NB_TOKEN=null;
+function nbStatus(t){var e=$('nb_st');if(e)e.textContent=t}
+function nbOpen(id){var sel=$('nb_sel');sel.innerHTML=L.length?L.map(function(x){return '<option value="'+x.id+'">'+esc(x.t)+(x.n?' — '+esc(x.n):'')+'</option>'}).join(''):'<option value="">لا توجد قضايا</option>';if(id)sel.value=id;$('nb_cid').value=localStorage.getItem('nb_cid')||'';$('nb_project').value=localStorage.getItem('nb_project')||'';$('nb_st').textContent='اربط حساب Google الشخصي لتحميل دفاترك وإرسال الملفات.';nbBuild();$('nbm').style.display='flex'}
+function nbBuild(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0];if(!x){$('nb_txt').value='أضف قضية أولاً.';return}var docs=x.ex?Object.keys(x.ex).map(function(k,i){return '### مستند '+(i+1)+'\\n'+x.ex[k]}).join('\\n\\n'):'لا توجد نصوص مفرغة بعد.';$('nb_txt').value='# قضية: '+(x.t||'')+(x.n?' ('+x.n+')':'')+'\\n\\n## البيانات\\n'+caseSummaryBlock(x)+'\\n\\n## المستندات المفرغة\\n'+docs+(x.op?'\\n\\n## الرأي القانوني\\n'+x.op:'')+(x.rd?'\\n\\n## المذكرة\\n'+x.rd:'')}
+function nbCopy(){copyTxt($('nb_txt').value,'تم نسخ نص القضية')}
+function nbDl(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0],txt=$('nb_txt').value;if(!txt)return;var bl=new Blob([txt],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download='case-'+(x&&x.t?x.t.replace(/\\s+/g,'_'):'notebook')+'.md';a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
+function gsiLoad(){return new Promise(function(res,rej){if(window.google&&google.accounts&&google.accounts.oauth2){res();return}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=function(){rej(new Error('تعذر تحميل خدمة تسجيل الدخول من Google'))};document.head.appendChild(s)})}
+function nbConfig(){var cid=$('nb_cid').value.trim(),project=$('nb_project').value.trim();if(!cid||!project)throw new Error('أدخل OAuth Client ID وGoogle Cloud Project ID أولاً');localStorage.setItem('nb_cid',cid);localStorage.setItem('nb_project',project);return {cid:cid,project:project}}
+async function nbGetToken(){var c=nbConfig();if(NB_TOKEN)return NB_TOKEN;await gsiLoad();NB_TOKEN=await new Promise(function(res,rej){var client=google.accounts.oauth2.initTokenClient({client_id:c.cid,scope:'https://www.googleapis.com/auth/notebook',callback:function(r){if(r.error){rej(new Error(r.error_description||r.error));return}res(r.access_token)},error_callback:function(e){rej(new Error(e.message||'تعذر تسجيل الدخول'))}});client.requestAccessToken({prompt:'consent'})});return NB_TOKEN}
+async function nbApi(url,opts){var tok=await nbGetToken(),c=nbConfig();opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{'Authorization':'Bearer '+tok,'x-goog-user-project':c.project});var r=await fetch(url,opts),data;try{data=await r.json()}catch(e){data={}}if(!r.ok)throw new Error((data.error&&data.error.message)||('خطأ Google HTTP '+r.status));return data}
+async function nbConnect(){try{NB_TOKEN=null;await nbGetToken();nbStatus('تم ربط حساب Google بنجاح. اضغط «تحميل دفاتري».')}catch(e){nbStatus('تعذر الربط: '+e.message)}}
+async function nbLoadNotebooks(){try{nbStatus('جاري تحميل دفاترك…');var d=await nbApi('https://notebook.googleapis.com/v1/notebooks?page_size=100');var a=d.notebooks||[],sel=$('nb_book');sel.innerHTML=a.length?a.map(function(n){return '<option value="'+esc(n.name)+'">'+esc(n.displayName||n.name)+'</option>'}).join(''):'<option value="">لم يتم العثور على دفاتر</option>';nbStatus('تم تحميل '+a.length+' دفتر. اختر الدفتر المطلوب.')}catch(e){nbStatus('تعذر تحميل الدفاتر: '+e.message)}}
+function nbParent(){var p=$('nb_book').value;if(!p)throw new Error('اختر دفتر NotebookLM أولاً');return p}
+async function nbSendCaseText(){try{var txt=$('nb_txt').value;if(!txt||txt==='أضف قضية أولاً.')throw new Error('اختر قضية أولاً');var parent=nbParent();nbStatus('جاري إرسال ملف القضية…');await nbApi('https://notebook.googleapis.com/v1/'+parent+'/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({display_name:'ملف القضية - '+new Date().toLocaleDateString('ar-EG'),mime_type:'text/markdown',text_content:{content:txt}})});nbStatus('تم إرسال ملف القضية إلى الدفتر. قد يحتاج NotebookLM بعض الوقت لمعالجة المصدر.')}catch(e){nbStatus('فشل الإرسال: '+e.message)}}
+async function nbUploadFiles(){try{var files=Array.from(($('nb_files').files)||[]);if(!files.length)throw new Error('اختر صورة أو PDF أولاً');var parent=nbParent();for(var i=0;i<files.length;i++){var f=files[i];if(f.size>200*1024*1024)throw new Error('الملف '+f.name+' أكبر من الحد المسموح (200MB)');nbStatus('جاري رفع '+(i+1)+' من '+files.length+': '+f.name);var tok=await nbGetToken(),c=nbConfig(),url='https://notebook.googleapis.com/upload/v1/'+parent+'/sources:upload?uploadType=media&source.displayName='+encodeURIComponent(f.name);var r=await fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+tok,'x-goog-user-project':c.project,'Content-Type':f.type||'application/octet-stream'},body:f});var d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error((d.error&&d.error.message)||('تعذر رفع '+f.name+' (HTTP '+r.status+')'));}nbStatus('تم رفع '+files.length+' ملف/ملفات إلى الدفتر. قد تستغرق المعالجة بعض الوقت.')}catch(e){nbStatus('فشل رفع المرفقات: '+e.message)}}
+
+var RF_BUILTIN=[
+ {kd:'مدني',s:'نقض مدني',k:'الاختصاص القيمي والنوعي — نظام عام',p:'م ١٠٩ مرافعات',t:'الدفع بعدم الاختصاص النوعي أو القيمي من النظام العام تقضي به المحكمة من تلقاء نفسها في أي حالة كانت عليها الدعوى.',n:'مبدأ مستقر'},
+ {kd:'مدني',s:'نقض مدني',k:'الصورية — إثباتها',p:'م ٢٤٤ مدني',t:'لا يجوز للعاقدين إثبات صورية التصرف الثابت بالكتابة إلا بالكتابة، بينما يجوز للغير إثباتها بكافة الطرق.',n:'مبدأ مستقر'},
+ {kd:'مدني',s:'نقض مدني',k:'دعوى صحة التوقيع',p:'م ٤٥ إثبات',t:'دعوى صحة التوقيع دعوى تحفظية غايتها إثبات صدور التوقيع فقط دون التعرض لأصل الحق أو الملكية.',n:'مبدأ مستقر'},
+ {kd:'أحوال شخصية',s:'نقض أحوال شخصية',k:'أجر المسكن والحضانة',p:'ق ١٠٠ لسنة ١٩٨٥',t:'يلتزم الأب بتوفير مسكن مستقل للحاضنة وأولادها أو أداء أجر مسكن مناسب ما دامت الحضانة قائمة.',n:'مبدأ مستقر'},
+ {kd:'جنائي',s:'نقض جنائي',k:'بطلان القبض والتفتيش',p:'م ٤١ دستور',t:'القبض والتفتيش بغير إذن قضائي مسبب يقع باطلاً إذا لم تتوافر حالة التلبس الحقيقية، ويبطل الدليل المستمد منه.',n:'مبدأ مستقر'},
+ {kd:'تجاري',s:'نقض تجاري',k:'التظهير الناقل للملكية',p:'ق ١٧ لسنة ١٩٩٩',t:'التظهير الناقل للملكية يطهر الورقة التجارية من الدفوع الشخصية قبل المظهر ما لم يكن الحامل سيئ النية.',n:'مبدأ مستقر'}
+];
+var RF=RF_BUILTIN.slice(),RFN=40;
+function openRf(){$('rfm').style.display='flex';drawRf()}
+function rfImp(el){var f=el.files[0];el.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;RF=a.concat(RF);drawRf();alert('✅ تم استيراد '+a.length+' مرجع')}catch(e){alert('ملف غير صحيح')}};r.readAsText(f)}
+function drawRf(){var q=nrm($('rfq').value).trim().split(/\s+/).filter(Boolean),kd=$('rfk').value;var list=RF.filter(function(x){if(kd&&x.kd!=kd)return false;if(!q.length)return true;var h=nrm((x.k||'')+' '+(x.t||'')+' '+(x.p||''));return q.every(function(w){return h.indexOf(w)>-1})});$('rfc').textContent=list.length+' مرجع';$('rfl').innerHTML=list.slice(0,RFN).map(function(x){return '<div style="border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--card)"><div style="font-size:12px;opacity:.75">'+esc(x.s||x.kd)+(x.p?' · '+esc(x.p):'')+'</div><b>'+esc(x.k)+'</b><div style="margin-top:4px">'+esc(x.t)+'</div></div>'}).join('')}
+
+function exp(){var data=JSON.stringify({cases:L,admin:AL,todo:TD,consults:CN}),fn="galsat-backup-"+ymd(new Date())+".json";var a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
+function imp(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var p=JSON.parse(r.result),arr=Array.isArray(p)?p:(p.cases||[]);modal("هيتضاف "+arr.length+" جلسة مع بيانات الأعمال والموكلين الموجودة بالنسخة. تكمل؟","",false,function(){arr.forEach(function(o,i){var id=o.id||("c"+Date.now()+i);if(col)col.doc(String(id)).set(o);else{o.id=String(id);L=L.filter(function(x){return x.id!=o.id});L.push(o)}});if(!col){save();draw()}if(p.admin){AL=p.admin;saveAd();drawAd()}if(p.todo){TD=p.todo;saveTd();drawTd2()}if(p.consults){CN=p.consults;saveCn();drawCn()}if(p.clientProfiles&&typeof CLIENT_PROFILES!="undefined"){CLIENT_PROFILES=p.clientProfiles;saveClientProfiles()}})}catch(e){alert("الملف مش صحيح أو غير متوافق") }el.value=""};r.readAsText(f)}
+
+(function(){var b=document.createElement('button');b.textContent='📄 PDF';b.style.cssText='position:fixed;top:6px;inset-inline-end:6px;z-index:40;padding:4px 10px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-size:12px;font-weight:700';b.onclick=function(){expPdf(b)};document.body.appendChild(b)})();
+async function expPdf(btn){if(!window.jspdf||!window.html2canvas){alert('مكتبة PDF بتتحمل، جرب بعد ثواني');return}if(!L.length){alert('مفيش قضايا');return}var old=btn.textContent;btn.disabled=true;try{var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=8,IW=W-2*M,y=M,box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:760px;background:#fff;color:#000;direction:rtl;font-family:Arial,sans-serif;font-size:14px;padding:16px';document.body.appendChild(box);for(var i=0;i<L.length;i++){btn.textContent=(i+1)+'/'+L.length;var x=L[i];box.innerHTML='<div style="border:1px solid #888;border-radius:8px;padding:12px"><h3>'+esc(x.t)+'</h3><div>الخصم: '+esc(x.b||'-')+' | المحكمة: '+esc(x.c||'-')+' | رقم: '+esc(x.n||'-')+'</div><div>الجلسة: '+fmd(x.d)+'</div><div style="white-space:pre-wrap;margin-top:6px">'+esc(x.x||'-')+'</div></div>';var cv=await html2canvas(box,{scale:2,backgroundColor:'#fff'}),mm=cv.height/(cv.width/IW);if(y+mm>H-M){doc.addPage();y=M}doc.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',M,y,IW,mm);y+=mm+4}box.remove();doc.save('cases-'+ymd(new Date())+'.pdf')}catch(e){alert('مشكلة: '+e.message)}finally{btn.disabled=false;btn.textContent=old}}
+
+draw();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div class="md" id="clientProfileModal" style="z-index:90;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:680px;margin:0 auto 24px"><div class="r" style="align-items:center"><b id="cpTitle" style="font-size:19px;flex:1">ملف الموكل</b><button onclick="$('clientProfileModal').style.display='none'">إغلاق</button></div><div class="f"><input id="cpName" placeholder="اسم الموكل"><input id="cpPhone" placeholder="رقم الهاتف"><textarea id="cpNotes" rows="2" placeholder="بيانات وملاحظات الموكل"></textarea><button class="add" onclick="saveClientProfile()">💾 حفظ بيانات الموكل</button></div><div class="f"><b>🗂️ إضافة عمل إداري</b><input id="cpAdmin" placeholder="وصف العمل الإداري"><input id="cpAdminDate" type="date"><button class="add" onclick="clientAddAdmin()">إضافة للعمل الإداري</button></div><div class="f"><b>✅ إضافة مهمة مطلوب إنجازها</b><input id="cpTodo" placeholder="المهمة المطلوب إنجازها"><div class="r"><input id="cpTodoDate" type="date"><select id="cpPriority"><option>عادية</option><option>مهمة</option><option>عاجلة</option></select></div><button class="add" onclick="clientAddTodo()">إضافة المهمة</button></div><div id="cpContent"></div></div></div>
+<script>
+var CLIENT_PROFILES=[];try{CLIENT_PROFILES=JSON.parse(localStorage.getItem('law_client_profiles_v1')||'[]')}catch(e){}
+var ACTIVE_CLIENT='';
+function saveClientProfiles(){try{localStorage.setItem('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES))}catch(e){alert('مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية')}}
+function findProfile(name){var key=nrm(name);return CLIENT_PROFILES.find(function(x){return nrm(x.name)===key})}
+function openClientProfile(name){name=decodeURIComponent(name||'').trim();if(!name){manualClientProfile();return}ACTIVE_CLIENT=name;var p=findProfile(name)||{name:name,phone:'',notes:''};$('cpTitle').textContent='👤 ملف الموكل: '+name;$('cpName').value=p.name;$('cpPhone').value=p.phone||'';$('cpNotes').value=p.notes||'';$('cpAdmin').value='';$('cpTodo').value='';$('cpAdminDate').value=ymd(new Date());$('cpTodoDate').value=ymd(new Date());drawClientProfile();$('clientProfileModal').style.display='flex'}
+function manualClientProfile(){var n=prompt('اكتب اسم الموكل لفتح ملفه أو إنشاء ملف جديد:');if(n&&n.trim())openClientProfile(n.trim())}
+function saveClientProfile(){var name=$('cpName').value.trim();if(!name){alert('اكتب اسم الموكل');return}var p=findProfile(ACTIVE_CLIENT)||findProfile(name);if(!p){p={};CLIENT_PROFILES.push(p)}p.name=name;p.phone=cleanPh($('cpPhone').value);p.notes=$('cpNotes').value.trim();ACTIVE_CLIENT=name;saveClientProfiles();$('cpTitle').textContent='👤 ملف الموكل: '+name;drawClientProfile();alert('تم حفظ بيانات الموكل')}
+function clientAddAdmin(){var t=$('cpAdmin').value.trim();if(!t)return alert('اكتب العمل الإداري');var o={id:'a'+Date.now(),t:t,c:ACTIVE_CLIENT,d:$('cpAdminDate').value||ymd(new Date()),ar:false};if(adc)adc.doc(o.id).set(o);else{AL.push(o);saveAd();drawAd()}$('cpAdmin').value='';drawClientProfile()}
+function clientAddTodo(){var t=$('cpTodo').value.trim();if(!t)return alert('اكتب المهمة');var o={id:'t'+Date.now(),t:t,c:ACTIVE_CLIENT,d:$('cpTodoDate').value||'',priority:$('cpPriority').value,done:false};if(tdc)tdc.doc(o.id).set(o);else{TD.push(o);saveTd();drawTd2()}$('cpTodo').value='';drawClientProfile()}
+function drawClientProfile(){var name=ACTIVE_CLIENT,key=nrm(name),cases=L.filter(function(x){return nrm(x.t)===key}),ads=AL.filter(function(x){return nrm(x.c||'').indexOf(key)>-1}),todos=TD.filter(function(x){return nrm(x.c||'').indexOf(key)>-1});var h='<h3>⚖️ القضايا والجلسات ('+cases.length+')</h3>';h+=cases.map(function(x){return '<div class="c"><b>'+esc(x.n||'قضية بدون رقم')+'</b><p>'+esc(x.c||'')+' — '+(x.d?fmd(x.d):'لا يوجد موعد')+'</p><p>'+esc(x.s||x.x||'')+'</p><button class="add" onclick="opin(&quot;'+esc(x.id)+'&quot;)">تحليل القضية</button></div>'}).join('')||'<p>لا توجد قضايا مسجلة بهذا الاسم.</p>';h+='<h3>🗂️ الأعمال الإدارية ('+ads.length+')</h3>'+ads.map(function(x){return '<div class="c">'+esc(x.t)+' — '+fmd(x.d||'')+'</div>'}).join('')||'<p>لا توجد أعمال إدارية.</p>';h+='<h3>✅ المهام المطلوب إنجازها ('+todos.length+')</h3>'+todos.map(function(x){return '<div class="c" style="opacity:'+(x.done?'.6':'1')+'"><b>'+esc(x.t)+'</b><p>'+(x.d?fmd(x.d):'بدون موعد')+' — '+esc(x.priority||'عادية')+' — '+(x.done?'تمت':'مفتوحة')+'</p></div>'}).join('')||'<p>لا توجد مهام.</p>';h+='<h3>📝 الملاحظات</h3><p>'+esc(($('cpNotes').value||'').replace(/\n/g,'<br>'))+'</p>';$('cpContent').innerHTML=h}
+window.onNativeSpeechStatus=function(message){if($('voiceStatus'))$('voiceStatus').textContent=message};
+window.onNativeSpeechError=function(message){if($('voiceStatus'))$('voiceStatus').textContent=message};
+window.onNativeSpeechResult=function(text){if($('voiceStatus'))$('voiceStatus').textContent='سمعت: '+text;processLawVoice(text)};
+function startLawVoice(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('voiceStatus').textContent='🎙️ جارٍ تشغيل الميكروفون…';if(window.LawOfficeAndroid&&window.LawOfficeAndroid.startArabicRecognition){window.LawOfficeAndroid.startArabicRecognition();return}if(!SR){$('voiceStatus').textContent='التعرف على الصوت غير متاح هنا. جرّب فتح التطبيق على هاتف يدعم خدمة Google للتعرف على الكلام.';return}var r=new SR();r.lang='ar-EG';r.interimResults=false;r.maxAlternatives=1;$('voiceStatus').textContent='🎙️ أستمع إليك الآن…';r.onresult=function(e){var t=e.results[0][0].transcript;$('voiceStatus').textContent='سمعت: '+t;processLawVoice(t)};r.onerror=function(e){$('voiceStatus').textContent='تعذر استخدام المايك: '+e.error};try{r.start()}catch(e){$('voiceStatus').textContent='تعذر بدء المايك؛ حاول مرة أخرى'}}
+function processLawVoice(text){var raw=text.trim(),m=raw.match(/(?:باسم|اسم الموكل|موكل(?:ة)?(?: جديد)?(?: اسمه)?|ملف موكل(?:ة)?(?: جديد)?(?: باسم)?)\s+([^،.؛]+)/i),name=m?m[1].replace(/^(جديد\s+)?/,'').trim():'';if(!name){var existing=L.find(function(x){return nrm(raw).indexOf(nrm(x.t))>=0});if(existing)name=existing.t;else name=prompt('لم أتعرف على اسم الموكل من الكلام. اكتب الاسم للتأكيد:')||''}if(!name)return;var p=findProfile(name);if(!p){CLIENT_PROFILES.push({name:name,phone:'',notes:'أُنشئ بالصوت'});saveClientProfiles()}var isAdmin=/إدار|قلم الكتاب|صورة رسمية|إعلان|توكيل|شهادة|استخراج/.test(raw),isTodo=/مطلوب|لازم|اعمل|إنجاز|اتصل|راجع|متابعة/.test(raw),desc=raw.replace(name,'').replace(/^(افتح|أنشئ|انشئ|اعمل|سجل|ضيف|أضف)\s*/,'').trim();if(isAdmin){var a={id:'a'+Date.now(),t:desc||'عمل إداري جديد',c:name,d:ymd(new Date()),ar:false};if(adc)adc.doc(a.id).set(a);else{AL.push(a);saveAd();drawAd()}}if(isTodo||!isAdmin){var q={id:'t'+Date.now(),t:desc||'مراجعة ملف الموكل',c:name,d:ymd(new Date()),priority:/عاجل|فوري/.test(raw)?'عاجلة':'عادية',done:false};if(tdc)tdc.doc(q.id).set(q);else{TD.push(q);saveTd();drawTd2()}}openClientProfile(encodeURIComponent(name))}
+var oldExp=window.exp;window.exp=function(){var data=JSON.stringify({cases:L,admin:AL,todo:TD,consults:CN,clientProfiles:CLIENT_PROFILES}),fn='galsat-backup-'+ymd(new Date())+'.json',a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
+</script>
+</body>
+  </html>
