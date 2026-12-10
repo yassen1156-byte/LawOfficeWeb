@@ -966,8 +966,70 @@ function openRf(){$('rfm').style.display='flex';drawRf()}
 function rfImp(el){var f=el.files[0];el.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;RF=a.concat(RF);drawRf();alert('✅ تم استيراد '+a.length+' مرجع')}catch(e){alert('ملف غير صحيح')}};r.readAsText(f)}
 function drawRf(){var q=nrm($('rfq').value).trim().split(/\s+/).filter(Boolean),kd=$('rfk').value;var list=RF.filter(function(x){if(kd&&x.kd!=kd)return false;if(!q.length)return true;var h=nrm((x.k||'')+' '+(x.t||'')+' '+(x.p||''));return q.every(function(w){return h.indexOf(w)>-1})});$('rfc').textContent=list.length+' مرجع';$('rfl').innerHTML=list.slice(0,RFN).map(function(x){return '<div style="border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--card)"><div style="font-size:12px;opacity:.75">'+esc(x.s||x.kd)+(x.p?' · '+esc(x.p):'')+'</div><b>'+esc(x.k)+'</b><div style="margin-top:4px">'+esc(x.t)+'</div></div>'}).join('')}
 
-function exp(){var data=JSON.stringify({version:2,exportedAt:new Date().toISOString(),cases:L,admin:AL,todo:TD,consults:CN,clientProfiles:(typeof CLIENT_PROFILES!=="undefined"?CLIENT_PROFILES:[])}),fn="galsat-backup-"+ymd(new Date())+".json";var a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
-function imp(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var p=JSON.parse(r.result),arr=Array.isArray(p)?p:(p.cases||[]);modal("هيتضاف "+arr.length+" جلسة مع بيانات الأعمال والموكلين الموجودة بالنسخة. تكمل؟","",false,function(){arr.forEach(function(o,i){var id=o.id||("c"+Date.now()+i);if(col)col.doc(String(id)).set(o);else{o.id=String(id);L=L.filter(function(x){return x.id!=o.id});L.push(o)}});if(!col){save();draw()}if(p.admin){AL=p.admin;saveAd();drawAd()}if(p.todo){TD=p.todo;saveTd();drawTd2()}if(p.consults){CN=p.consults;saveCn();drawCn()}if(p.clientProfiles&&typeof CLIENT_PROFILES!="undefined"){CLIENT_PROFILES=p.clientProfiles;saveClientProfiles()}})}catch(e){alert("الملف مش صحيح أو غير متوافق") }el.value=""};r.readAsText(f)}
+async function exp(){
+ var btn=event&&event.currentTarget,old=btn?btn.textContent:'';
+ if(btn){btn.disabled=true;btn.textContent='⏳ تجهيز النسخة…'}
+ try{
+  var refs={},addRef=function(id,name){if(id&&!refs[id])refs[id]=name||'attachment'};
+  (L||[]).forEach(function(x){(x.f||[]).forEach(function(id,i){addRef(id,'case-image-'+(i+1))});(x.pf||[]).forEach(function(p){addRef(p.i,p.n||'case-document.pdf')})});
+  (AL||[]).forEach(function(x){(x.f||[]).forEach(function(id,i){addRef(id,'admin-image-'+(i+1))})});
+  var attachments=[],ids=Object.keys(refs);
+  for(var i=0;i<ids.length;i++){
+   var id=ids[i],blob=await blobGet(id);
+   if(!blob)throw new Error('تعذر قراءة المرفق: '+refs[id]+' — أوقفت النسخ حتى لا تنتج نسخة ناقصة.');
+   var data=await new Promise(function(resolve,reject){var rd=new FileReader();rd.onload=function(){resolve(rd.result)};rd.onerror=function(){reject(rd.error||new Error('تعذر قراءة أحد المرفقات'))};rd.readAsDataURL(blob)});
+   attachments.push({id:id,name:refs[id],type:blob.type||'application/octet-stream',data:data});
+   if(btn)btn.textContent='⏳ حفظ المرفقات '+(i+1)+'/'+ids.length;
+  }
+  var data=JSON.stringify({version:3,exportedAt:new Date().toISOString(),cases:L,admin:AL,todo:TD,consults:CN,clientProfiles:(typeof CLIENT_PROFILES!=="undefined"?CLIENT_PROFILES:[]),attachments:attachments});
+  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.href=u;a.download='galsat-backup-'+ymd(new Date())+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000);
+  alert('تم إنشاء النسخة الاحتياطية مع '+attachments.length+' مرفق.');
+ }catch(e){alert('لم يتم إنشاء النسخة الاحتياطية: '+e.message)}
+ finally{if(btn){btn.disabled=false;btn.textContent=old}}
+}
+function imp(el){
+ var f=el.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){
+  try{
+   var p=JSON.parse(r.result),arr=Array.isArray(p)?p:(p.cases||[]);
+   if(!Array.isArray(arr))throw new Error('بيانات القضايا غير صحيحة');
+   var atts=Array.isArray(p.attachments)?p.attachments:[];
+   modal('هيتضاف '+arr.length+' قضية مع بيانات الأعمال والموكلين، وسيتم استعادة '+atts.length+' مرفق إن وجد. تكمل؟','',false,async function(){
+    try{
+     var map={},restored=[];
+     for(var j=0;j<atts.length;j++){
+      var a=atts[j];if(!a||!a.id||typeof a.data!=='string'||a.data.indexOf('data:')!==0)throw new Error('بيانات مرفق غير صالحة؛ لم يتم استيراد البيانات.');
+      var part=a.data.split(','),head=part[0],raw=atob(part[1]||''),bytes=new Uint8Array(raw.length);
+      for(var k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k);
+      var mt=(head.match(/^data:([^;]+)/)||[])[1]||a.type||'application/octet-stream';
+      var nid=await blobPut(new Blob([bytes],{type:mt}),/pdf/i.test(mt)?'pdf':'img');
+      map[a.id]=nid;restored.push(nid);
+     }
+     var remapCase=function(o){
+      var z=JSON.parse(JSON.stringify(o||{}));
+      if(Array.isArray(z.f))z.f=z.f.map(function(id){return map[id]||id});
+      if(Array.isArray(z.pf))z.pf=z.pf.map(function(v){var q=Object.assign({},v);if(map[q.i])q.i=map[q.i];return q});
+      return z;
+     };
+     var cases=arr.map(remapCase);
+     if(col){await Promise.all(cases.map(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;return col.doc(id).set(o)}))}
+     else{cases.forEach(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;L=L.filter(function(x){return x.id!=id});L.push(o)});save();draw()}
+     if(p.admin){AL=p.admin.map(function(o){var z=JSON.parse(JSON.stringify(o||{}));if(Array.isArray(z.f))z.f=z.f.map(function(id){return map[id]||id});return z});saveAd();drawAd()}
+     if(p.todo){TD=p.todo;saveTd();drawTd2()}
+     if(p.consults){CN=p.consults;saveCn();drawCn()}
+     if(p.clientProfiles&&typeof CLIENT_PROFILES!=='undefined'){CLIENT_PROFILES=p.clientProfiles;saveClientProfiles()}
+     var refsMissing=!atts.length&&((arr.some(function(x){return (x.f||[]).length||(x.pf||[]).length}))||((p.admin||[]).some(function(x){return (x.f||[]).length})));
+     if(refsMissing)alert('تم استيراد البيانات، لكن ملف النسخة لا يحتوي على المرفقات؛ أُبقيت سجلاتها كما هي ولم يمكن استعادتها.');
+     else alert('تم الاستيراد بنجاح واستعادة '+restored.length+' مرفق.');
+    }catch(e){alert('تعذر استيراد النسخة بالكامل: '+e.message)}
+   });
+  }catch(e){alert('الملف مش صحيح أو غير متوافق: '+e.message)}
+  el.value='';
+ };
+ r.readAsText(f);
+}
 
 (function(){var b=document.createElement('button');b.textContent='📄 PDF';b.style.cssText='position:fixed;top:6px;inset-inline-end:6px;z-index:40;padding:4px 10px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-size:12px;font-weight:700';b.onclick=function(){expPdf(b)};document.body.appendChild(b)})();
 async function expPdf(btn){if(!window.jspdf||!window.html2canvas){alert('مكتبة PDF بتتحمل، جرب بعد ثواني');return}if(!L.length){alert('مفيش قضايا');return}var old=btn.textContent;btn.disabled=true;try{var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=8,IW=W-2*M,y=M,box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:760px;background:#fff;color:#000;direction:rtl;font-family:Arial,sans-serif;font-size:14px;padding:16px';document.body.appendChild(box);for(var i=0;i<L.length;i++){btn.textContent=(i+1)+'/'+L.length;var x=L[i];box.innerHTML='<div style="border:1px solid #888;border-radius:8px;padding:12px"><h3>'+esc(x.t)+'</h3><div>الخصم: '+esc(x.b||'-')+' | المحكمة: '+esc(x.c||'-')+' | رقم: '+esc(x.n||'-')+'</div><div>الجلسة: '+fmd(x.d)+'</div><div style="white-space:pre-wrap;margin-top:6px">'+esc(x.x||'-')+'</div></div>';var cv=await html2canvas(box,{scale:2,backgroundColor:'#fff'}),mm=cv.height/(cv.width/IW);if(y+mm>H-M){doc.addPage();y=M}doc.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',M,y,IW,mm);y+=mm+4}box.remove();doc.save('cases-'+ymd(new Date())+'.pdf')}catch(e){alert('مشكلة: '+e.message)}finally{btn.disabled=false;btn.textContent=old}}
