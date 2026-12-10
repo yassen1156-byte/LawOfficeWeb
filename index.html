@@ -988,6 +988,7 @@ async function exp(btn){
  }catch(e){alert('لم يتم إنشاء النسخة الاحتياطية: '+e.message)}
  finally{if(btn){btn.disabled=false;btn.textContent=old}}
 }
+function backupWriteLocal(key,value){try{localStorage.setItem(key,value);if(localStorage.getItem(key)!==value)throw new Error('تعذر التحقق من الكتابة');return true}catch(e){return false}}
 function imp(el){
  var f=el.files[0];if(!f)return;
  var r=new FileReader();
@@ -996,6 +997,10 @@ function imp(el){
    var p=JSON.parse(r.result),arr=Array.isArray(p)?p:(p.cases||[]);
    if(!Array.isArray(arr))throw new Error('بيانات القضايا غير صحيحة');
    var atts=Array.isArray(p.attachments)?p.attachments:[];
+   var requiredRefs={};arr.forEach(function(x){(x.f||[]).forEach(function(id){if(id)requiredRefs[id]=true});(x.pf||[]).forEach(function(v){if(v&&v.i)requiredRefs[v.i]=true})});(Array.isArray(p.admin)?p.admin:[]).forEach(function(x){(x.f||[]).forEach(function(id){if(id)requiredRefs[id]=true})});
+   var suppliedRefs={};atts.forEach(function(a){if(a&&a.id)suppliedRefs[String(a.id)]=(suppliedRefs[String(a.id)]||0)+1});
+   var missingRefs=Object.keys(requiredRefs).filter(function(id){return suppliedRefs[id]!==1});
+   if(missingRefs.length)throw new Error('النسخة الاحتياطية لا تحتوي على كل المرفقات المطلوبة أو تحتوي على مرفق مكرر ('+missingRefs.length+'). لم يتم استيراد أي سجل؛ احتفظ بالنسخة الحالية وابحث عن نسخة احتياطية كاملة.');
    modal('هيتضاف '+arr.length+' قضية مع بيانات الأعمال والموكلين، وسيتم استعادة '+atts.length+' مرفق إن وجد. تكمل؟','',false,async function(){
     try{
      var map={},restored=[];
@@ -1015,12 +1020,12 @@ function imp(el){
      };
      var cases=arr.map(remapCase);
      if(col){await Promise.all(cases.map(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;return col.doc(id).set(o)}))}
-     else{cases.forEach(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;L=L.filter(function(x){return x.id!=id});L.push(o)});save();draw()}
+     else{var nextCases=L.slice();cases.forEach(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;nextCases=nextCases.filter(function(x){return x.id!=id});nextCases.push(o)});if(!backupWriteLocal(K,JSON.stringify(nextCases)))throw new Error('تعذر حفظ القضايا المستوردة على الجهاز؛ لم يتم اعتمادها');L=nextCases;draw()}
      var mergeImported=function(current,incoming,prefix){var out=Array.isArray(current)?current.slice():[],idx={};out.forEach(function(x){if(x&&x.id)idx[String(x.id)]=out.indexOf(x)});var added=[];(Array.isArray(incoming)?incoming:[]).forEach(function(o,i){var z=JSON.parse(JSON.stringify(o||{}));if(!z.id)z.id=prefix+Date.now()+'_'+i;if(Array.isArray(z.f))z.f=z.f.map(function(id){return map[id]||id});if(Array.isArray(z.pf))z.pf=z.pf.map(function(v){var q=Object.assign({},v);if(map[q.i])q.i=map[q.i];return q});var k=String(z.id);if(Object.prototype.hasOwnProperty.call(idx,k))out[idx[k]]=z;else{idx[k]=out.length;out.push(z)}added.push(z)});return{all:out,added:added}};
-     if(Array.isArray(p.admin)){var ma=mergeImported(AL,p.admin,'a');AL=ma.all;if(adc){await Promise.all(ma.added.map(function(o){return adc.doc(String(o.id)).set(o)}))}else{if(!set(AK,JSON.stringify(AL)))throw new Error('تعذر حفظ الأعمال الإدارية على الجهاز')}drawAd()}
-     if(Array.isArray(p.todo)){var mt=mergeImported(TD,p.todo,'t');TD=mt.all;if(tdc){await Promise.all(mt.added.map(function(o){return tdc.doc(String(o.id)).set(o)}))}else{if(!set(TK,JSON.stringify(TD)))throw new Error('تعذر حفظ المهام على الجهاز')}drawTd2()}
-     if(Array.isArray(p.consults)){var mc=mergeImported(CN,p.consults,'n');CN=mc.all;if(cnc){await Promise.all(mc.added.map(function(o){return cnc.doc(String(o.id)).set(o)}))}else{if(!set(CK,JSON.stringify(CN)))throw new Error('تعذر حفظ الاستشارات على الجهاز')}drawCn()}
-     if(Array.isArray(p.clientProfiles)&&typeof CLIENT_PROFILES!=='undefined'){var profiles=CLIENT_PROFILES.slice(),pi={};profiles.forEach(function(x,i){pi[nrm(x.name)]=i});p.clientProfiles.forEach(function(x){if(!x||!x.name)return;var k=nrm(x.name);if(Object.prototype.hasOwnProperty.call(pi,k))profiles[pi[k]]=Object.assign({},profiles[pi[k]],x);else{pi[k]=profiles.length;profiles.push(x)}});CLIENT_PROFILES=profiles;if(!set('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES)))throw new Error('تعذر حفظ ملفات الموكلين على الجهاز');if(clc){await Promise.all(CLIENT_PROFILES.map(function(x){return clientProfileCloudSave(x)}))}}
+     if(Array.isArray(p.admin)){var ma=mergeImported(AL,p.admin,'a');if(adc){await Promise.all(ma.added.map(function(o){return adc.doc(String(o.id)).set(o)}))}else{if(!backupWriteLocal(AK,JSON.stringify(ma.all)))throw new Error('تعذر حفظ الأعمال الإدارية على الجهاز')}AL=ma.all;drawAd()}
+     if(Array.isArray(p.todo)){var mt=mergeImported(TD,p.todo,'t');if(tdc){await Promise.all(mt.added.map(function(o){return tdc.doc(String(o.id)).set(o)}))}else{if(!backupWriteLocal(TK,JSON.stringify(mt.all)))throw new Error('تعذر حفظ المهام على الجهاز')}TD=mt.all;drawTd2()}
+     if(Array.isArray(p.consults)){var mc=mergeImported(CN,p.consults,'n');if(cnc){await Promise.all(mc.added.map(function(o){return cnc.doc(String(o.id)).set(o)}))}else{if(!backupWriteLocal(CK,JSON.stringify(mc.all)))throw new Error('تعذر حفظ الاستشارات على الجهاز')}CN=mc.all;drawCn()}
+     if(Array.isArray(p.clientProfiles)&&typeof CLIENT_PROFILES!=='undefined'){var profiles=CLIENT_PROFILES.slice(),pi={};profiles.forEach(function(x,i){pi[nrm(x.name)]=i});p.clientProfiles.forEach(function(x){if(!x||!x.name)return;var k=nrm(x.name);if(Object.prototype.hasOwnProperty.call(pi,k))profiles[pi[k]]=Object.assign({},profiles[pi[k]],x);else{pi[k]=profiles.length;profiles.push(x)}});if(!backupWriteLocal('law_client_profiles_v1',JSON.stringify(profiles)))throw new Error('تعذر حفظ ملفات الموكلين على الجهاز');CLIENT_PROFILES=profiles;if(clc){await Promise.all(CLIENT_PROFILES.map(function(x){return clientProfileCloudSave(x)}))}}
      var refsMissing=!atts.length&&((arr.some(function(x){return (x.f||[]).length||(x.pf||[]).length}))||((p.admin||[]).some(function(x){return (x.f||[]).length})));
      if(refsMissing)alert('تم استيراد البيانات، لكن ملف النسخة لا يحتوي على المرفقات؛ أُبقيت سجلاتها كما هي ولم يمكن استعادتها.');
      else alert('تم الاستيراد بنجاح واستعادة '+restored.length+' مرفق.');
