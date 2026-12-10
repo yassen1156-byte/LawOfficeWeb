@@ -466,6 +466,28 @@ async function blobGet(id){
 }
 function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){UM[id]=URL.createObjectURL(b);document.querySelectorAll('img[data-bid="'+id+'"]').forEach(function(im){im.src=UM[id]})}});return '/_blob/'+id}
 
+async function migrateCloudRecordAttachments(row,area){
+ var out=JSON.parse(JSON.stringify(row||{})),ids=[];
+ (Array.isArray(out.f)?out.f:[]).forEach(function(id){if(id&&ids.indexOf(String(id))<0)ids.push(String(id))});
+ (Array.isArray(out.pf)?out.pf:[]).forEach(function(p){if(p&&p.i&&ids.indexOf(String(p.i))<0)ids.push(String(p.i))});
+ if(!ids.length)return out;
+ var map={};try{map=JSON.parse(localStorage.getItem('law_attachment_migration_v1')||'{}')||{}}catch(e){map={}}
+ var assets=await claude.use('assets');
+ if(!assets||typeof assets.upload!=='function')throw new Error('مساحة المرفقات السحابية غير متاحة؛ احتفظ بالسجل محليًا حتى لا نفقد مرفقاته.');
+ for(var i=0;i<ids.length;i++){
+  var oldId=ids[i];if(map[oldId])continue;
+  var blob=await blobGet(oldId);
+  if(!blob)throw new Error('تعذر قراءة المرفق المحلي '+oldId+'؛ لم يُرفع السجل إلى السحابة.');
+  var uploaded=await assets.upload(blob);
+  if(!uploaded||!uploaded.id)throw new Error('لم تُرجع مساحة المرفقات معرّفًا صالحًا للمرفق '+oldId+'.');
+  map[oldId]=uploaded.id;
+  if(!backupWriteLocal('law_attachment_migration_v1',JSON.stringify(map)))throw new Error('تم رفع مرفق لكن تعذر حفظ خريطة ترحيله محليًا؛ أوقفنا الترحيل لحماية ارتباطه.');
+ }
+ if(Array.isArray(out.f))out.f=out.f.map(function(id){return map[String(id)]||id});
+ if(Array.isArray(out.pf))out.pf=out.pf.map(function(p){return p&&p.i?Object.assign({},p,{i:map[String(p.i)]||p.i}):p});
+ return out;
+}
+
 function watchCloudCollection(ref,localRows,apply,area,cloudError){
  var pending={},first=true;
  ref.onSnapshot(function(s){
@@ -483,12 +505,17 @@ function watchCloudCollection(ref,localRows,apply,area,cloudError){
   merged.forEach(function(o){mergedIds[String(o.id)]=true});
   Object.keys(pending).forEach(function(id){if(!mergedIds[id]){merged.push(pending[id]);mergedIds[id]=true}});
   apply(merged);
-  var jobs=Object.keys(pending).filter(function(id){return !ids[id]}).map(function(id){
-   return ref.doc(id).set(pending[id]).then(function(){delete pending[id]});
+  var jobs=Object.keys(pending).filter(function(id){return !ids[id]}).map(async function(id){
+   var migrated=await migrateCloudRecordAttachments(pending[id],area);
+   await ref.doc(id).set(migrated);
+   pending[id]=migrated;
+   delete pending[id];
+   return migrated;
   });
-  if(jobs.length)Promise.all(jobs).then(function(){
-   if(!Object.keys(pending).length)$("st").textContent="v5 · ✅ تمت حماية وترحيل السجلات المحلية إلى السحابة";
-  }).catch(function(e){cloudError(area+" (ترحيل البيانات المحلية)",e)});
+  if(jobs.length)Promise.all(jobs).then(function(rows){
+   if(rows.length){var current=rows.reduce(function(a,o){a[String(o.id)]=true;return a},{});var visible=remote.slice();rows.forEach(function(o){if(!visible.some(function(r){return String(r.id)===String(o.id)}))visible.push(o)});apply(visible)}
+   if(!Object.keys(pending).length)$("st").textContent="v5 · ✅ تمت حماية وترحيل السجلات ومرفقاتها المحلية إلى السحابة";
+  }).catch(function(e){cloudError(area+" (ترحيل السجلات أو المرفقات المحلية)",e)});
  },function(e){cloudError(area,e)});
 }
 
