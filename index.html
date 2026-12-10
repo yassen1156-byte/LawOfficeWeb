@@ -466,6 +466,32 @@ async function blobGet(id){
 }
 function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){UM[id]=URL.createObjectURL(b);document.querySelectorAll('img[data-bid="'+id+'"]').forEach(function(im){im.src=UM[id]})}});return '/_blob/'+id}
 
+function watchCloudCollection(ref,localRows,apply,area,cloudError){
+ var pending={},first=true;
+ ref.onSnapshot(function(s){
+  var remote=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o}),ids={};
+  remote.forEach(function(o){ids[String(o.id)]=true});
+  if(first){
+   first=false;
+   (Array.isArray(localRows)?localRows:[]).forEach(function(o){
+    if(!o||!o.id)return;
+    var id=String(o.id);
+    if(!ids[id])pending[id]=JSON.parse(JSON.stringify(o));
+   });
+  }
+  var merged=remote.slice(),mergedIds={};
+  merged.forEach(function(o){mergedIds[String(o.id)]=true});
+  Object.keys(pending).forEach(function(id){if(!mergedIds[id]){merged.push(pending[id]);mergedIds[id]=true}});
+  apply(merged);
+  var jobs=Object.keys(pending).filter(function(id){return !ids[id]}).map(function(id){
+   return ref.doc(id).set(pending[id]).then(function(){delete pending[id]});
+  });
+  if(jobs.length)Promise.all(jobs).then(function(){
+   if(!Object.keys(pending).length)$("st").textContent="v5 · ✅ تمت حماية وترحيل السجلات المحلية إلى السحابة";
+  }).catch(function(e){cloudError(area+" (ترحيل البيانات المحلية)",e)});
+ },function(e){cloudError(area,e)});
+}
+
 (async function(){
  var cloudError=function(area,e){var msg=e&&e.message?e.message:'تعذر الاتصال';$("st").textContent="⚠️ مشكلة مزامنة "+area+": "+msg+" · البيانات المحلية ما زالت متاحة"};
  try{
@@ -479,10 +505,10 @@ function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){
   $("st").textContent="v5 · ✅ متصل بالحساب السحابي";
   col=db.collection("cases");adc=db.collection("admin");tdc=db.collection("todo");cnc=db.collection("consults");clc=db.collection("clients");
   clc.onSnapshot(function(s){syncClientProfilesFromCloud(s)},function(e){cloudError("ملفات الموكلين",e)});
-  cnc.onSnapshot(function(s){CN=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawCn()},function(e){cloudError("الاستشارات",e)});
-  tdc.onSnapshot(function(s){TD=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawTd2()},function(e){cloudError("المهام",e)});
-  adc.onSnapshot(function(s){AL=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawAd()},function(e){cloudError("الأعمال الإدارية",e)});
-  col.onSnapshot(function(s){L=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});draw();if(DM)paint()},function(e){cloudError("القضايا",e)});
+  watchCloudCollection(cnc,CN,function(rows){CN=rows;drawCn()},"الاستشارات",cloudError);
+  watchCloudCollection(tdc,TD,function(rows){TD=rows;drawTd2()},"المهام",cloudError);
+  watchCloudCollection(adc,AL,function(rows){AL=rows;drawAd()},"الأعمال الإدارية",cloudError);
+  watchCloudCollection(col,L,function(rows){L=rows;draw();if(DM)paint()},"القضايا",cloudError);
  }catch(e){cloudError("قاعدة البيانات",e)}
 })();
 
