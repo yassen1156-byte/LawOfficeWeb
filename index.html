@@ -1016,9 +1016,9 @@ function imp(el){
      var cases=arr.map(remapCase);
      if(col){await Promise.all(cases.map(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;return col.doc(id).set(o)}))}
      else{cases.forEach(function(o,i){var id=String(o.id||('c'+Date.now()+i));o.id=id;L=L.filter(function(x){return x.id!=id});L.push(o)});save();draw()}
-     if(p.admin){AL=p.admin.map(function(o){var z=JSON.parse(JSON.stringify(o||{}));if(Array.isArray(z.f))z.f=z.f.map(function(id){return map[id]||id});return z});saveAd();drawAd()}
-     if(p.todo){TD=p.todo;saveTd();drawTd2()}
-     if(p.consults){CN=p.consults;saveCn();drawCn()}
+     if(p.admin){AL=p.admin.map(function(o){var z=JSON.parse(JSON.stringify(o||{}));if(Array.isArray(z.f))z.f=z.f.map(function(id){return map[id]||id});return z});if(adc){await Promise.all(AL.map(function(o,i){if(!o.id)o.id='a'+Date.now()+i;return adc.doc(String(o.id)).set(o)}))}else saveAd();drawAd()}
+     if(p.todo){TD=p.todo;if(tdc){await Promise.all(TD.map(function(o,i){if(!o.id)o.id='t'+Date.now()+i;return tdc.doc(String(o.id)).set(o)}))}else saveTd();drawTd2()}
+     if(p.consults){CN=p.consults;if(cnc){await Promise.all(CN.map(function(o,i){if(!o.id)o.id='n'+Date.now()+i;return cnc.doc(String(o.id)).set(o)}))}else saveCn();drawCn()}
      if(p.clientProfiles&&typeof CLIENT_PROFILES!=='undefined'){CLIENT_PROFILES=p.clientProfiles;saveClientProfiles()}
      var refsMissing=!atts.length&&((arr.some(function(x){return (x.f||[]).length||(x.pf||[]).length}))||((p.admin||[]).some(function(x){return (x.f||[]).length})));
      if(refsMissing)alert('تم استيراد البيانات، لكن ملف النسخة لا يحتوي على المرفقات؛ أُبقيت سجلاتها كما هي ولم يمكن استعادتها.');
