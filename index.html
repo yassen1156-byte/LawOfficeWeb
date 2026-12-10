@@ -489,8 +489,8 @@ async function gmSave(){
  $('gm_st').textContent='جاري اختبار الاتصال…';
  try{
   var r=await aiText('أجب بكلمة واحدة: جاهز',[],{json:false});
-  $('gm_st').textContent='✅ متصل بنجاح! ('+r.text.slice(0,30)+')';
-  $("st").textContent="v5 · 🤖 جيميناي ("+m+") متصل";
+  if(r.usedFallback){$('gm_st').textContent='⚠️ الموديل الأساسي '+m+' تحت ضغط؛ الاتصال نجح بالنموذج الاحتياطي '+r.model+'. سيظل اختيارك الأساسي محفوظاً.';$("st").textContent="v5 · 🤖 جيميناي يعمل بالبديل ("+r.model+")";}
+  else{$('gm_st').textContent='✅ متصل بنجاح! ('+r.text.slice(0,30)+')';$("st").textContent="v5 · 🤖 جيميناي ("+m+") متصل";}
   libSync(true);
  }catch(e){$('gm_st').textContent='❌ فشل الاتصال: '+e.message}
 }
@@ -604,16 +604,41 @@ async function aiText(prompt,blobs,opts){
   if(opts.json)body.generationConfig.responseMimeType='application/json';
   var sid=libStoreId();
   if(opts.useBooks&&sid&&LIB_DOCS.length){body.tools=[{fileSearch:{fileSearchStoreNames:[sid]}}]}
-  var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(gmModel())+':generateContent?key='+encodeURIComponent(k);
-  var resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  var data=await resp.json();
-  if(!resp.ok)throw new Error((data.error&&data.error.message)||('HTTP '+resp.status));
+  var primaryModel=gmModel(),usedModel=primaryModel,data=null,lastError=null;
+  async function sendGeminiModel(model){
+   var url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(k);
+   var resp=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   var payload={};try{payload=await resp.json()}catch(parseErr){}
+   if(!resp.ok){var msg=(payload.error&&payload.error.message)||('HTTP '+resp.status);var err=new Error(msg);err.status=resp.status;err.apiStatus=payload.error&&payload.error.status;err.model=model;throw err}
+   return payload;
+  }
+  // 503 يعني ضغطاً مؤقتاً على خوادم Google؛ أعد المحاولة بتأخير متزايد قبل تغيير الموديل.
+  for(var attempt=0;attempt<3;attempt++){
+   try{data=await sendGeminiModel(primaryModel);lastError=null;break}
+   catch(e){lastError=e;if(e.status!==503||attempt===2)break;await new Promise(function(resolve){setTimeout(resolve,attempt===0?2000:5000)})}
+  }
+  // انتقال احتياطي معلن بين الموديلين المتاحين في إعدادات المفكرة فقط عند 503.
+  if(!data&&lastError&&lastError.status===503){
+   var fallbackModel=primaryModel==='gemini-3.8-flash'?'gemini-3.5-flash-lite':(primaryModel==='gemini-3.5-flash-lite'?'gemini-3.8-flash':'');
+   if(fallbackModel){
+    for(var fallbackAttempt=0;fallbackAttempt<2;fallbackAttempt++){
+     try{data=await sendGeminiModel(fallbackModel);usedModel=fallbackModel;lastError=null;break}
+     catch(fe){lastError=fe;if(fe.status!==503||fallbackAttempt===1)break;await new Promise(function(resolve){setTimeout(resolve,3000)})}
+    }
+   }
+  }
+  if(!data){
+   if(lastError&&lastError.status===503){var overload=new Error('Gemini API رجع 503 (UNAVAILABLE): خوادم النموذج تحت ضغط. أُعيدت المحاولة 3 مرات ثم جُرّب النموذج الاحتياطي، ولم ينجح الطلب. المفتاح ليس سبب هذه الرسالة غالباً؛ لا تمسحه ولا تنشئ مفتاحاً جديداً الآن. جرّب بعد قليل.');overload.status=503;overload.model=lastError.model;throw overload}
+   if(lastError&&lastError.status===429){var quota=new Error('Gemini API رجع 429: هذا حد استخدام أو معدل طلبات/حصة، وليس خطأ 503 الخاص بضغط الخوادم. راجع حدود الاستخدام في Google AI Studio.');quota.status=429;quota.model=lastError.model;throw quota}
+   throw lastError||new Error('لم يصل رد من Gemini API.');
+  }
   var cand=(data.candidates||[])[0]||{};
   var txt=((cand.content||{}).parts||[]).map(function(p){return p.text||''}).join('\n');
   if(!txt)throw new Error('لم يصل نص من جيميناي');
   var cites=((cand.groundingMetadata||{}).groundingChunks||[]).map(function(g){return g.retrievedContext||{}}).filter(function(c){return c.title||c.text});
   if(opts.onText)opts.onText({text:txt});
-  return {text:txt,cites:cites};
+  if(usedModel!==primaryModel&&$('st'))$('st').textContent='⚠️ النموذج الأساسي تحت ضغط؛ اكتمل الطلب بالنموذج الاحتياطي '+usedModel;
+  return {text:txt,cites:cites,model:usedModel,requestedModel:primaryModel,usedFallback:usedModel!==primaryModel};
  }
  if(window.claude&&claude.use){
   var S=await claude.use('sample');
@@ -923,7 +948,7 @@ function clientAddAdmin(){var t=$('cpAdmin').value.trim();if(!t)return alert('ا
 function clientAddTodo(){var t=$('cpTodo').value.trim();if(!t)return alert('اكتب المهمة');var o={id:'t'+Date.now(),t:t,c:ACTIVE_CLIENT,d:$('cpTodoDate').value||'',priority:$('cpPriority').value,done:false};if(tdc)tdc.doc(o.id).set(o);else{TD.push(o);saveTd();drawTd2()}$('cpTodo').value='';drawClientProfile()}
 function drawClientProfile(){var name=ACTIVE_CLIENT,key=nrm(name),cases=L.filter(function(x){return nrm(x.cl||'')===key||nrm(x.t||'')===key||nrm(x.b||'')===key}),ads=AL.filter(function(x){return nrm(x.c||'')===key}),todos=TD.filter(function(x){return nrm(x.c||'')===key});var h='<h3>⚖️ القضايا والجلسات ('+cases.length+')</h3>';h+=cases.map(function(x){var role=nrm(x.cl||'')===key?'موكل المكتب':nrm(x.t||'')===key?'المدعي':'المدعى عليه';return '<div class="c"><b>'+esc(x.n||'قضية بدون رقم')+'</b><p>صفة الموكل: '+role+' — '+esc(x.c||'')+' — '+(x.d?fmd(x.d):'لا يوجد موعد')+'</p><p>'+esc(x.s||x.x||'')+'</p><button class="add" onclick="opin(&quot;'+esc(x.id)+'&quot;)">تحليل القضية</button></div>'}).join('')||'<p>لا توجد قضايا مسجلة بهذا الاسم.</p>';h+='<h3>🗂️ الأعمال الإدارية ('+ads.length+')</h3>'+ads.map(function(x){return '<div class="c">'+esc(x.t)+' — '+fmd(x.d||'')+'</div>'}).join('')||'<p>لا توجد أعمال إدارية.</p>';h+='<h3>✅ المهام المطلوب إنجازها ('+todos.length+')</h3>'+todos.map(function(x){return '<div class="c" style="opacity:'+(x.done?'.6':'1')+'"><b>'+esc(x.t)+'</b><p>'+(x.d?fmd(x.d):'بدون موعد')+' — '+esc(x.priority||'عادية')+' — '+(x.done?'تمت':'مفتوحة')+'</p></div>'}).join('')||'<p>لا توجد مهام.</p>';h+='<h3>📝 الملاحظات</h3><p>'+esc(($('cpNotes').value||'').replace(/\n/g,'<br>'))+'</p>';$('cpContent').innerHTML=h}
 var VOICE_DOC=null;
-function voiceDocPick(el){var f=el.files&&el.files[0];el.value='';if(!f)return;if(f.size>200*1024*1024){$('voiceDocStatus').textContent='الملف أكبر من حد NotebookLM البالغ 200 ميجابايت؛ اختر نسخة أصغر.';return}VOICE_DOC=f;$('voiceDocStatus').textContent='📎 المستند جاهز: '+f.name+' — قل: أنشئ كارت قضية واستخرج البيانات';}
+function voiceDocPick(el){var f=el.files&&el.files[0];el.value='';if(!f)return;if(f.size>200*1024*1024){$('voiceDocStatus').textContent='الملف أكبر من حد NotebookLM البالغ 200 ميجابايت؛ اختر نسخة أصغر.';return}VOICE_DOC=f;$('voiceDocStatus').textContent='📎 تم اختيار '+f.name+' — بدأ تحليل الصحيفة تلقائياً…';$('voiceStatus').textContent='جاري قراءة الصحيفة واستخراج بيانات القضية دون الحاجة إلى المايك…';processLawVoice('أنشئ كارت قضية تلقائياً من الصحيفة المرفوعة واستخرج بياناتها').catch(function(err){$('voiceStatus').textContent='تعذر تحليل الصحيفة: '+(err&&err.message?err.message:'خطأ غير معروف')+' — الملف ما زال جاهزاً؛ يمكنك إعادة المحاولة بكتابة: أنشئ كارت قضية من الصحيفة.';$('voiceDocStatus').textContent='📎 الملف ما زال محفوظاً مؤقتاً للتحليل: '+f.name;});}
 var VOICE_PENDING=null;
 function startLawVoice(ev){
  var status=$('voiceStatus');
