@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#172b4d">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
@@ -115,7 +112,12 @@ h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3p
 
 <input id="sq" oninput="fq()" placeholder="🔍 بحث سريع: اسم الموكل / رقم الدعوى / المحكمة" style="width:100%;margin-bottom:10px;padding:12px;border-radius:10px;border:1px solid var(--bd);font-size:15px">
 
-<div class="r" style="margin:8px 0 12px"><button class="add" style="background:#7c3aed" onclick="startLawVoice()">🎙️ إنشاء/تحديث ملف موكل بالصوت</button><button class="add" style="background:#0f766e" onclick="manualClientProfile()">👤 ملف موكل</button></div><div id="voiceStatus" style="font-size:13px;color:#fff2c4;text-align:center;margin-bottom:8px"></div><div id="bn"></div><div id="cnb"></div>
+<div class="r" style="margin:8px 0 8px"><button id="voiceStartBtn" type="button" class="add" style="background:#7c3aed" onclick="startLawVoice(event)">🎙️ الأوامر الصوتية الذكية</button><button class="add" style="background:#0f766e" onclick="manualClientProfile()">👤 ملف موكل</button></div>
+<div class="r" style="margin-bottom:8px;gap:6px"><input id="voiceCommandInput" type="text" autocomplete="off" placeholder="اكتب الأمر هنا إذا تعذر تشغيل المايك" style="flex:1;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:9px"><button type="button" class="add" style="flex:0 0 auto;background:#0f766e" onclick="voiceSubmitText()">تنفيذ كتابةً</button></div>
+<div class="r" style="margin-bottom:8px"><button class="add" style="background:#334155" onclick="$('voiceDoc').click()">📄 اختر صحيفة/مستند للأمر الصوتي</button></div>
+<input id="voiceDoc" type="file" accept="application/pdf,image/*" style="display:none" onchange="voiceDocPick(this)">
+<div id="voiceDocStatus" style="font-size:12px;color:#fff2c4;text-align:center;margin-bottom:5px">لم يتم اختيار مستند للأوامر الصوتية</div>
+<div id="voiceStatus" style="font-size:13px;color:#fff2c4;text-align:center;margin-bottom:8px"></div><div id="bn"></div><div id="cnb"></div>
 
 <div class="r" style="margin-bottom:10px">
   <button class="add" style="background:#0f766e" onclick="openAd()">🗂️ الإدارية</button>
@@ -172,16 +174,16 @@ h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3p
     <div style="font-size:13px;color:var(--mu);margin-bottom:10px;line-height:1.7">
       لتشغيل <b>مكتبة الكتب</b> و<b>الرأي القانوني</b> و<b>المذكرات</b>:<br>
       1. افتح <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--ac);font-weight:800">Google AI Studio</a> وأنشئ API Key.<br>
-      2. الصق المفتاح هنا (يُحفظ بأمان على جهازك فقط).
+      2. الصق المفتاح هنا؛ يُحفظ في تخزين المتصفح على هذا الجهاز. تنبيه خصوصية: عند استخدام الخطة المجانية تُرسل النصوص والمستندات إلى Google AI وقد تُستخدم لتحسين المنتجات؛ لا ترسل مستندات سرية إلا بعد مراجعة سياسة الحساب وموافقة المكتب.
     </div>
     <label style="font-size:13px;font-weight:800">🔑 مفتاح Gemini API Key:</label>
     <input id="gm_key" type="password" placeholder="AIzaSy..." dir="ltr">
     <label style="font-size:13px;font-weight:800">🤖 الموديل المستخدم:</label>
     <div class="r">
       <select id="gm_mod" dir="ltr">
-        <option value="gemini-3-flash-preview">gemini-3-flash-preview (موصى به لمكتبة الكتب)</option>
-        <option value="gemini-4-hydrogen">gemini-4-hydrogen (الأحدث والأقوى)</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash (الأقوى للتحليل القانوني)</option>
         <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (سريع واقتصادي)</option>
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview (قديم/تجريبي)</option>
       </select>
       <button type="button" onclick="gmFetchModels()" style="flex:0 0 auto;margin-bottom:8px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)">🔄 تحديث الموديلات</button>
     </div>
@@ -227,38 +229,32 @@ h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3p
 
 <!-- 📓 نوت جيميناي -->
 <div class="md" id="nbm" style="z-index:51;align-items:flex-start;overflow:auto">
-  <div class="mb" style="max-width:680px;margin:0 auto 24px">
+  <div class="mb" style="max-width:640px;margin:0 auto 24px">
     <div class="r" style="align-items:center;margin-bottom:10px">
-      <div style="font-weight:800;font-size:18px;flex:1">📓 ربط مباشر مع NotebookLM</div>
+      <div style="font-weight:800;font-size:18px;flex:1">📓 جسر نوت جيميناي (Gemini Notebook)</div>
       <button onclick="$('nbm').style.display='none'" style="flex:0 0 auto;padding:8px 14px;border:0;border-radius:10px;background:#ffe600;color:#000;font-weight:900">إغلاق</button>
     </div>
     <div style="background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;border-radius:10px;padding:10px;font-size:13px;margin-bottom:10px;line-height:1.7">
-      اربط حساب Google الشخصي، ثم اختر الدفتر الموجود لديك. يمكنك إرسال ملخص القضية أو رفع صور وملفات PDF مباشرة إلى مصادر الدفتر.
-      <b>ملاحظة:</b> واجهة Google الرسمية الحالية تدعم إدارة الدفاتر وإضافة المصادر، لكنها لا توفر إرسال سؤال واسترجاع إجابة NotebookLM آليًا حتى الآن.
+      اتصال مباشر بـ <b>Gemini Notebook API</b>: تنشئ المفكرة دفترًا واحدًا لكل قضية، ثم تضيف ملخصها والمستندات الأصلية إليه، وتنتظر اكتمال فهرسة كل مصدر. بعد الإرسال افتح NotebookLM لطرح الأسئلة؛ واجهة API العامة الحالية تدير الدفاتر والمصادر ولا توفر محادثة NotebookLM داخل المفكرة.
+      <br><b>التفعيل مرة واحدة:</b> استخدم حساب Google شخصيًا (ليس Workspace)، وسجّل الدخول إلى NotebookLM مرة واحدة، ثم فعّل Gemini Notebook API في Google Cloud وأنشئ OAuth Client ID من نوع Web application، وأضف عنوان المفكرة الحالي ضمن Authorized JavaScript origins، واستخدم النطاق <code>https://www.googleapis.com/auth/notebook</code>.
+      <br><a href="https://developers.google.com/notebook/docs/quickstart" target="_blank" style="color:#1d4ed8;font-weight:800">دليل Google الرسمي</a> · <a href="https://console.cloud.google.com/apis/library/notebook.googleapis.com" target="_blank" style="color:#1d4ed8;font-weight:800">تفعيل الخدمة</a>
+      <br><b>ملاحظة:</b> الخدمة في Public Preview ومتاح استخدامها حاليًا للحسابات الشخصية فقط.
     </div>
-    <label style="font-size:13px;font-weight:800">Google OAuth Client ID:</label>
-    <input id="nb_cid" placeholder="xxxxx.apps.googleusercontent.com" autocomplete="off" style="direction:ltr;text-align:left;margin:5px 0 10px;width:100%">
-    <label style="font-size:13px;font-weight:800">Google Cloud Project ID:</label>
-    <input id="nb_project" placeholder="your-google-cloud-project-id" autocomplete="off" style="direction:ltr;text-align:left;margin:5px 0 10px;width:100%">
-    <div class="r" style="margin-bottom:10px">
-      <button class="ok" onclick="nbConnect()">🔐 ربط حساب Google</button>
-      <button class="add" style="background:#0f766e" onclick="nbLoadNotebooks()">🔄 تحميل دفاتري</button>
+    <label style="font-size:13px;font-weight:800">اختر القضية:</label>
+    <select id="nb_sel" onchange="nbBuild()"></select>
+    <textarea id="nb_txt" style="min-height:180px;font-size:13px" readonly></textarea>
+    <div class="r" style="margin-bottom:8px">
+      <button class="ok" onclick="nbCopy()">📋 نسخ النص لنوت جيميناي</button>
+      <button class="ok" style="background:#0f766e" onclick="nbDl()">⬇️ تحميل كملف (.md)</button>
     </div>
-    <div id="nb_st" style="font-size:13px;padding:8px;background:#f8fafc;border-radius:8px;margin-bottom:10px;line-height:1.6">لم يتم الربط بعد.</div>
-    <label style="font-size:13px;font-weight:800">اختر الدفتر الموجود في حسابك:</label>
-    <select id="nb_book" style="width:100%;margin:5px 0 10px"><option value="">اربط الحساب ثم حمّل الدفاتر</option></select>
-    <div style="border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:10px">
-      <label style="font-size:13px;font-weight:800">إرسال ملف قضية كنص:</label>
-      <select id="nb_sel" onchange="nbBuild()" style="width:100%;margin:5px 0"></select>
-      <textarea id="nb_txt" style="min-height:140px;font-size:13px;width:100%" readonly></textarea>
-      <button class="ok" onclick="nbSendCaseText()" style="width:100%;margin-top:7px">📨 إرسال ملخص القضية إلى الدفتر المحدد</button>
-    </div>
-    <div style="border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:10px">
-      <label style="font-size:13px;font-weight:800">رفع صور أو PDF مباشرة إلى الدفتر:</label>
-      <input id="nb_files" type="file" accept="application/pdf,image/*,.docx,.txt,.md" multiple style="width:100%;margin:8px 0">
-      <button class="add" onclick="nbUploadFiles()" style="width:100%;background:#4338ca">📎 رفع المرفقات إلى NotebookLM</button>
-    </div>
-    <button class="add" style="background:#475569;width:100%" onclick="window.open('https://notebooklm.google.com','_blank')">🌐 فتح NotebookLM لمراجعة المصادر وطرح سؤالك</button>
+    <button class="add" style="background:#4338ca;margin-bottom:10px" onclick="window.open('https://notebooklm.google.com','_blank')">🌐 فتح نوت جيميناي</button>
+    <details style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px">
+      <summary style="font-weight:800;cursor:pointer">🔗 إرسال مباشر عبر Gemini Notebook API (OAuth)</summary>
+      <input id="nb_cid" placeholder="Google OAuth Client ID (…apps.googleusercontent.com)" dir="ltr" style="margin-top:8px">
+      <input id="nb_project" placeholder="Google Cloud Project ID (اختياري مع OAuth)" dir="ltr">
+      <button class="add" style="background:#334155" onclick="nbPushApi()">📤 إرسال القضية ومستنداتها إلى دفترها</button>
+      <div id="nb_st" style="font-size:13px;margin-top:6px;font-weight:700"></div>
+    </details>
   </div>
 </div>
 
@@ -285,13 +281,6 @@ h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3p
       </select>
     </div>
     <input id="op_focus" placeholder="🎯 سؤال محدد أو زاوية تركيز للمحامي (اختياري)">
-    <div class="r" style="margin:8px 0">
-      <button type="button" class="ok" onclick="$('op_img_files').click()">🖼️ إضافة صور</button>
-      <button type="button" class="ok" style="background:#b91c1c" onclick="$('op_pdf_files').click()">📄 إضافة PDF</button>
-    </div>
-    <input id="op_img_files" type="file" accept="image/*" multiple style="display:none" onchange="opPick(this)">
-    <input id="op_pdf_files" type="file" accept="application/pdf,.pdf" multiple style="display:none" onchange="opPick(this)">
-    <div id="op_files_status" style="font-size:13px;margin:4px 0 8px"></div>
     <label style="display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:700">
       <input id="op_read_docs" type="checkbox" checked style="width:20px;height:20px;margin:0"> 📄 قراءة وتفريغ مستندات القضية تلقائياً
     </label>
@@ -441,7 +430,7 @@ tg.onclick=panel;document.body.appendChild(tg);if(get(K)||get(P))lockScreen();
 })();
 
 var K="galsat_v1",AK="admin_v1",TK="todo_v1",CK="consults_v1";
-var L=[],AL=[],TD=[],CN=[],db=null,col=null,adc=null,tdc=null,cnc=null,UM={},NUM={};
+var L=[],AL=[],TD=[],CN=[],db=null,col=null,adc=null,tdc=null,cnc=null,clc=null,UM={},NUM={};
 try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
 try{AL=JSON.parse(localStorage.getItem(AK)||"[]")}catch(e){}
 try{TD=JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){}
@@ -475,7 +464,7 @@ function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){
   }
   db=await claude.use("db");if(!db)return;
   $("st").textContent="v5 · ✅ متصل بالحساب السحابي";
-  col=db.collection("cases");adc=db.collection("admin");tdc=db.collection("todo");cnc=db.collection("consults");
+  col=db.collection("cases");adc=db.collection("admin");tdc=db.collection("todo");cnc=db.collection("consults");clc=db.collection("clients");clc.onSnapshot(function(s){syncClientProfilesFromCloud(s)},function(){ });
   cnc.onSnapshot(function(s){CN=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawCn()},function(){});
   tdc.onSnapshot(function(s){TD=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawTd2()},function(){});
   adc.onSnapshot(function(s){AL=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});drawAd()},function(){});
@@ -485,7 +474,7 @@ function blobUrl(id){if(UM[id])return UM[id];blobGet(id).then(function(b){if(b){
 
 /* محرك جيميناي + مكتبة الكتب */
 function gmKey(){return (localStorage.getItem('gm_key')||'').trim()}
-function gmModel(){return (localStorage.getItem('gm_mod')||'gemini-3-flash-preview').trim()}
+function gmModel(){var m=(localStorage.getItem('gm_mod')||'').trim();return (!m||m==='gemini-2.5-flash'||m==='gemini-3-flash-preview')?'gemini-3.8-flash':m}
 function gmOpen(){
  $('gm_key').value=gmKey();
  var m=gmModel(),sel=$('gm_mod'),found=false;
@@ -494,7 +483,7 @@ function gmOpen(){
 }
 function gmClear(){localStorage.removeItem('gm_key');$('gm_key').value='';$('gm_st').textContent='تم مسح المفتاح'}
 async function gmSave(){
- var k=$('gm_key').value.trim(),m=($('gm_cust').value.trim()||$('gm_mod').value||'gemini-3-flash-preview');
+ var k=$('gm_key').value.trim(),m=($('gm_cust').value.trim()||$('gm_mod').value||'gemini-3.8-flash');
  if(!k){alert('اكتب مفتاح Gemini API Key');return}
  localStorage.setItem('gm_key',k);localStorage.setItem('gm_mod',m);
  $('gm_st').textContent='جاري اختبار الاتصال…';
@@ -822,28 +811,20 @@ function caseSummaryBlock(x){
  return 'الموكل/المدعي: '+(x.t||'-')+'\nالخصم/المدعى عليه: '+(x.b||'-')+'\nرقم القضية: '+(x.n||'-')+'\nالمحكمة: '+(x.c||'-')+(x.st?'\nنوع الدعوى: '+x.st:'')+'\nالجلسة القادمة: '+(x.d?fmd(x.d):'-')+'\nسبب التأجيل الأخير: '+(x.pr||'-')+'\nموضوع الدعوى: '+(x.s||'غير مذكور')+'\n\nسجل الجلسات:\n'+(hs||'-')+'\n\nالملاحظات:\n'+(x.x||'-')+'\n\nالمطلوبات:\n'+(tk||'-');
 }
 
-var OPID=null,OPF=[];
-function opPick(el){OPF=OPF.concat([].slice.call(el.files||[]));el.value='';$('op_files_status').textContent=OPF.length?'📎 مرفقات التحليل: '+OPF.map(function(f){return f.name}).join(' • '):''}
+var OPID=null;
 function opk(x){return (x.x||'')+'|'+x.d+'|'+(x.pr||'')+'|'+(x.rd||'').length+'|'+(x.s||'')+'|'+((x.f||[]).length+(x.pf||[]).length)}
-function opin(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;OPID=id;OPF=[];$('op_files_status').textContent='';$('opt').textContent='🧠 الرأي القانوني — '+(x.t||'');$('opk_info').textContent='القضية: '+(x.n||'بدون رقم')+' · المستندات: '+((x.f||[]).length+(x.pf||[]).length)+' · الكتب المرفوعة: '+LIB_DOCS.length;$('opo').value=x.op||'';$('op_role').value=x.op_role||'';$('op_focus').value=x.op_focus||'';$('ops').textContent='';$('op_cites').innerHTML='';$('opm').style.display='flex'}
+function opin(id){var x=L.filter(function(y){return y.id==id})[0];if(!x)return;OPID=id;$('opt').textContent='🧠 الرأي القانوني — '+(x.t||'');$('opk_info').textContent='القضية: '+(x.n||'بدون رقم')+' · المستندات: '+((x.f||[]).length+(x.pf||[]).length)+' · الكتب المرفوعة: '+LIB_DOCS.length;$('opo').value=x.op||'';$('op_role').value=x.op_role||'';$('op_focus').value=x.op_focus||'';$('ops').textContent='';$('op_cites').innerHTML='';$('opm').style.display='flex'}
 async function opRun(){
  var x=L.filter(function(y){return y.id==OPID})[0];if(!x)return;
  var st=$('ops'),role=$('op_role').value,depth=$('op_depth').value,focus=$('op_focus').value.trim(),useLib=$('op_use_lib').checked;
  try{
   var docsRes={docsTxt:'لم يتم تفريغ المستندات'};
   if($('op_read_docs').checked&&((x.f||[]).length+(x.pf||[]).length))docsRes=await extractCaseDocs(x,st);
-  var opBlobs=[];
-  for(var oi=0;oi<OPF.length;oi++){
-   var of=OPF[oi],isPdf=of.type==='application/pdf'||/\.pdf$/i.test(of.name||'');
-   if(isPdf){st.textContent='جاري تجهيز صفحات PDF: '+of.name;var pages=await pdfImgs(of,12);opBlobs=opBlobs.concat(pages)}
-   else opBlobs.push(await shrink(of));
-  }
-  st.textContent=useLib&&LIB_DOCS.length?'جاري البحث في مكتبة كتبك وتحليل المرفقات…':'جاري تحليل المستندات وإعداد الرأي…';
+  st.textContent=useLib&&LIB_DOCS.length?'جاري البحث في مكتبة كتبك وإعداد الرأي…':'جاري إعداد التحليل القانوني…';
   $('opo').value='جاري التحليل والكتابة…';$('op_cites').innerHTML='';
   var depthInst=depth=='quick'?'اكتب ملخصاً تنفيذياً سريعاً للجلسة القادمة: المطلوب، وأهم دفع يجب إبداؤه.':(depth=='defenses'?'ركز على الدفوع الشكلية والموضوعية والثغرات في موقف الخصم.':'اكتب رأياً قانونياً متكاملاً ومفصلاً.');
   var p='أنت مستشار قانوني ومحامٍ مصري متخصص. اليوم: '+new Date().toLocaleDateString('ar-EG')+'.\n'+(role?'صفة موكلنا: '+role+'.\n':'')+(focus?'التركيز المطلوب: '+focus+'.\n':'')+depthInst+'\n\nبيانات القضية:\n'+caseSummaryBlock(x)+'\n\nنصوص المستندات:\n'+docsRes.docsTxt+(x.op?'\n\nرأيك السابق (حدّثه وفق المستجدات):\n'+x.op.slice(0,2500):'')+'\n\nنظّم الإجابة بنص عادي بدون رموز ماركداون وفق الأقسام:\n1) التكييف القانوني والمحكمة المختصة.\n2) فحص المواعيد والشكل الإجرائي.\n3) نقاط القوة والضعف بناءً على المستندات (مستند 1، 2...).\n4) خريطة الدفوع الشكلية والموضوعية.\n5) المهام العملية المطلوبة قبل الجلسة (ابدأ كل مهمة بـ - ).\n6) الأسانيد من القانون ومبادئ النقض'+(useLib&&LIB_DOCS.length?' مع الاستشهاد بما ورد في مكتبة الكتب المرفوعة وذكر اسم الكتاب':'')+'. لا تذكر رقم مادة أو رقم طعن إلا إذا كنت متأكداً منه أو ورد في الكتب المرفقة، وإلا اكتب [يُراجع المصدر].';
-  var r=await aiText(p,opBlobs,{complex:true,useBooks:useLib});
-  OPF=[];$('op_files_status').textContent='';
+  var r=await aiText(p,[],{complex:true,useBooks:useLib});
   $('opo').value=r.text;$('op_cites').innerHTML=renderCites(r.cites);
   await caseUpdate(OPID,{op:r.text,opk:opk(x),op_role:role,op_focus:focus});
   st.textContent='تم إعداد وحفظ الرأي القانوني ✅';
@@ -886,33 +867,23 @@ async function memoRefine(){
 function exportWord(prefix,title,txt){
  if(!txt||!txt.trim()){alert('مفيش نص للتصدير');return}
  var x=L.filter(function(y){return y.id==(OPID||RPID)})[0];
- var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:"Traditional Arabic",Arial;font-size:16pt;line-height:1.8;direction:rtl;margin:2cm}h1{text-align:center;font-size:20pt}p{margin:0 0 10pt;text-align:justify}</style></head><body><h1>'+esc(title||'مستند قانوني')+'</h1>'+txt.split('\n').map(function(l){return l.trim()?'<p>'+esc(l)+'</p>':'<br>'}).join('')+'
-<script>
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function (e) { console.warn('تعذر تفعيل وضع العمل دون إنترنت', e); }); });
-}
-</script>
-</body></html>';
+ var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:"Traditional Arabic",Arial;font-size:16pt;line-height:1.8;direction:rtl;margin:2cm}h1{text-align:center;font-size:20pt}p{margin:0 0 10pt;text-align:justify}</style></head><body><h1>'+esc(title||'مستند قانوني')+'</h1>'+txt.split('\n').map(function(l){return l.trim()?'<p>'+esc(l)+'</p>':'<br>'}).join('')+'</body></html>';
  var bl=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'}),fn=(prefix||'مذكرة')+'-'+(x&&x.t?x.t.replace(/\s+/g,'_'):'قضية')+'.doc';
  var a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000);
 }
 function printMemo(){var t=$('rpo').value;if(!t)return;var w=window.open('','_blank');if(!w)return;w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:"Traditional Arabic",Arial;font-size:18px;line-height:1.8;padding:30px;white-space:pre-wrap}</style></head><body>'+esc(t)+'</body></html>');w.document.close();w.focus();w.print()}
 
-var NB_TOKEN=null;
-function nbStatus(t){var e=$('nb_st');if(e)e.textContent=t}
-function nbOpen(id){var sel=$('nb_sel');sel.innerHTML=L.length?L.map(function(x){return '<option value="'+x.id+'">'+esc(x.t)+(x.n?' — '+esc(x.n):'')+'</option>'}).join(''):'<option value="">لا توجد قضايا</option>';if(id)sel.value=id;$('nb_cid').value=localStorage.getItem('nb_cid')||'';$('nb_project').value=localStorage.getItem('nb_project')||'';$('nb_st').textContent='اربط حساب Google الشخصي لتحميل دفاترك وإرسال الملفات.';nbBuild();$('nbm').style.display='flex'}
-function nbBuild(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0];if(!x){$('nb_txt').value='أضف قضية أولاً.';return}var docs=x.ex?Object.keys(x.ex).map(function(k,i){return '### مستند '+(i+1)+'\\n'+x.ex[k]}).join('\\n\\n'):'لا توجد نصوص مفرغة بعد.';$('nb_txt').value='# قضية: '+(x.t||'')+(x.n?' ('+x.n+')':'')+'\\n\\n## البيانات\\n'+caseSummaryBlock(x)+'\\n\\n## المستندات المفرغة\\n'+docs+(x.op?'\\n\\n## الرأي القانوني\\n'+x.op:'')+(x.rd?'\\n\\n## المذكرة\\n'+x.rd:'')}
-function nbCopy(){copyTxt($('nb_txt').value,'تم نسخ نص القضية')}
-function nbDl(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0],txt=$('nb_txt').value;if(!txt)return;var bl=new Blob([txt],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download='case-'+(x&&x.t?x.t.replace(/\\s+/g,'_'):'notebook')+'.md';a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)}
-function gsiLoad(){return new Promise(function(res,rej){if(window.google&&google.accounts&&google.accounts.oauth2){res();return}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=function(){rej(new Error('تعذر تحميل خدمة تسجيل الدخول من Google'))};document.head.appendChild(s)})}
-function nbConfig(){var cid=$('nb_cid').value.trim(),project=$('nb_project').value.trim();if(!cid||!project)throw new Error('أدخل OAuth Client ID وGoogle Cloud Project ID أولاً');localStorage.setItem('nb_cid',cid);localStorage.setItem('nb_project',project);return {cid:cid,project:project}}
-async function nbGetToken(){var c=nbConfig();if(NB_TOKEN)return NB_TOKEN;await gsiLoad();NB_TOKEN=await new Promise(function(res,rej){var client=google.accounts.oauth2.initTokenClient({client_id:c.cid,scope:'https://www.googleapis.com/auth/notebook',callback:function(r){if(r.error){rej(new Error(r.error_description||r.error));return}res(r.access_token)},error_callback:function(e){rej(new Error(e.message||'تعذر تسجيل الدخول'))}});client.requestAccessToken({prompt:'consent'})});return NB_TOKEN}
-async function nbApi(url,opts){var tok=await nbGetToken(),c=nbConfig();opts=opts||{};opts.headers=Object.assign({},opts.headers||{},{'Authorization':'Bearer '+tok,'x-goog-user-project':c.project});var r=await fetch(url,opts),data;try{data=await r.json()}catch(e){data={}}if(!r.ok)throw new Error((data.error&&data.error.message)||('خطأ Google HTTP '+r.status));return data}
-async function nbConnect(){try{NB_TOKEN=null;await nbGetToken();nbStatus('تم ربط حساب Google بنجاح. اضغط «تحميل دفاتري».')}catch(e){nbStatus('تعذر الربط: '+e.message)}}
-async function nbLoadNotebooks(){try{nbStatus('جاري تحميل دفاترك…');var d=await nbApi('https://notebook.googleapis.com/v1/notebooks?page_size=100');var a=d.notebooks||[],sel=$('nb_book');sel.innerHTML=a.length?a.map(function(n){return '<option value="'+esc(n.name)+'">'+esc(n.displayName||n.name)+'</option>'}).join(''):'<option value="">لم يتم العثور على دفاتر</option>';nbStatus('تم تحميل '+a.length+' دفتر. اختر الدفتر المطلوب.')}catch(e){nbStatus('تعذر تحميل الدفاتر: '+e.message)}}
-function nbParent(){var p=$('nb_book').value;if(!p)throw new Error('اختر دفتر NotebookLM أولاً');return p}
-async function nbSendCaseText(){try{var txt=$('nb_txt').value;if(!txt||txt==='أضف قضية أولاً.')throw new Error('اختر قضية أولاً');var parent=nbParent();nbStatus('جاري إرسال ملف القضية…');await nbApi('https://notebook.googleapis.com/v1/'+parent+'/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({display_name:'ملف القضية - '+new Date().toLocaleDateString('ar-EG'),mime_type:'text/markdown',text_content:{content:txt}})});nbStatus('تم إرسال ملف القضية إلى الدفتر. قد يحتاج NotebookLM بعض الوقت لمعالجة المصدر.')}catch(e){nbStatus('فشل الإرسال: '+e.message)}}
-async function nbUploadFiles(){try{var files=Array.from(($('nb_files').files)||[]);if(!files.length)throw new Error('اختر صورة أو PDF أولاً');var parent=nbParent();for(var i=0;i<files.length;i++){var f=files[i];if(f.size>200*1024*1024)throw new Error('الملف '+f.name+' أكبر من الحد المسموح (200MB)');nbStatus('جاري رفع '+(i+1)+' من '+files.length+': '+f.name);var tok=await nbGetToken(),c=nbConfig(),url='https://notebook.googleapis.com/upload/v1/'+parent+'/sources:upload?uploadType=media&source.displayName='+encodeURIComponent(f.name);var r=await fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+tok,'x-goog-user-project':c.project,'Content-Type':f.type||'application/octet-stream'},body:f});var d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error((d.error&&d.error.message)||('تعذر رفع '+f.name+' (HTTP '+r.status+')'));}nbStatus('تم رفع '+files.length+' ملف/ملفات إلى الدفتر. قد تستغرق المعالجة بعض الوقت.')}catch(e){nbStatus('فشل رفع المرفقات: '+e.message)}}
+function nbOpen(id){var sel=$('nb_sel');sel.innerHTML=L.length?L.map(function(x){return '<option value="'+x.id+'">'+esc(x.t)+(x.n?' — '+esc(x.n):'')+'</option>'}).join(''):'<option value="">لا توجد قضايا</option>';if(id)sel.value=id;$('nb_cid').value=localStorage.getItem('nb_cid')||'';$('nb_project').value=localStorage.getItem('nb_project')||'';var current=L.find(function(x){return x.id==sel.value});$('nb_st').textContent=current&&current.nb_name?'الدفتر المرتبط بهذه القضية: '+current.nb_name:'';nbBuild();$('nbm').style.display='flex'}
+function nbBuild(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0];if(!x){$('nb_txt').value='أضف قضية أولاً.';return}var docs=x.ex?Object.keys(x.ex).map(function(k,i){return '### مستند '+(i+1)+'\n'+x.ex[k]}).join('\n\n'):'لا توجد نصوص مفرغة بعد.';$('nb_txt').value='# قضية: '+(x.t||'')+(x.n?' ('+x.n+')':'')+'\n\n## البيانات\n'+caseSummaryBlock(x)+'\n\n## المستندات المفرغة\n'+docs+(x.op?'\n\n## الرأي القانوني\n'+x.op:'')+(x.rd?'\n\n## المذكرة\n'+x.rd:'')}
+function nbCopy(){copyTxt($('nb_txt').value,'✅ تم النسخ — افتح نوت جيميناي واختر إضافة مصدر ← نص منسوخ')}
+function nbDl(){var id=$('nb_sel').value,x=L.filter(function(y){return y.id==id})[0],txt=$('nb_txt').value;if(!txt)return;var bl=new Blob([txt],{type:'text/markdown;charset=utf-8'}),a=document.createElement('a'),u=URL.createObjectURL(bl);a.href=u;a.download='case-'+(x&&x.t?x.t.replace(/\s+/g,'_'):'notebook')+'.md';a.click()}
+function gsiLoad(){return new Promise(function(res,rej){if(window.google&&google.accounts&&google.accounts.oauth2){res();return}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function nbApiRequest(path,token,projectId,options){var opt=options||{},headers=Object.assign({},opt.headers||{});headers.Authorization='Bearer '+token;if(projectId)headers['x-goog-user-project']=projectId;if(opt.body&&typeof opt.body==='string'&&!headers['Content-Type'])headers['Content-Type']='application/json';var res=await fetch(path.indexOf('https://')===0?path:'https://notebook.googleapis.com'+path,Object.assign({},opt,{headers:headers}));var data;try{data=await res.json()}catch(e){data={}}if(!res.ok){var er=new Error((data.error&&data.error.message)||('HTTP '+res.status));er.status=res.status;throw er}return data}
+function nbSplitUtf8(text,maxBytes){var out=[],part='',bytes=0,enc=new TextEncoder();for(var i=0;i<text.length;){var cp=text.codePointAt(i),ch=String.fromCodePoint(cp),n=enc.encode(ch).length;if(bytes+n>maxBytes&&part){out.push(part);part='';bytes=0}part+=ch;bytes+=n;i+=ch.length}if(part)out.push(part);return out}
+async function nbWaitSource(sourceName,token,projectId,st){if(!sourceName)return null;var delay=2000;for(var i=0;i<45;i++){await new Promise(function(r){setTimeout(r,delay)});var src=await nbApiRequest('/v1/'+sourceName,token,projectId,{method:'GET'}),state=String(src.state||'').toUpperCase();if(state==='ACTIVE')return src;if(state==='FAILED')throw new Error('فشل تجهيز المصدر '+(src.displayName||'')+': '+((src.error&&src.error.message)||'سبب غير محدد'));if(st)st.textContent='جاري معالجة المصدر في NotebookLM… ('+(i+1)+'/45)';delay=Math.min(Math.round(delay*1.35),8000)}throw new Error('المصدر ما زال قيد المعالجة بعد نحو 3 دقائق؛ أعد فتح الدفتر لاحقًا للتحقق.')}
+async function nbFindOrCreateNotebook(x,token,projectId,st){var title=('قضية: '+(x.t||'ملف')+(x.n?' — '+x.n:'')).slice(0,180);if(x.nb_name){try{return await nbApiRequest('/v1/'+x.nb_name,token,projectId,{method:'GET'})}catch(e){if(e.status!==404)throw e;x.nb_name=''}}var page='',all=[],guard=0;do{var path='/v1/notebooks?pageSize=100'+(page?'&pageToken='+encodeURIComponent(page):'');var d=await nbApiRequest(path,token,projectId,{method:'GET'});all=all.concat(d.notebooks||[]);page=d.nextPageToken||'';guard++}while(page&&guard<10);var found=all.find(function(n){return n.displayName===title});if(found)return found;if(st)st.textContent='جاري إنشاء دفتر مستقل للقضية…';return await nbApiRequest('/v1/notebooks',token,projectId,{method:'POST',body:JSON.stringify({display_name:title})})}
+async function nbUploadBlob(nb,blob,name,token,projectId,st){if(!blob)throw new Error('تعذر قراءة أحد مرفقات القضية من مساحة التخزين.');if(blob.size>200*1024*1024)throw new Error('المرفق '+name+' يتجاوز حد Google البالغ 200 ميجابايت.');var mime=blob.type||(/\.pdf$/i.test(name)?'application/pdf':'image/jpeg'),url='https://notebook.googleapis.com/upload/v1/'+nb.name+'/sources:upload?uploadType=media&source.displayName='+encodeURIComponent(name),headers={Authorization:'Bearer '+token,'Content-Type':mime};if(projectId)headers['x-goog-user-project']=projectId;var r=await fetch(url,{method:'POST',headers:headers,body:blob}),d;try{d=await r.json()}catch(e){d={}}if(!r.ok)throw new Error((d.error&&d.error.message)||('فشل رفع '+name+' (HTTP '+r.status+')'));var src=d.source||d;if(st)st.textContent='تم رفع '+name+'؛ ننتظر اكتمال الفهرسة…';await nbWaitSource(src.name,token,projectId,st);return src}
+async function nbPushApi(){var cid=$('nb_cid').value.trim(),projectId=$('nb_project').value.trim(),st=$('nb_st'),id=$('nb_sel').value,x=L.find(function(y){return y.id==id});if(!cid){alert('أدخل Google OAuth Client ID من نوع Web application.');return}if(!x){alert('اختر قضية أولاً.');return}localStorage.setItem('nb_cid',cid);localStorage.setItem('nb_project',projectId);st.textContent='جاري فتح موافقة Google…';try{await gsiLoad();var tok=await new Promise(function(res,rej){google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/notebook',callback:function(r){if(r.error)rej(new Error(r.error_description||r.error));else res(r.access_token)}}).requestAccessToken()});var nb=await nbFindOrCreateNotebook(x,tok,projectId,st);if(!nb||!nb.name)throw new Error('لم يرجع Google معرّف الدفتر.');x.nb_name=nb.name;x.nb_display_name=nb.displayName||('قضية: '+(x.t||''));await caseUpdate(x.id,{nb_name:x.nb_name,nb_display_name:x.nb_display_name});var hasDocs=(x.f||[]).length+(x.pf||[]).length;if(hasDocs){st.textContent='جاري قراءة وتفريغ مستندات القضية قبل إرسالها…';var oldEx=Object.assign({},x.ex||{});Object.keys(oldEx).forEach(function(k){if(/^\[(?:الملف غير متاح|تعذّرت قراءة)/.test(oldEx[k]))delete oldEx[k]});x.ex=oldEx;var extracted=await extractCaseDocs(x,st);x.ex=extracted.ex;await caseUpdate(x.id,{ex:x.ex})}nbBuild();var txt=$('nb_txt').value||'';if(!txt.trim())throw new Error('ملف القضية فارغ؛ لم يتم الإرسال.');var chunks=nbSplitUtf8(txt,850000),hashes=Array.isArray(x.nb_text_hashes)?x.nb_text_hashes.slice():[],added=0;for(var ci=0;ci<chunks.length;ci++){var hash=await sha(chunks[ci]);if(hashes.indexOf(hash)>-1)continue;st.textContent='إرسال ملخص القضية إلى الدفتر ('+(ci+1)+'/'+chunks.length+')…';var sr=await nbApiRequest('/v1/'+nb.name+'/sources',tok,projectId,{method:'POST',body:JSON.stringify({display_name:'بيانات القضية وتفريغ المستندات — '+ymd(new Date())+(chunks.length>1?' — جزء '+(ci+1):''),mime_type:'text/markdown',text_content:{content:chunks[ci]}})});await nbWaitSource(sr.name,tok,projectId,st);hashes.push(hash);added++;x.nb_text_hashes=hashes;await caseUpdate(x.id,{nb_text_hashes:hashes})}var uploaded=Array.isArray(x.nb_uploaded_ids)?x.nb_uploaded_ids.slice():[],files=[];(x.f||[]).forEach(function(fid,i){files.push({id:fid,name:'صورة مستند '+(i+1)+'.jpg'})});(x.pf||[]).forEach(function(f){files.push({id:f.i,name:f.n||'مستند.pdf'})});var fileAdded=0,unavailable=[];for(var fi=0;fi<files.length;fi++){var f=files[fi];if(uploaded.indexOf(f.id)>-1)continue;st.textContent='قراءة ورفع المرفق '+(fi+1)+' من '+files.length+' إلى دفتر القضية…';var blob=await blobGet(f.id);if(!blob){unavailable.push(f.name);continue}await nbUploadBlob(nb,blob,f.name,tok,projectId,st);uploaded.push(f.id);fileAdded++;x.nb_uploaded_ids=uploaded;await caseUpdate(x.id,{nb_uploaded_ids:uploaded})}st.textContent='✅ اكتمل الإرسال إلى دفتر القضية: '+(nb.displayName||x.nb_display_name)+'. ملخصات جديدة: '+added+'، ملفات أصلية جديدة: '+fileAdded+(unavailable.length?'، تعذر الوصول إلى: '+unavailable.join('، '):'')+'. افتح NotebookLM لمتابعة المصادر وطرح الأسئلة.'}catch(e){st.textContent='⚠️ تعذر الإرسال: '+e.message+(e.status===403?' — تأكد من تفعيل Gemini Notebook API واستخدام حساب Google شخصي وإضافة نطاق OAuth الصحيح.':e.status===404?' — سجّل الدخول إلى NotebookLM بهذا الحساب مرة واحدة أولاً.':'')}}
 
 var RF_BUILTIN=[
  {kd:'مدني',s:'نقض مدني',k:'الاختصاص القيمي والنوعي — نظام عام',p:'م ١٠٩ مرافعات',t:'الدفع بعدم الاختصاص النوعي أو القيمي من النظام العام تقضي به المحكمة من تلقاء نفسها في أي حالة كانت عليها الدعوى.',n:'مبدأ مستقر'},
@@ -937,24 +908,160 @@ draw();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<div class="md" id="clientProfileModal" style="z-index:90;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:680px;margin:0 auto 24px"><div class="r" style="align-items:center"><b id="cpTitle" style="font-size:19px;flex:1">ملف الموكل</b><button onclick="$('clientProfileModal').style.display='none'">إغلاق</button></div><div class="f"><input id="cpName" placeholder="اسم الموكل"><input id="cpPhone" placeholder="رقم الهاتف"><textarea id="cpNotes" rows="2" placeholder="بيانات وملاحظات الموكل"></textarea><button class="add" onclick="saveClientProfile()">💾 حفظ بيانات الموكل</button></div><div class="f"><b>🗂️ إضافة عمل إداري</b><input id="cpAdmin" placeholder="وصف العمل الإداري"><input id="cpAdminDate" type="date"><button class="add" onclick="clientAddAdmin()">إضافة للعمل الإداري</button></div><div class="f"><b>✅ إضافة مهمة مطلوب إنجازها</b><input id="cpTodo" placeholder="المهمة المطلوب إنجازها"><div class="r"><input id="cpTodoDate" type="date"><select id="cpPriority"><option>عادية</option><option>مهمة</option><option>عاجلة</option></select></div><button class="add" onclick="clientAddTodo()">إضافة المهمة</button></div><div id="cpContent"></div></div></div>
+<div class="md" id="clientProfileModal" style="z-index:90;align-items:flex-start;overflow:auto"><div class="mb" style="max-width:680px;margin:0 auto 24px"><div class="r" style="align-items:center"><b id="cpTitle" style="font-size:19px;flex:1">ملف الموكل</b><button onclick="$('clientProfileModal').style.display='none'">إغلاق</button></div><div id="cpSyncStatus" style="font-size:12px;color:var(--mu);margin:4px 0 8px">الحفظ التلقائي مفعل</div><div class="f"><input id="cpName" placeholder="اسم الموكل"><input id="cpPhone" placeholder="رقم الهاتف"><textarea id="cpNotes" rows="2" placeholder="بيانات وملاحظات الموكل"></textarea><button class="add" onclick="saveClientProfile()">💾 حفظ التعديلات</button></div><div class="f"><b>🗂️ إضافة عمل إداري</b><input id="cpAdmin" placeholder="وصف العمل الإداري"><input id="cpAdminDate" type="date"><button class="add" onclick="clientAddAdmin()">إضافة للعمل الإداري</button></div><div class="f"><b>✅ إضافة مهمة مطلوب إنجازها</b><input id="cpTodo" placeholder="المهمة المطلوب إنجازها"><div class="r"><input id="cpTodoDate" type="date"><select id="cpPriority"><option>عادية</option><option>مهمة</option><option>عاجلة</option></select></div><button class="add" onclick="clientAddTodo()">إضافة المهمة</button></div><div id="cpContent"></div></div></div>
 <script>
 var CLIENT_PROFILES=[];try{CLIENT_PROFILES=JSON.parse(localStorage.getItem('law_client_profiles_v1')||'[]')}catch(e){}
 var ACTIVE_CLIENT='';
-function saveClientProfiles(){try{localStorage.setItem('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES))}catch(e){alert('مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية')}}
+function clientProfileCloudSave(p){if(!clc||!p||!p.name)return Promise.resolve(false);if(!p.id)p.id='cl'+Date.now()+'_'+Math.random().toString(36).slice(2,8);return clc.doc(p.id).set({name:p.name,phone:p.phone||'',notes:p.notes||''},{merge:true}).then(function(){return true})}
+function syncClientProfilesFromCloud(s){var remote=s.docs.map(function(d){var p=Object.assign({},d.data());p.id=d.id;return p}),local=Array.isArray(CLIENT_PROFILES)?CLIENT_PROFILES.slice():[],merged=remote.slice(),pending=[];local.forEach(function(lp){var i=merged.findIndex(function(r){return nrm(r.name)===nrm(lp.name)});if(i<0){merged.push(lp);pending.push(lp)}else{if(!merged[i].phone&&lp.phone)merged[i].phone=lp.phone;if(!merged[i].notes&&lp.notes)merged[i].notes=lp.notes}});CLIENT_PROFILES=merged;try{localStorage.setItem('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES))}catch(e){}pending.forEach(function(p){clientProfileCloudSave(p).catch(function(){})});if($('cpSyncStatus'))$('cpSyncStatus').textContent='✅ تمت مزامنة ملفات الموكلين مع الحساب السحابي'}
+function saveClientProfiles(){try{localStorage.setItem('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES))}catch(e){alert('مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية')}if(clc){Promise.all(CLIENT_PROFILES.map(function(p){return clientProfileCloudSave(p)})).then(function(){if($('cpSyncStatus'))$('cpSyncStatus').textContent='✅ تم حفظ التعديلات ومزامنتها سحابيًا'}).catch(function(){if($('cpSyncStatus'))$('cpSyncStatus').textContent='⚠️ محفوظة على الجهاز؛ تعذرت المزامنة السحابية'})}else if($('cpSyncStatus'))$('cpSyncStatus').textContent='💾 محفوظة على هذا الجهاز؛ المزامنة السحابية غير متاحة الآن'}
 function findProfile(name){var key=nrm(name);return CLIENT_PROFILES.find(function(x){return nrm(x.name)===key})}
-function openClientProfile(name){name=decodeURIComponent(name||'').trim();if(!name){manualClientProfile();return}ACTIVE_CLIENT=name;var p=findProfile(name)||{name:name,phone:'',notes:''};$('cpTitle').textContent='👤 ملف الموكل: '+name;$('cpName').value=p.name;$('cpPhone').value=p.phone||'';$('cpNotes').value=p.notes||'';$('cpAdmin').value='';$('cpTodo').value='';$('cpAdminDate').value=ymd(new Date());$('cpTodoDate').value=ymd(new Date());drawClientProfile();$('clientProfileModal').style.display='flex'}
+function openClientProfile(name){name=decodeURIComponent(name||'').trim();if(!name){manualClientProfile();return}ACTIVE_CLIENT=name;var p=findProfile(name)||{name:name,phone:'',notes:''};$('cpTitle').textContent='👤 ملف الموكل: '+name;$('cpSyncStatus').textContent=clc?'☁️ مزامنة الحساب السحابي مفعلة':'💾 الحفظ المحلي مفعل';$('cpName').value=p.name;$('cpPhone').value=p.phone||'';$('cpNotes').value=p.notes||'';$('cpAdmin').value='';$('cpTodo').value='';$('cpAdminDate').value=ymd(new Date());$('cpTodoDate').value=ymd(new Date());drawClientProfile();$('clientProfileModal').style.display='flex'}
 function manualClientProfile(){var n=prompt('اكتب اسم الموكل لفتح ملفه أو إنشاء ملف جديد:');if(n&&n.trim())openClientProfile(n.trim())}
-function saveClientProfile(){var name=$('cpName').value.trim();if(!name){alert('اكتب اسم الموكل');return}var p=findProfile(ACTIVE_CLIENT)||findProfile(name);if(!p){p={};CLIENT_PROFILES.push(p)}p.name=name;p.phone=cleanPh($('cpPhone').value);p.notes=$('cpNotes').value.trim();ACTIVE_CLIENT=name;saveClientProfiles();$('cpTitle').textContent='👤 ملف الموكل: '+name;drawClientProfile();alert('تم حفظ بيانات الموكل')}
+function saveClientProfile(){var name=$('cpName').value.trim();if(!name){alert('اكتب اسم الموكل');return}var p=findProfile(ACTIVE_CLIENT)||findProfile(name);if(!p){p={};CLIENT_PROFILES.push(p)}p.name=name;p.phone=cleanPh($('cpPhone').value);p.notes=$('cpNotes').value.trim();ACTIVE_CLIENT=name;saveClientProfiles();$('cpTitle').textContent='👤 ملف الموكل: '+name;drawClientProfile();alert('تم حفظ بيانات الموكل؛ وتتم المزامنة السحابية تلقائيًا عند توفر الاتصال')}
 function clientAddAdmin(){var t=$('cpAdmin').value.trim();if(!t)return alert('اكتب العمل الإداري');var o={id:'a'+Date.now(),t:t,c:ACTIVE_CLIENT,d:$('cpAdminDate').value||ymd(new Date()),ar:false};if(adc)adc.doc(o.id).set(o);else{AL.push(o);saveAd();drawAd()}$('cpAdmin').value='';drawClientProfile()}
 function clientAddTodo(){var t=$('cpTodo').value.trim();if(!t)return alert('اكتب المهمة');var o={id:'t'+Date.now(),t:t,c:ACTIVE_CLIENT,d:$('cpTodoDate').value||'',priority:$('cpPriority').value,done:false};if(tdc)tdc.doc(o.id).set(o);else{TD.push(o);saveTd();drawTd2()}$('cpTodo').value='';drawClientProfile()}
-function drawClientProfile(){var name=ACTIVE_CLIENT,key=nrm(name),cases=L.filter(function(x){return nrm(x.t)===key}),ads=AL.filter(function(x){return nrm(x.c||'').indexOf(key)>-1}),todos=TD.filter(function(x){return nrm(x.c||'').indexOf(key)>-1});var h='<h3>⚖️ القضايا والجلسات ('+cases.length+')</h3>';h+=cases.map(function(x){return '<div class="c"><b>'+esc(x.n||'قضية بدون رقم')+'</b><p>'+esc(x.c||'')+' — '+(x.d?fmd(x.d):'لا يوجد موعد')+'</p><p>'+esc(x.s||x.x||'')+'</p><button class="add" onclick="opin(&quot;'+esc(x.id)+'&quot;)">تحليل القضية</button></div>'}).join('')||'<p>لا توجد قضايا مسجلة بهذا الاسم.</p>';h+='<h3>🗂️ الأعمال الإدارية ('+ads.length+')</h3>'+ads.map(function(x){return '<div class="c">'+esc(x.t)+' — '+fmd(x.d||'')+'</div>'}).join('')||'<p>لا توجد أعمال إدارية.</p>';h+='<h3>✅ المهام المطلوب إنجازها ('+todos.length+')</h3>'+todos.map(function(x){return '<div class="c" style="opacity:'+(x.done?'.6':'1')+'"><b>'+esc(x.t)+'</b><p>'+(x.d?fmd(x.d):'بدون موعد')+' — '+esc(x.priority||'عادية')+' — '+(x.done?'تمت':'مفتوحة')+'</p></div>'}).join('')||'<p>لا توجد مهام.</p>';h+='<h3>📝 الملاحظات</h3><p>'+esc(($('cpNotes').value||'').replace(/\n/g,'<br>'))+'</p>';$('cpContent').innerHTML=h}
-window.onNativeSpeechStatus=function(message){if($('voiceStatus'))$('voiceStatus').textContent=message};
-window.onNativeSpeechError=function(message){if($('voiceStatus'))$('voiceStatus').textContent=message};
-window.onNativeSpeechResult=function(text){if($('voiceStatus'))$('voiceStatus').textContent='سمعت: '+text;processLawVoice(text)};
-function startLawVoice(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('voiceStatus').textContent='🎙️ جارٍ تشغيل الميكروفون…';if(window.LawOfficeAndroid&&window.LawOfficeAndroid.startArabicRecognition){window.LawOfficeAndroid.startArabicRecognition();return}if(!SR){$('voiceStatus').textContent='التعرف على الصوت غير متاح هنا. جرّب فتح التطبيق على هاتف يدعم خدمة Google للتعرف على الكلام.';return}var r=new SR();r.lang='ar-EG';r.interimResults=false;r.maxAlternatives=1;$('voiceStatus').textContent='🎙️ أستمع إليك الآن…';r.onresult=function(e){var t=e.results[0][0].transcript;$('voiceStatus').textContent='سمعت: '+t;processLawVoice(t)};r.onerror=function(e){$('voiceStatus').textContent='تعذر استخدام المايك: '+e.error};try{r.start()}catch(e){$('voiceStatus').textContent='تعذر بدء المايك؛ حاول مرة أخرى'}}
-function processLawVoice(text){var raw=text.trim(),m=raw.match(/(?:باسم|اسم الموكل|موكل(?:ة)?(?: جديد)?(?: اسمه)?|ملف موكل(?:ة)?(?: جديد)?(?: باسم)?)\s+([^،.؛]+)/i),name=m?m[1].replace(/^(جديد\s+)?/,'').trim():'';if(!name){var existing=L.find(function(x){return nrm(raw).indexOf(nrm(x.t))>=0});if(existing)name=existing.t;else name=prompt('لم أتعرف على اسم الموكل من الكلام. اكتب الاسم للتأكيد:')||''}if(!name)return;var p=findProfile(name);if(!p){CLIENT_PROFILES.push({name:name,phone:'',notes:'أُنشئ بالصوت'});saveClientProfiles()}var isAdmin=/إدار|قلم الكتاب|صورة رسمية|إعلان|توكيل|شهادة|استخراج/.test(raw),isTodo=/مطلوب|لازم|اعمل|إنجاز|اتصل|راجع|متابعة/.test(raw),desc=raw.replace(name,'').replace(/^(افتح|أنشئ|انشئ|اعمل|سجل|ضيف|أضف)\s*/,'').trim();if(isAdmin){var a={id:'a'+Date.now(),t:desc||'عمل إداري جديد',c:name,d:ymd(new Date()),ar:false};if(adc)adc.doc(a.id).set(a);else{AL.push(a);saveAd();drawAd()}}if(isTodo||!isAdmin){var q={id:'t'+Date.now(),t:desc||'مراجعة ملف الموكل',c:name,d:ymd(new Date()),priority:/عاجل|فوري/.test(raw)?'عاجلة':'عادية',done:false};if(tdc)tdc.doc(q.id).set(q);else{TD.push(q);saveTd();drawTd2()}}openClientProfile(encodeURIComponent(name))}
+function drawClientProfile(){var name=ACTIVE_CLIENT,key=nrm(name),cases=L.filter(function(x){return nrm(x.cl||'')===key||nrm(x.t||'')===key||nrm(x.b||'')===key}),ads=AL.filter(function(x){return nrm(x.c||'')===key}),todos=TD.filter(function(x){return nrm(x.c||'')===key});var h='<h3>⚖️ القضايا والجلسات ('+cases.length+')</h3>';h+=cases.map(function(x){var role=nrm(x.cl||'')===key?'موكل المكتب':nrm(x.t||'')===key?'المدعي':'المدعى عليه';return '<div class="c"><b>'+esc(x.n||'قضية بدون رقم')+'</b><p>صفة الموكل: '+role+' — '+esc(x.c||'')+' — '+(x.d?fmd(x.d):'لا يوجد موعد')+'</p><p>'+esc(x.s||x.x||'')+'</p><button class="add" onclick="opin(&quot;'+esc(x.id)+'&quot;)">تحليل القضية</button></div>'}).join('')||'<p>لا توجد قضايا مسجلة بهذا الاسم.</p>';h+='<h3>🗂️ الأعمال الإدارية ('+ads.length+')</h3>'+ads.map(function(x){return '<div class="c">'+esc(x.t)+' — '+fmd(x.d||'')+'</div>'}).join('')||'<p>لا توجد أعمال إدارية.</p>';h+='<h3>✅ المهام المطلوب إنجازها ('+todos.length+')</h3>'+todos.map(function(x){return '<div class="c" style="opacity:'+(x.done?'.6':'1')+'"><b>'+esc(x.t)+'</b><p>'+(x.d?fmd(x.d):'بدون موعد')+' — '+esc(x.priority||'عادية')+' — '+(x.done?'تمت':'مفتوحة')+'</p></div>'}).join('')||'<p>لا توجد مهام.</p>';h+='<h3>📝 الملاحظات</h3><p>'+esc(($('cpNotes').value||'').replace(/\n/g,'<br>'))+'</p>';$('cpContent').innerHTML=h}
+var VOICE_DOC=null;
+function voiceDocPick(el){var f=el.files&&el.files[0];el.value='';if(!f)return;if(f.size>200*1024*1024){$('voiceDocStatus').textContent='الملف أكبر من حد NotebookLM البالغ 200 ميجابايت؛ اختر نسخة أصغر.';return}VOICE_DOC=f;$('voiceDocStatus').textContent='📎 المستند جاهز: '+f.name+' — قل: أنشئ كارت قضية واستخرج البيانات';}
+var VOICE_PENDING=null;
+function startLawVoice(ev){
+ var status=$('voiceStatus');
+ if(status)status.textContent='تم الضغط على زر الصوت… جاري فحص دعم المتصفح والاتصال بالميكروفون.';
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext){if(status)status.textContent='تعذر تشغيل المايك: افتح المفكرة من رابط HTTPS المنشور، وليس من ملف HTML محلي.';return}
+ if(!SR){if(status)status.textContent='هذا المتصفح لا يوفّر خدمة تحويل الكلام إلى نص. استخدم خانة «اكتب الأمر هنا» مؤقتًا أو افتح الرابط في Chrome مباشرة.';return}
+ if(window.__lawVoiceRecognition){try{window.__lawVoiceRecognition.abort()}catch(e){}}
+ var r;
+ try{r=new SR()}catch(e){if(status)status.textContent='تعذر تهيئة خدمة الصوت: '+(e&&e.message?e.message:'خطأ غير معروف');return}
+ window.__lawVoiceRecognition=r;
+ var gotResult=false;
+ r.lang='ar-EG';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+ if(status)status.textContent=VOICE_PENDING?'🎙️ اضغط وقل '+(VOICE_PENDING.type==='client'?'اسم الموكل فقط':'وصف العمل فقط')+'…':'🎙️ جاري تشغيل الميكروفون…';
+ r.onstart=function(){if(status)status.textContent='🎙️ الميكروفون بدأ الاستماع. اتكلم الآن.'};
+ r.onaudiostart=function(){if(status)status.textContent='🎙️ تم فتح الميكروفون؛ اتكلم الآن.'};
+ r.onspeechstart=function(){if(status)status.textContent='🎙️ سمعت صوتك؛ جاري التعرف على الكلام…'};
+ r.onresult=function(e){
+  gotResult=true;
+  var alternatives=e.results&&e.results[0],best=alternatives&&alternatives[0];
+  if(alternatives&&alternatives.length>1){for(var ai=1;ai<alternatives.length;ai++){if(Number(alternatives[ai].confidence||0)>Number(best.confidence||0))best=alternatives[ai]}}
+  var t=best&&best.transcript?best.transcript:'';
+  if(!t){if(status)status.textContent='لم ألتقط كلاماً واضحاً؛ اضغط وحاول مرة أخرى.';return}
+  if(status)status.textContent='سمعت: '+t+' — جاري التنفيذ…';
+  processLawVoice(t).catch(function(err){if(status)status.textContent='تعذر تنفيذ الأمر: '+(err&&err.message?err.message:'حدث خطأ')});
+ };
+ r.onnomatch=function(){if(status)status.textContent='الميكروفون اشتغل لكن لم أتعرف على الكلام. جرّب التحدث بوضوح أو اكتب الأمر.'};
+ r.onerror=function(e){var code=e&&e.error?e.error:'unknown';var msg={ 'not-allowed':'المتصفح أو الموقع لم يمنح إذن الميكروفون. راجع إذن الموقع في Chrome.','service-not-allowed':'خدمة التعرف على الصوت محجوبة من المتصفح أو الجهاز.','audio-capture':'لم يتمكن الجهاز من الوصول إلى الميكروفون؛ افحص إذن Android وتأكد أن تطبيقًا آخر لا يستخدمه.','network':'خدمة التعرف على الصوت تحتاج اتصال إنترنت؛ افحص الشبكة.','no-speech':'لم يتم التقاط صوت. اضغط مرة أخرى وتحدث بعد ظهور رسالة الاستماع.','aborted':'تم إيقاف الاستماع.'};if(status)status.textContent='مشكلة المايك ('+code+'): '+(msg[code]||'تعذر بدء التعرف على الصوت. استخدم الإدخال الكتابي أو جرّب Chrome مباشرة.')};
+ r.onend=function(){if(!gotResult&&status&&(!status.textContent||status.textContent.indexOf('مشكلة المايك')!==0)&&status.textContent.indexOf('لم ألتقط')!==0&&status.textContent.indexOf('لم أتعرف')!==0)status.textContent='انتهى الاستماع دون التقاط أمر. اضغط المايك وتحدث بعد ظهور «بدأ الاستماع».'};
+ try{r.start()}catch(e){if(status)status.textContent='تعذر بدء المايك فورًا: '+(e&&e.message?e.message:'خطأ في تشغيل خدمة الصوت')}
+}
+function voiceSubmitText(){
+ var el=$('voiceCommandInput'),status=$('voiceStatus'),t=el?String(el.value||'').trim():'';
+ if(!t){if(status)status.textContent='اكتب الأمر أولاً ثم اضغط «تنفيذ كتابةً».';return}
+ if(status)status.textContent='الأمر المكتوب: '+t+' — جاري التنفيذ…';
+ processLawVoice(t).then(function(){if(el)el.value=''}).catch(function(err){if(status)status.textContent='تعذر تنفيذ الأمر: '+(err&&err.message?err.message:'حدث خطأ')});
+}
+
+function voiceDateMinusTwo(d){
+ if(!voiceValidDate(d))return '';
+ var a=d.split('-').map(Number),z=new Date(a[0],a[1]-1,a[2]);
+ z.setDate(z.getDate()-2);return ymd(z);
+}
+function voiceValidDate(d){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||'')))return false;
+ var a=d.split('-').map(Number),z=new Date(a[0],a[1]-1,a[2]);
+ return z.getFullYear()===a[0]&&z.getMonth()===a[1]-1&&z.getDate()===a[2];
+}
+function voiceDateLabel(d){
+ return d?d:'بدون موعد محدد';
+}
+function voiceSaveCase(o,docInfo){var hearing=String(o.hearing_date||'').trim();if(hearing&&!voiceValidDate(hearing))throw new Error('تاريخ الجلسة غير واضح؛ اكتب التاريخ بصيغة يوم/شهر/سنة أو راجع بيانات الصحيفة');var id='c'+Date.now(),v={t:o.plaintiff||'',b:o.defendant||'',cl:o.client_name||'',n:o.case_number||'',c:o.court||'',pl:o.place||'',ph:o.phone||'',fe:'',pd:'',d:hearing,h:o.hearing_time||'',x:o.summary||o.claims||'',ok:false,fs:false,sn:'1',st:o.case_type||'',f:docInfo&&!docInfo.isPdf?[docInfo.id]:[],pf:docInfo&&docInfo.isPdf?[{i:docInfo.id,n:docInfo.name||'مستند.pdf'}]:[]};if(!v.t)throw new Error('لم أستطع تحديد اسم المدعي من المستند؛ لم يتم إنشاء القضية');if(col)return col.doc(id).set(v).then(function(){return id});v.id=id;L.push(v);try{localStorage.setItem(K,JSON.stringify(L));var chk=JSON.parse(localStorage.getItem(K)||'[]');if(!chk.some(function(x){return x.id===id}))throw new Error('تعذر التحقق من حفظ القضية')}catch(e){L=L.filter(function(x){return x.id!==id});throw new Error('لم يتم حفظ القضية على الجهاز: '+(e&&e.message?e.message:'مساحة التخزين غير متاحة'))}draw();return Promise.resolve(id)}
+function voiceAddReminder(o,caseId){
+ if(!voiceValidDate(o.hearing_date))return Promise.resolve(false);
+ var d=voiceDateMinusTwo(o.hearing_date);
+ if(!d)return Promise.resolve(false);
+ var title='تذكير قبل الجلسة بيومين — '+(o.client_name||o.plaintiff||'القضية')+(o.case_number?' — '+o.case_number:'');
+ var duplicate=TD.find(function(x){return x.kind==='hearing_reminder'&&((caseId&&x.caseId===caseId)||(x.t===title&&x.d===d))});
+ if(duplicate)return Promise.resolve(duplicate.id||true);
+ var q={id:'t'+Date.now(),t:title,c:o.client_name||'',d:d,priority:'عاجلة',done:false,kind:'hearing_reminder',caseId:caseId||''};
+ if(tdc)return tdc.doc(q.id).set(q).then(function(){return q.id});
+ TD.push(q);
+ try{
+  localStorage.setItem(TK,JSON.stringify(TD));
+  var chk=JSON.parse(localStorage.getItem(TK)||'[]');
+  if(!chk.some(function(x){return x.id===q.id}))throw new Error('تعذر التحقق من حفظ التذكير');
+ }catch(e){
+  TD=TD.filter(function(x){return x.id!==q.id});
+  throw new Error('لم يتم حفظ التذكير: '+(e&&e.message?e.message:'مساحة التخزين غير متاحة'));
+ }
+ drawTd2();return Promise.resolve(q.id);
+}
+function voiceExtractLinkedClient(raw){var m=String(raw||'').match(/(?:مع\s+الموكل(?:ة)?|للموكل(?:ة)?|مع\s+العميل|للعميل|بملف\s+الموكل)\s+(.+)$/i);return m?m[1].replace(/[،,.؛]+$/,'').trim():''}
+function voiceCleanDescription(raw,kind){var x=String(raw||'').trim();x=x.replace(/(?:مع\s+الموكل(?:ة)?|للموكل(?:ة)?|مع\s+العميل|للعميل|بملف\s+الموكل)\s+.+$/i,' ');x=x.replace(/^(?:من فضلك\s*)?(?:(?:عايز|عاوز)\s*)?(?:ضيف|أضف|اضف|سجل|سجّل|حط|اعمل|اعمللي|عملت|خلصت|أنجزت|انجزت|تم تنفيذ|تم عمل)\s*/,'');x=x.replace(/^(?:بكره|بكرة|غدا|غداً|اليوم|النهارده)\s*/,'');x=x.replace(/\s+(?:بكره|بكرة|غدا|غداً)$/,'');if(kind==='admin'){x=x.replace(/(?:في|داخل|ضمن)\s*(?:قسم\s*)?(?:ال)?(?:أعمال|اعمال)\s*(?:ال)?(?:إدارية|ادارية|اداريه|منجزه|منجزة)/gi,' ');x=x.replace(/(?:ال)?(?:أعمال|اعمال)\s*(?:ال)?(?:إدارية|ادارية|اداريه|منجزه|منجزة)/gi,' ')}else{x=x.replace(/(?:في|داخل|ضمن)\s*(?:قسم\s*)?(?:ال)?(?:أعمال|اعمال)\s*(?:ال)?مطلوب(?:ة|ه)?(?:\s*(?:إنجازها|انجازها))?/gi,' ');x=x.replace(/(?:ال)?(?:أعمال|اعمال)\s*(?:ال)?مطلوب(?:ة|ه)?(?:\s*(?:إنجازها|انجازها))?/gi,' ');x=x.replace(/^(?:المطلوب|مطلوب|لازم|ضروري)\s*/,'')}x=x.replace(/^[\s:،,.-]+|[\s:،,.-]+$/g,'').trim();x=x.replace(/^(?:ضيف|اضف|أضف|سجل|حط)\s+/,'').trim();return x}
+function voiceRecentDuplicate(arr,desc,client){var key=nrm(desc),ck=nrm(client||''),now=Date.now();return arr.some(function(x){return nrm(x.t)===key&&nrm(x.c||'')===ck&&x.voiceCreatedAt&&now-Number(x.voiceCreatedAt)<20000})}
+async function voiceStoreAdmin(desc,client){desc=String(desc||'').trim();client=String(client||'').trim();if(!desc)throw new Error('وصف العمل الإداري فارغ؛ لم تتم الإضافة');if(voiceRecentDuplicate(AL,desc,client))return true;var id='a'+Date.now(),o={id:id,t:desc,c:client,d:ymd(new Date()),ar:false,voiceCreatedAt:Date.now()};if(adc){await adc.doc(id).set(o)}else{AL.push(o);try{localStorage.setItem(AK,JSON.stringify(AL));var chk=JSON.parse(localStorage.getItem(AK)||'[]');if(!chk.some(function(x){return x.id===id}))throw new Error('تعذر التحقق من حفظ العمل الإداري')}catch(e){AL=AL.filter(function(x){return x.id!==id});throw new Error('لم يتم حفظ العمل الإداري على الجهاز: '+(e&&e.message?e.message:'مساحة التخزين غير متاحة'))}}drawAd();return true}
+async function voiceStoreTodo(desc,client,date){desc=String(desc||'').trim();client=String(client||'').trim();if(!desc)throw new Error('وصف المهمة فارغ؛ لم تتم الإضافة');if(voiceRecentDuplicate(TD,desc,client))return true;var id='t'+Date.now(),o={id:id,t:desc,c:client,d:date||'',priority:'عادية',done:false,voiceCreatedAt:Date.now()};if(tdc){await tdc.doc(id).set(o)}else{TD.push(o);try{localStorage.setItem(TK,JSON.stringify(TD));var chk=JSON.parse(localStorage.getItem(TK)||'[]');if(!chk.some(function(x){return x.id===id}))throw new Error('تعذر التحقق من حفظ المهمة')}catch(e){TD=TD.filter(function(x){return x.id!==id});throw new Error('لم يتم حفظ المهمة على الجهاز: '+(e&&e.message?e.message:'مساحة التخزين غير متاحة'))}}drawTd2();return true}
+function voiceExtractClientName(raw){
+ var x=String(raw||'').trim();
+ x=x.replace(/^(?:من فضلك\s*)?(?:(?:عايز|عاوز)\s*)?(?:اعمل|أنشئ|انشئ|اعمللي|افتح|سجل|ضيف|أضف|اضف|امسح|احذف|امسحلي|احذفلي)\s*/,'');
+ x=x.replace(/(?:كارتة|كارته|كارت|كرتة|كرته|كرت|بطاقة|بطاقه)\s*(?:موكل|الموكل)?/gi,' ');
+ x=x.replace(/(?:باسم(?:\s+الموكل)?|للموكل|للموكل|لـ?لموكل|لـ)/gi,' ');
+ x=x.replace(/(?:إنشاء|انشاء|إنشاء|ملف)\s*(?:موكل)?/gi,' ');
+ x=x.replace(/^[\s:،,.-]+|[\s:،,.-]+$/g,'').trim();
+ return x;
+}
+function voiceCreateClient(name,phone,note,showCard){name=String(name||'').trim();if(!name)throw new Error('اسم الموكل غير واضح؛ لم يتم إنشاء كارت وهمي');var p=findProfile(name),created=false;if(!p){p={name:name,phone:'',notes:''};CLIENT_PROFILES.push(p);created=true}if(phone&&!p.phone)p.phone=cleanPh(phone);if(note&&!p.notes)p.notes=note;if(!p.notes)p.notes='أُنشئ بالأوامر الصوتية';try{saveClientProfiles();var chk=JSON.parse(localStorage.getItem('law_client_profiles_v1')||'[]');if(!chk.some(function(x){return nrm(x.name)===nrm(name)}))throw new Error('تعذر التحقق من حفظ ملف الموكل')}catch(e){if(created)CLIENT_PROFILES=CLIENT_PROFILES.filter(function(x){return nrm(x.name)!==nrm(name)});throw new Error('لم يتم حفظ ملف الموكل على الجهاز: '+(e&&e.message?e.message:'مساحة التخزين غير متاحة'))}ACTIVE_CLIENT=name;if(showCard!==false){openClientProfile(encodeURIComponent(name));$('cpTitle').textContent='👤 كارت موكل محفوظ: '+name;$('cpSyncStatus').textContent=clc?'✅ تم الحفظ تلقائيًا وتتم المزامنة السحابية':'✅ تم الحفظ تلقائيًا على الجهاز؛ لا يلزم ضغط حفظ'}return true;}
+function voiceCancelPending(){
+ VOICE_PENDING=null;
+ $('voiceStatus').textContent='تم إلغاء الأمر؛ لم يتم حفظ أي شيء.';
+}
+function voiceIsCancel(raw){
+ return /^(?:الغاء|إلغاء|الغي|ألغي|الغى|خلاص|وقف|تراجع|cancel)$/i.test(nrm(String(raw||'').trim()));
+}
+function voiceDeleteClient(name){
+ name=String(name||'').trim();
+ if(!name)throw new Error('لم ألتقط اسم الموكل؛ لم يتم حذف أي كارت');
+ var p=findProfile(name);
+ if(!p)throw new Error('لم أجد كارت موكل بالاسم: '+name);
+ modal('هل تريد حذف كارت الموكل «'+p.name+'»؟ القضايا والأعمال المرتبطة ستظل محفوظة.','',false,function(){
+  var before=CLIENT_PROFILES.slice();
+  CLIENT_PROFILES=CLIENT_PROFILES.filter(function(x){return nrm(x.name)!==nrm(p.name)});
+  if(p.id&&clc)clc.doc(p.id).delete().catch(function(){$('voiceStatus').textContent='حُذف محليًا، لكن تعذر حذف النسخة السحابية؛ راجع الاتصال.'});
+  try{
+   localStorage.setItem('law_client_profiles_v1',JSON.stringify(CLIENT_PROFILES));
+   var chk=JSON.parse(localStorage.getItem('law_client_profiles_v1')||'[]');
+   if(chk.some(function(x){return nrm(x.name)===nrm(p.name)}))throw new Error('تعذر التحقق من الحذف');
+   if(nrm(ACTIVE_CLIENT)===nrm(p.name))$('clientProfileModal').style.display='none';
+   $('voiceStatus').textContent='✅ تم حذف كارت الموكل فقط؛ القضايا والأعمال المرتبطة لم تُحذف.';
+  }catch(e){
+   CLIENT_PROFILES=before;
+   $('voiceStatus').textContent='تعذر حذف الكارت: '+(e&&e.message?e.message:'خطأ في التخزين');
+  }
+ });
+ $('voiceStatus').textContent='يرجى تأكيد الحذف من النافذة؛ لم يُحذف شيء بعد.';
+}
+async function processLawVoice(text){var raw=String(text||'').trim();if(!raw)return;if(voiceIsCancel(raw)){voiceCancelPending();return}var compact=nrm(raw);var deleteIntent=/(?:امسح|احذف|الغاء|احذفلي|امسحلي)/.test(compact)&&/(?:كارت|كرت|بطاقه|موكل)/.test(compact);if(deleteIntent){VOICE_PENDING=null;var delName=voiceExtractClientName(raw);if(!delName){VOICE_PENDING={type:'client_delete'};$('voiceStatus').textContent='قل اسم الموكل المراد حذف كارتته فقط، أو قل إلغاء.';return}voiceDeleteClient(delName);return}
+if(VOICE_PENDING&&VOICE_PENDING.type!=='case_client'&&/(?:اعمال\s*(?:ال)?اداريه|اعمال\s*(?:ال)?مطلوب|كارت|كرت|بطاقه|قضي|صحيف|تذكير|نبهني)/.test(compact))VOICE_PENDING=null;
+if(VOICE_PENDING){var pending=VOICE_PENDING;if(pending.type==='case_client'){var who='',nn=nrm(raw);if(/مدعى\s*عليه|مدعي\s*عليه/.test(nn))who=pending.defendant;else if(/المدعي|مدعي/.test(nn))who=pending.plaintiff;else who=raw.trim();if(!who)throw new Error('لم أستطع تحديد اسم الموكل؛ قل اسم المدعي أو المدعى عليه.');await caseUpdate(pending.caseId,{cl:who});voiceCreateClient(who,'','تم ربط ملف الموكل بالقضية',false);TD.filter(function(q){return q.kind==='hearing_reminder'&&q.caseId===pending.caseId}).forEach(function(q){q.c=who;if(tdc)tdc.doc(q.id).update({c:who}).catch(function(){})});if(pending.reminderId&&tdc)try{await tdc.doc(pending.reminderId).update({c:who})}catch(e){}try{localStorage.setItem(TK,JSON.stringify(TD))}catch(e){}VOICE_PENDING=null;$('voiceStatus').textContent='✅ تم ربط القضية بملف الموكل: '+who;return}
+if(pending.type==='client'){voiceCreateClient(raw);VOICE_PENDING=null;$('voiceStatus').textContent='✅ تم إنشاء وحفظ كارت الموكل: '+raw+' — الحفظ تلقائي.';return}
+if(pending.type==='admin'){var paClient=voiceExtractLinkedClient(raw)||pending.client||'',paDesc=voiceCleanDescription(raw,'admin');await voiceStoreAdmin(paDesc,paClient);VOICE_PENDING=null;$('voiceStatus').textContent='✅ تمت إضافة العمل الإداري'+(paClient?' للموكل '+paClient:'')+': '+paDesc;return}
+if(pending.type==='todo'){var ptClient=voiceExtractLinkedClient(raw)||pending.client||'',ptDesc=voiceCleanDescription(raw,'todo');await voiceStoreTodo(ptDesc,ptClient,pending.date||'');VOICE_PENDING=null;$('voiceStatus').textContent='✅ تمت إضافة المهمة'+(ptClient?' للموكل '+ptClient:'')+': '+ptDesc;return}
+if(pending.type==='client_delete'){voiceDeleteClient(raw);VOICE_PENDING=null;return}}
+var adminIntent=/(?:ال)?اعمال\s*(?:ال)?اداريه|اداري|(?:ال)?اعمال\s*(?:ال)?منجزه/.test(compact),todoIntent=/(?:ال)?اعمال\s*(?:ال)?مطلوب(?:ه)?|مطلوب(?:\s|$)|مهمه/.test(compact);if(adminIntent&&todoIntent)throw new Error('حدد قسمًا واحدًا: الأعمال الإدارية أو الأعمال المطلوبة');
+if(adminIntent){var adClient=voiceExtractLinkedClient(raw),ad=voiceCleanDescription(raw,'admin');if(!ad){VOICE_PENDING={type:'admin',client:adClient};$('voiceStatus').textContent='قل وصف العمل الإداري فقط، ويمكنك ذكر «مع الموكل» واسم الموكل، أو قل إلغاء.';return}await voiceStoreAdmin(ad,adClient);$('voiceStatus').textContent='✅ تمت إضافة العمل الإداري'+(adClient?' للموكل '+adClient:'')+': '+ad;return}
+if(todoIntent){var tdClient=voiceExtractLinkedClient(raw),td=voiceCleanDescription(raw,'todo'),tdDate=/(?:بكره|غدا)/.test(compact)?ymd(new Date(Date.now()+86400000)):'';if(!td){VOICE_PENDING={type:'todo',client:tdClient,date:tdDate};$('voiceStatus').textContent='قل وصف المهمة فقط، ويمكنك ذكر «للموكل» واسم الموكل، أو قل إلغاء.';return}await voiceStoreTodo(td,tdClient,tdDate);$('voiceStatus').textContent='✅ تمت إضافة المهمة في الأعمال المطلوبة'+(tdClient?' للموكل '+tdClient:'')+': '+td;return}
+var clientIntent=/(?:كارتة|كارته|كارت|كرتة|كرته|كرت|بطاقة|بطاقه)/.test(compact)&&!/(?:قضي|صحيف|دعوي)/.test(compact);if(clientIntent){var clientName=voiceExtractClientName(raw);if(!clientName){VOICE_PENDING={type:'client'};$('voiceStatus').textContent='لم ألتقط اسم الموكل. قل اسم الموكل فقط، أو قل إلغاء.';return}voiceCreateClient(clientName);$('voiceStatus').textContent='✅ تم إنشاء وحفظ كارت الموكل: '+clientName+' — الحفظ تلقائي.';return}
+var doneIntent=/^(?:عملت|خلصت|انجزت|تم تنفيذ|تم عمل|سجلت عمل منجز)/.test(compact);if(doneIntent){var doneClient=voiceExtractLinkedClient(raw),doneText=voiceCleanDescription(raw,'admin');await voiceStoreAdmin(doneText,doneClient);$('voiceStatus').textContent='✅ تم تسجيل العمل المنجز'+(doneClient?' للموكل '+doneClient:'')+': '+doneText;return}
+var wantsCase=/(?:قضي|صحيف|كارت\s*قضي|بطاقه\s*قضي|استخرج|استخلاص)/.test(compact),wantsReminder=/(?:فكرن|ذكرن|تذكير|نبهني)/.test(compact);if(VOICE_DOC||wantsCase||wantsReminder){if(!gmKey()&&!window.claude?.use){gmOpen();throw new Error('يلزم إعداد مفتاح Gemini أولاً لفهم أمر القضية أو قراءة الصحيفة')}var selectedDoc=VOICE_DOC,blobs=[],today=ymd(new Date());if(selectedDoc){if(selectedDoc.type==='application/pdf'||/\.pdf$/i.test(selectedDoc.name||'')){$('voiceStatus').textContent='جاري تجهيز صفحات PDF للتحليل (أول 20 صفحة)…';blobs=await pdfImgs(selectedDoc,20)}else{var analysisImage=await shrink(selectedDoc);blobs=[analysisImage]}}
+var prompt='أنت مساعد إداري لمكتب محاماة مصري. التاريخ اليوم '+today+'. افهم الأمر ونفّذ تصنيفاً دقيقاً. أعد JSON فقط بهذه المفاتيح: action (create_case أو create_client أو add_admin أو add_todo أو query أو unclear), client_name, plaintiff, defendant, case_number, court, place, phone, case_type, hearing_date, hearing_time, claims, summary, admin_text, todo_text, reminder_days. client_name هو اسم الطرف الذي يمثله مكتب المحاماة تحديدًا، وليس بالضرورة المدعي؛ لا تخمّن صفته. plaintiff وdefendant يجب أن يظلا طرفي الدعوى كما وردا في المستند. إذا لم يتضح من نمثل فاترك client_name فارغًا. لا تخترع بيانات. لا تضع تاريخ اليوم بدل تاريخ جلسة غير مذكور. عند طلب كارت موكل أنشئ ملف موكل فقط، وعند طلب كارت قضية من صحيفة استخرج البيانات الموجودة فقط. تاريخ الجلسة يجب أن يكون YYYY-MM-DD أو فارغاً. أمر المستخدم: '+raw;var result=await aiJson(prompt,blobs),o=result||{};
+if(o.action==='create_client'&&o.client_name){voiceCreateClient(o.client_name,o.phone,'أُنشئ بالأمر الصوتي');$('voiceStatus').textContent='✅ تم إنشاء وحفظ كارت الموكل: '+o.client_name;return}
+if(o.action==='add_admin'&&o.admin_text){await voiceStoreAdmin(o.admin_text,o.client_name||voiceExtractLinkedClient(raw));$('voiceStatus').textContent='✅ تمت إضافة العمل الإداري';return}
+if(o.action==='add_todo'&&o.todo_text){var adate=/(?:بكره|غدا)/.test(compact)?ymd(new Date(Date.now()+86400000)):'';await voiceStoreTodo(o.todo_text,o.client_name||voiceExtractLinkedClient(raw),adate);$('voiceStatus').textContent='✅ تمت إضافة المهمة في الأعمال المطلوبة';return}
+if(wantsReminder&&!selectedDoc){var rx=L.find(function(z){return (o.client_name&&(nrm(z.cl||'')===nrm(o.client_name)||nrm(z.t).indexOf(nrm(o.client_name))>-1||nrm(z.b).indexOf(nrm(o.client_name))>-1))||(o.case_number&&nrm(z.n).indexOf(nrm(o.case_number))>-1)});if(rx){o.hearing_date=rx.d;o.client_name=o.client_name||rx.cl||rx.t;o.case_number=o.case_number||rx.n;var rr=await voiceAddReminder(o,rx.id);if(!rr)throw new Error('لم أجد تاريخ جلسة صالحاً لهذه القضية؛ لم يتم تسجيل أي تذكير');$('voiceStatus').textContent='✅ تم تسجيل التذكير قبل الجلسة بيومين';return}throw new Error('لم أستطع تحديد القضية المقصودة؛ لم يتم تسجيل أي تذكير')}
+if(o.action==='create_case'||(selectedDoc&&wantsCase)){if(wantsReminder&&!voiceValidDate(o.hearing_date))throw new Error('تم العثور على طلب تذكير لكن تاريخ الجلسة غير موجود أو غير واضح؛ لم تُنشأ القضية ولم يُسجل التذكير. راجع التاريخ ثم أعد الأمر.');var docInfo=null;if(selectedDoc){var isPdf=selectedDoc.type==='application/pdf'||/\.pdf$/i.test(selectedDoc.name||''),storedBlob=isPdf?selectedDoc:await shrink(selectedDoc),storedId=await blobPut(storedBlob,isPdf?'pdf':'img');docInfo={id:storedId,isPdf:isPdf,name:selectedDoc.name||'مستند مرفق'}}var caseId=await voiceSaveCase(o,docInfo),clientName=o.client_name||'';if(clientName){try{voiceCreateClient(clientName,o.phone,'تم إنشاء الملف من مستند القضية بتاريخ '+today,false)}catch(e){}}else if(o.plaintiff&&!o.defendant){clientName=o.plaintiff;o.client_name=clientName;try{voiceCreateClient(clientName,o.phone,'تم إنشاء الملف من مستند القضية بتاريخ '+today,false);await caseUpdate(caseId,{cl:clientName})}catch(e){}}else if(o.plaintiff&&o.defendant){VOICE_PENDING={type:'case_client',caseId:caseId,plaintiff:o.plaintiff,defendant:o.defendant}}VOICE_DOC=null;$('voiceDocStatus').textContent='لم يتم اختيار مستند للأوامر الصوتية';var rem=(wantsReminder||Number(o.reminder_days)===2)?await voiceAddReminder(o,caseId):false;if(VOICE_PENDING&&VOICE_PENDING.type==='case_client'&&rem)VOICE_PENDING.reminderId=typeof rem==='string'?rem:'';$('voiceStatus').textContent='✅ تم إنشاء كارت القضية'+(docInfo?' وحفظ المستند الأصلي معها':'')+(rem?' وتسجيل التذكير':'')+(o.hearing_date?'':' — لم يُحدد موعد جلسة في المستند')+(VOICE_PENDING&&VOICE_PENDING.type==='case_client'?' — قل اسم الطرف الذي يمثله المكتب لربط ملف الموكل':'');return}
+throw new Error('لم أتمكن من تحديد الإجراء والبيانات؛ لم يتم حفظ أي شيء')}
+throw new Error('لم أفهم الأمر. قل: أنشئ كارتة موكل باسم [الاسم]، أو «عملت [الوصف] مع الموكل [الاسم]»، أو «بكرة مطلوب [الوصف] للموكل [الاسم]»، أو «أنشئ كارت قضية من الصحيفة».')}
 var oldExp=window.exp;window.exp=function(){var data=JSON.stringify({cases:L,admin:AL,todo:TD,consults:CN,clientProfiles:CLIENT_PROFILES}),fn='galsat-backup-'+ymd(new Date())+'.json',a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=fn;a.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
 </script>
 </body>
-  </html>
+</html>
