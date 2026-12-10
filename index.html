@@ -156,7 +156,7 @@ h2{font-size:15px;margin:18px 0 8px;color:#FFF3C4!important;text-shadow:0 1px 3p
 </div>
 
 <div class="r" style="margin-bottom:12px">
-  <button class="s" style="margin:0" onclick="exp()">⬇️ تصدير نسخة احتياطية</button>
+  <button class="s" style="margin:0" onclick="exp(this)">⬇️ تصدير نسخة احتياطية</button>
   <button class="s" style="margin:0" onclick="$('fi').click()">⬆️ استيراد</button>
   <input id="fi" type="file" accept=".json" style="display:none" onchange="imp(this)">
 </div>
@@ -966,8 +966,8 @@ function openRf(){$('rfm').style.display='flex';drawRf()}
 function rfImp(el){var f=el.files[0];el.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;RF=a.concat(RF);drawRf();alert('✅ تم استيراد '+a.length+' مرجع')}catch(e){alert('ملف غير صحيح')}};r.readAsText(f)}
 function drawRf(){var q=nrm($('rfq').value).trim().split(/\s+/).filter(Boolean),kd=$('rfk').value;var list=RF.filter(function(x){if(kd&&x.kd!=kd)return false;if(!q.length)return true;var h=nrm((x.k||'')+' '+(x.t||'')+' '+(x.p||''));return q.every(function(w){return h.indexOf(w)>-1})});$('rfc').textContent=list.length+' مرجع';$('rfl').innerHTML=list.slice(0,RFN).map(function(x){return '<div style="border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--card)"><div style="font-size:12px;opacity:.75">'+esc(x.s||x.kd)+(x.p?' · '+esc(x.p):'')+'</div><b>'+esc(x.k)+'</b><div style="margin-top:4px">'+esc(x.t)+'</div></div>'}).join('')}
 
-async function exp(){
- var btn=event&&event.currentTarget,old=btn?btn.textContent:'';
+async function exp(btn){
+ var old=btn?btn.textContent:'';
  if(btn){btn.disabled=true;btn.textContent='⏳ تجهيز النسخة…'}
  try{
   var refs={},addRef=function(id,name){if(id&&!refs[id])refs[id]=name||'attachment'};
